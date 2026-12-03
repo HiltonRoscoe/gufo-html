@@ -42,13 +42,24 @@ class EventBDevelopmentTest {
                 CamilleToRodin.translate(dir, generated);
             }
         }
-        Set<String> rows = EventBText.check(
-                generated, Files.readString(eventb.resolve("behavior-coverage.ttl")), "html:EventB-");
+        String registry = Files.readString(eventb.resolve("behavior-coverage.ttl"));
+        Set<String> rows = EventBText.check(generated, registry, "html:EventB-");
         assertTrue(rows.contains("html:EventB-parse"), () -> rows.toString());
         assertTrue(rows.contains("html:EventB-tree"), () -> rows.toString());
         assertTrue(rows.contains("html:EventB-follow"), () -> rows.toString());
         assertTrue(rows.contains("html:EventB-media"), () -> rows.toString());
         assertTrue(rows.contains("html:EventB-submit"), () -> rows.toString());
+        assertTrue(rows.contains("html:EventB-token"), () -> rows.toString());
+        assertTrue(rows.contains("html:EventB-child"), () -> rows.toString());
+        assertTrue(rows.contains("html:EventB-entry"), () -> rows.toString());
+        assertTrue(registry.contains("HtmlTokenM.bum"));
+        assertTrue(registry.contains("HtmlChildM.bum"));
+        assertTrue(registry.contains("HtmlEntryM.bum"));
+        assertTrue(!registry.contains("tokenizer states recorded"));
+        assertTrue(!registry.contains("content-model order recorded"));
+        assertTrue(!registry.contains("entry list order recorded"));
+        assertTrue(registry.contains("https://hiltonroscoe.com/ns/gufo/url#"));
+        assertTrue(registry.contains("https://hiltonroscoe.com/ns/gufo/http#"));
         List<String> reasoned = new ArrayList<>();
         try (Stream<Path> turtle = Files.list(root.resolve("ontology"))) {
             for (Path path : turtle.filter(file -> file.getFileName().toString().endsWith(".ttl")).toList()) {

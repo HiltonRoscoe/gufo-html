@@ -1,0 +1,249 @@
+context HtmlChildCtx /* Carriers for the per-element child sequence of clause 3.2.4. ContentModel still names the rule and does not list children. The order is this context. */
+
+sets
+  ElementType /* One constant for every local name this ontology already declares, including html, math, svg, and the obsolete names. */
+  Slot /* A position in one element's child sequence. An open carrier, so a repeated child and a script-supporting child have positions beyond the named ones. */
+  Child /* The child at a position. Machine state, not a second element class and not a DOM node. */
+  ChildSequence /* The sequence of positions for one element. */
+  Phase /* slotOpen while a position remains in the sequence, slotPlaced when the walk leaves it. */
+
+constants
+  slotOpen
+  slotPlaced
+  initialSequence /* The sequence the walk starts from. */
+  inSequence /* Whether a position belongs to a sequence. */
+  childAt /* The child at an element type and a position. */
+  nextSlot /* The position that follows an element type and a position. */
+  aEl
+  abbrEl
+  acronymEl
+  addressEl
+  appletEl
+  areaEl
+  articleEl
+  asideEl
+  audioEl
+  bEl
+  baseEl
+  basefontEl
+  bdiEl
+  bdoEl
+  bgsoundEl
+  bigEl
+  blinkEl
+  blockquoteEl
+  bodyEl
+  brEl
+  buttonEl
+  canvasEl
+  captionEl
+  centerEl
+  citeEl
+  codeEl
+  colEl
+  colgroupEl
+  dataEl
+  datalistEl
+  ddEl
+  delEl
+  dfnEl
+  dirEl
+  divEl
+  dlEl
+  dtEl
+  emEl
+  embedEl
+  fieldsetEl
+  figcaptionEl
+  figureEl
+  fontEl
+  footerEl
+  formEl
+  frameEl
+  framesetEl
+  h1El
+  h2El
+  h3El
+  h4El
+  h5El
+  h6El
+  headEl
+  headerEl
+  hgroupEl
+  hrEl
+  htmlEl
+  iEl
+  iframeEl
+  imgEl
+  inputEl
+  insEl
+  isindexEl
+  kbdEl
+  keygenEl
+  labelEl
+  legendEl
+  liEl
+  linkEl
+  listingEl
+  mainEl
+  mapEl
+  markEl
+  marqueeEl
+  mathEl
+  metaEl
+  meterEl
+  multicolEl
+  navEl
+  nextidEl
+  nobrEl
+  noembedEl
+  noframesEl
+  noscriptEl
+  objectEl
+  olEl
+  optgroupEl
+  optionEl
+  outputEl
+  pEl
+  paramEl
+  plaintextEl
+  preEl
+  progressEl
+  qEl
+  rbEl
+  rpEl
+  rtEl
+  rtcEl
+  rubyEl
+  sEl
+  sampEl
+  scriptEl
+  sectionEl
+  selectEl
+  smallEl
+  sourceEl
+  spacerEl
+  spanEl
+  strikeEl
+  strongEl
+  styleEl
+  subEl
+  supEl
+  svgEl
+  tableEl
+  tbodyEl
+  tdEl
+  templateEl
+  textareaEl
+  tfootEl
+  thEl
+  theadEl
+  timeEl
+  titleEl
+  trEl
+  trackEl
+  ttEl
+  uEl
+  ulEl
+  varEl
+  videoEl
+  wbrEl
+  xmpEl
+  headChild /* The head position of the html element. */
+  bodyChild /* The body position of the html element. */
+  legendChild /* The legend position of a fieldset. */
+  flowChild /* The flow-content position that follows a fieldset legend. */
+  dtChild /* A dt position in a dl group. */
+  ddChild /* A dd position in a dl group. */
+  paramChild /* A param position of an object. */
+  transparentChild /* The transparent position that follows an object's param elements. */
+  captionChild /* The caption position of a table. */
+  colgroupChild /* The colgroup position of a table. */
+  theadChild /* The thead position of a table. */
+  tfootChild /* A tfoot position of a table. The content model allows the position before the row group or the position after it. */
+  rowGroupChild /* The table row-group position: the tbody elements, or the tr elements, the one alternative that position allows. */
+  otherChild /* A child position that is not one of the named positions. */
+  htmlHeadSlot
+  htmlBodySlot
+  fieldsetLegendSlot
+  fieldsetFlowSlot
+  dlDtSlot
+  dlDdSlot
+  objectParamSlot
+  objectRestSlot
+  tableCaptionSlot
+  tableColgroupSlot
+  tableTheadSlot
+  tableTfootBeforeSlot
+  tableRowgroupSlot
+  tableTfootAfterSlot
+
+axioms
+  @phases partition(Phase,{slotOpen},{slotPlaced})
+  @types partition(ElementType,{aEl},{abbrEl},{acronymEl},{addressEl},{appletEl},{areaEl},{articleEl},{asideEl},{audioEl},{bEl},{baseEl},{basefontEl},{bdiEl},{bdoEl},{bgsoundEl},{bigEl},{blinkEl},{blockquoteEl},{bodyEl},{brEl},{buttonEl},{canvasEl},{captionEl},{centerEl},{citeEl},{codeEl},{colEl},{colgroupEl},{dataEl},{datalistEl},{ddEl},{delEl},{dfnEl},{dirEl},{divEl},{dlEl},{dtEl},{emEl},{embedEl},{fieldsetEl},{figcaptionEl},{figureEl},{fontEl},{footerEl},{formEl},{frameEl},{framesetEl},{h1El},{h2El},{h3El},{h4El},{h5El},{h6El},{headEl},{headerEl},{hgroupEl},{hrEl},{htmlEl},{iEl},{iframeEl},{imgEl},{inputEl},{insEl},{isindexEl},{kbdEl},{keygenEl},{labelEl},{legendEl},{liEl},{linkEl},{listingEl},{mainEl},{mapEl},{markEl},{marqueeEl},{mathEl},{metaEl},{meterEl},{multicolEl},{navEl},{nextidEl},{nobrEl},{noembedEl},{noframesEl},{noscriptEl},{objectEl},{olEl},{optgroupEl},{optionEl},{outputEl},{pEl},{paramEl},{plaintextEl},{preEl},{progressEl},{qEl},{rbEl},{rpEl},{rtEl},{rtcEl},{rubyEl},{sEl},{sampEl},{scriptEl},{sectionEl},{selectEl},{smallEl},{sourceEl},{spacerEl},{spanEl},{strikeEl},{strongEl},{styleEl},{subEl},{supEl},{svgEl},{tableEl},{tbodyEl},{tdEl},{templateEl},{textareaEl},{tfootEl},{thEl},{theadEl},{timeEl},{titleEl},{trEl},{trackEl},{ttEl},{uEl},{ulEl},{varEl},{videoEl},{wbrEl},{xmpEl})
+  /* Every local name in the ontology. math and svg are included and have no order equation, because this ontology does not import MathML or SVG. Figure, ruby, noscript, video, and audio have no single order equation: the recommendation states more than one alternative. */
+  @children partition(Child,{headChild},{bodyChild},{legendChild},{flowChild},{dtChild},{ddChild},{paramChild},{transparentChild},{captionChild},{colgroupChild},{theadChild},{tfootChild},{rowGroupChild},{otherChild})
+  /* The named positions and the residual otherChild. These constants are machine state. */
+  @sequence_member initialSequence∈ChildSequence
+  @htmlHeadSlot htmlHeadSlot∈Slot
+  @htmlBodySlot htmlBodySlot∈Slot
+  @fieldsetLegendSlot fieldsetLegendSlot∈Slot
+  @fieldsetFlowSlot fieldsetFlowSlot∈Slot
+  @dlDtSlot dlDtSlot∈Slot
+  @dlDdSlot dlDdSlot∈Slot
+  @objectParamSlot objectParamSlot∈Slot
+  @objectRestSlot objectRestSlot∈Slot
+  @tableCaptionSlot tableCaptionSlot∈Slot
+  @tableColgroupSlot tableColgroupSlot∈Slot
+  @tableTheadSlot tableTheadSlot∈Slot
+  @tableTfootBeforeSlot tableTfootBeforeSlot∈Slot
+  @tableRowgroupSlot tableRowgroupSlot∈Slot
+  @tableTfootAfterSlot tableTfootAfterSlot∈Slot
+  @in_sequence inSequence∈ChildSequence×Slot→BOOL
+  @child_at childAt∈ElementType×Slot→Child
+  /* The per-element sequence. The domain is a product of the element type and the position. */
+  @next_slot nextSlot∈ElementType×Slot→Slot
+  /* The next position for that element type. */
+  @html_head childAt(htmlEl ↦ htmlHeadSlot)=headChild
+  /* The html element's first position is a head element. */
+  @html_next nextSlot(htmlEl ↦ htmlHeadSlot)=htmlBodySlot
+  /* That head position is followed by the body position. */
+  @html_body childAt(htmlEl ↦ htmlBodySlot)=bodyChild
+  /* The html element's next position is a body element. */
+  @fieldset_legend childAt(fieldsetEl ↦ fieldsetLegendSlot)=legendChild
+  /* A fieldset legend position. The legend is optional, so a sequence may start at the flow position. */
+  @fieldset_next nextSlot(fieldsetEl ↦ fieldsetLegendSlot)=fieldsetFlowSlot
+  /* The legend position is followed by the flow-content position. */
+  @fieldset_flow childAt(fieldsetEl ↦ fieldsetFlowSlot)=flowChild
+  /* The flow-content position of a fieldset. */
+  @dl_dt childAt(dlEl ↦ dlDtSlot)=dtChild
+  /* A dt position. Further dt elements of the same group occupy other slots. */
+  @dl_dt_next nextSlot(dlEl ↦ dlDtSlot)=dlDdSlot
+  /* That dt position is followed by a dd position. */
+  @dl_dd childAt(dlEl ↦ dlDdSlot)=ddChild
+  /* A dd position. Further dd elements of the same group occupy other slots. */
+  @dl_dd_next nextSlot(dlEl ↦ dlDdSlot)=dlDtSlot
+  /* That dd position is followed by a dt position of the next group. A script-supporting element occupies another slot. */
+  @object_param childAt(objectEl ↦ objectParamSlot)=paramChild
+  /* A param position of an object. Further param elements occupy other slots. */
+  @object_next nextSlot(objectEl ↦ objectParamSlot)=objectRestSlot
+  /* That param position is followed by the transparent position. */
+  @object_rest childAt(objectEl ↦ objectRestSlot)=transparentChild
+  /* The transparent position. A sequence with no param element can start here. */
+  @table_caption childAt(tableEl ↦ tableCaptionSlot)=captionChild
+  /* The table group order begins with the caption position. A group may be absent. A repeated group and a script-supporting element occupy other slots. */
+  @table_caption_next nextSlot(tableEl ↦ tableCaptionSlot)=tableColgroupSlot
+  @table_colgroup childAt(tableEl ↦ tableColgroupSlot)=colgroupChild
+  @table_colgroup_next nextSlot(tableEl ↦ tableColgroupSlot)=tableTheadSlot
+  @table_thead childAt(tableEl ↦ tableTheadSlot)=theadChild
+  @table_thead_next nextSlot(tableEl ↦ tableTheadSlot)=tableTfootBeforeSlot
+  @table_tfoot_before childAt(tableEl ↦ tableTfootBeforeSlot)=tfootChild
+  /* The tfoot position before the row group. A table uses this position or the later tfoot position. */
+  @table_tfoot_before_next nextSlot(tableEl ↦ tableTfootBeforeSlot)=tableRowgroupSlot
+  @table_rowgroup childAt(tableEl ↦ tableRowgroupSlot)=rowGroupChild
+  /* The row-group position is the tbody elements or the tr elements. */
+  @table_rowgroup_next nextSlot(tableEl ↦ tableRowgroupSlot)=tableTfootAfterSlot
+  @table_tfoot_after childAt(tableEl ↦ tableTfootAfterSlot)=tfootChild
+  /* The tfoot position after the row group. */
+
+end

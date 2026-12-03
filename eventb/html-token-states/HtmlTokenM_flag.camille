@@ -1,0 +1,56 @@
+machine HtmlTokenM_flag /* Superposition. tokenDoneFlag records that the tokenizer walk has left the input. */
+
+refines HtmlTokenM
+
+sees HtmlTokenCtx
+
+variables
+  phase /* tokenScanning, then tokenDone. */
+  state /* The current tokenizer state. The walk starts in the data state. */
+  input /* The input being tokenized. */
+  offset /* The current offset into that input. */
+  symbol /* The symbol at that offset. */
+  tokenDoneFlag /* Machine view of tokenDone. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_state state∈TokenState
+  @typing_input input∈InputText
+  @typing_offset offset∈Offset
+  @typing_symbol symbol∈InputSymbol
+  @typing_flag tokenDoneFlag∈BOOL
+  @glue phase=tokenDone ⇔ tokenDoneFlag=TRUE /* Gluing invariant. tokenDone is exactly a finished walk. */
+
+events
+  event INITIALISATION /* The flag is false while the walk is still scanning. */
+  then
+  @init_phase phase ≔ tokenScanning
+  @init_state state ≔ dataState
+  @init_input input ≔ initialInput
+  @init_offset offset ≔ initialOffset
+  @init_symbol symbol ≔ initialSymbol
+  @init_flag tokenDoneFlag ≔ FALSE
+  end
+
+  event advance /* The same successor step. The flag stays false. */
+  refines advance
+  where
+  @grd_phase phase=tokenScanning
+  @grd_input inInput(input ↦ offset)=TRUE
+  then
+  @act_state state ≔ nextState(state ↦ symbol)
+  @act_offset offset ≔ nextOffset(input ↦ offset)
+  @act_symbol symbol ≔ nextSymbol(input ↦ nextOffset(input ↦ offset))
+  end
+
+  event finish /* The flag records that the offset has left the input. */
+  refines finish
+  where
+  @grd_phase phase=tokenScanning
+  @grd_input inInput(input ↦ offset)=FALSE
+  then
+  @act_phase phase ≔ tokenDone
+  @act_flag tokenDoneFlag ≔ TRUE
+  end
+
+end

@@ -19,12 +19,16 @@
         This spine declares no domain class. The document module declares the
         language, the authoring document, the element, and the parse event.
         The elements module declares the element types, content categories,
-        and global attributes. Ordered child lists stay recorded.
+        and global attributes. Ordered child lists are the child-sequence
+        machine under eventb/.
         The navigation, interaction, rendering, links, obsolete, and IANA
         modules declare browsing contexts, focus and editing states, the
         being-rendered role, rel keywords, obsolete element types, and the
-        remaining IANA registrations. Ordered procedures in those sections
-        stay recorded. Web IDL and ECMAScript are not imported.
+        remaining IANA registrations. Parsing, tree construction, tokenizer
+        succession, hyperlink following, media loading, form submission, and
+        the form entry list are Camille machines under eventb/. Navigation
+        steps other than following, focus movement, and rendering stay
+        recorded. Web IDL and ECMAScript are not imported.
         The reference rows below are copied
         from docs/clause-map.md and are fixed before any axiom of a construct.
         Publication, formal language, constraint, violation, amends, and alignsWith

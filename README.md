@@ -12,7 +12,7 @@ Also pinned, and not axiomatized: Polyglot Markup, Candidate Recommendation, 17 
 
 The gate re-extracts each `.html`, `.htm`, `.xhtml`, `.xml`, and `.txt` file in `references/` and compares it with `ontology/extracted-manifest.txt` and `ontology/provisions.tsv`. `gufo-harness-html` is already a test dependency. A PDF edition adds `com.hiltonroscoe.gufo:gufo-harness-pdf` and is not part of that comparison.
 
-Reference rows are in `docs/clause-map.md` and are copied into the spine comment before any domain axiom. Citation individuals are in `ontology/references.ttl`. The spine does not import that module. The spine declares no domain class. `ontology/documents.ttl` declares the language, the authoring document, the element, and the parse event. `ontology/elements.ttl` declares the element types, content categories, and global attributes. `ontology/navigation.ttl`, `ontology/interaction.ttl`, `ontology/rendering.ttl`, `ontology/links.ttl`, `ontology/obsolete.ttl`, and `ontology/iana-registrations.ttl` declare the later class-shaped sections. Ordered procedures in those sections stay recorded. Web IDL and ECMAScript are not imported. `ontology/alignment.ttl` is the only module that states `markup:alignsWith`.
+Reference rows are in `docs/clause-map.md` and are copied into the spine comment before any domain axiom. Citation individuals are in `ontology/references.ttl`. The spine does not import that module. The spine declares no domain class. `ontology/documents.ttl` declares the language, the authoring document, the element, and the parse event. `ontology/elements.ttl` declares the element types, content categories, and global attributes. `ontology/navigation.ttl`, `ontology/interaction.ttl`, `ontology/rendering.ttl`, `ontology/links.ttl`, `ontology/obsolete.ttl`, and `ontology/iana-registrations.ttl` declare the later class-shaped sections. Ordered procedures are Camille machines under `eventb/`. Web IDL and ECMAScript are not imported. `ontology/alignment.ttl` is the only module that states `markup:alignsWith`.
 
 ## Gate
 
@@ -55,6 +55,7 @@ ontology/extracted-manifest.txt  re-extraction of references/, absent until an e
 ontology/provisions.tsv        requirement rows from that extraction
 cq/                            competency-question catalogs the gate executes
 docs/clause-map.md             clause to phase map, written before any class
+eventb/                        Camille machines. Rodin saves are generated and gitignored
 tests are under src/test/java
 skills/ontology-inconsistency-triage/
 ci/gate.ps1

@@ -1,0 +1,55 @@
+machine HtmlChildM_flag /* Superposition. slotPlacedFlag records that the child sequence has been walked. */
+
+refines HtmlChildM
+
+sees HtmlChildCtx
+
+variables
+  phase /* slotOpen, then slotPlaced. */
+  elementType /* The element type whose sequence is being walked. The walk starts at html. */
+  sequence /* That element's child sequence. */
+  slot /* The current position. The walk starts at the html head position. */
+  child /* The child at the current position. */
+  slotPlacedFlag /* Machine view of slotPlaced. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_type elementType∈ElementType
+  @typing_sequence sequence∈ChildSequence
+  @typing_slot slot∈Slot
+  @typing_child child∈Child
+  @typing_flag slotPlacedFlag∈BOOL
+  @glue phase=slotPlaced ⇔ slotPlacedFlag=TRUE /* Gluing invariant. slotPlaced is exactly a finished sequence. */
+
+events
+  event INITIALISATION /* The flag is false while a position remains. */
+  then
+  @init_phase phase ≔ slotOpen
+  @init_type elementType ≔ htmlEl
+  @init_sequence sequence ≔ initialSequence
+  @init_slot slot ≔ htmlHeadSlot
+  @init_child child ≔ otherChild
+  @init_flag slotPlacedFlag ≔ FALSE
+  end
+
+  event place /* The same placement. The flag stays false. */
+  refines place
+  where
+  @grd_phase phase=slotOpen
+  @grd_sequence inSequence(sequence ↦ slot)=TRUE
+  then
+  @act_child child ≔ childAt(elementType ↦ slot)
+  @act_slot slot ≔ nextSlot(elementType ↦ slot)
+  end
+
+  event finish /* The flag records that the sequence has been walked. */
+  refines finish
+  where
+  @grd_phase phase=slotOpen
+  @grd_sequence inSequence(sequence ↦ slot)=FALSE
+  then
+  @act_phase phase ≔ slotPlaced
+  @act_flag slotPlacedFlag ≔ TRUE
+  end
+
+end
