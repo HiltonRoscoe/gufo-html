@@ -6,7 +6,7 @@
 
 <https://hiltonroscoe.com/ns/gufo/html#clauses> a owl:Ontology ;
     dc:title "gUFO-HTML clause manifest"@en ;
-    rdfs:comment "Leaves for the document module. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Later element definitions are not leaves yet."@en .
+    rdfs:comment "Leaves for the document module and the element catalog. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
 
 html:Clause-2 a cov:Clause ;
     cov:clauseNumber "2" ;
@@ -200,3 +200,1255 @@ html:Clause-12_3 a cov:Clause ;
     cov:owningPhase "P2" ;
     cov:isLeaf true ;
     rdfs:label "12.3 application/xhtml+xml"@en .
+
+# ELEMENT-CATALOG-LEAVES
+
+html:Clause-3_2_4_1 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_4 ;
+    cov:clauseNumber "3.2.4.1" ;
+    cov:clauseTitle "Kinds of content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    rdfs:label "3.2.4.1 Kinds of content"@en .
+
+html:Clause-3_2_4_1_1 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_4_1 ;
+    cov:clauseNumber "3.2.4.1.1" ;
+    cov:clauseTitle "Metadata content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.4.1.1 Metadata content"@en .
+
+html:Clause-3_2_4_1_2 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_4_1 ;
+    cov:clauseNumber "3.2.4.1.2" ;
+    cov:clauseTitle "Flow content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.4.1.2 Flow content"@en .
+
+html:Clause-3_2_4_1_3 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_4_1 ;
+    cov:clauseNumber "3.2.4.1.3" ;
+    cov:clauseTitle "Sectioning content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.4.1.3 Sectioning content"@en .
+
+html:Clause-3_2_4_1_4 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_4_1 ;
+    cov:clauseNumber "3.2.4.1.4" ;
+    cov:clauseTitle "Heading content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.4.1.4 Heading content"@en .
+
+html:Clause-3_2_4_1_5 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_4_1 ;
+    cov:clauseNumber "3.2.4.1.5" ;
+    cov:clauseTitle "Phrasing content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.4.1.5 Phrasing content"@en .
+
+html:Clause-3_2_4_1_6 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_4_1 ;
+    cov:clauseNumber "3.2.4.1.6" ;
+    cov:clauseTitle "Embedded content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.4.1.6 Embedded content"@en .
+
+html:Clause-3_2_4_1_7 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_4_1 ;
+    cov:clauseNumber "3.2.4.1.7" ;
+    cov:clauseTitle "Interactive content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.4.1.7 Interactive content"@en .
+
+html:Clause-3_2_4_1_8 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_4_1 ;
+    cov:clauseNumber "3.2.4.1.8" ;
+    cov:clauseTitle "Palpable content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.4.1.8 Palpable content"@en .
+
+html:Clause-3_2_4_1_9 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_4_1 ;
+    cov:clauseNumber "3.2.4.1.9" ;
+    cov:clauseTitle "Script-supporting elements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.4.1.9 Script-supporting elements"@en .
+
+html:Clause-3_2_4_2 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_4 ;
+    cov:clauseNumber "3.2.4.2" ;
+    cov:clauseTitle "Transparent content models"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.4.2 Transparent content models"@en .
+
+html:Clause-3_2_4_3 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_4 ;
+    cov:clauseNumber "3.2.4.3" ;
+    cov:clauseTitle "Paragraphs"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.4.3 Paragraphs"@en .
+
+html:Clause-3_2_5 a cov:Clause ;
+    cov:parentClause html:Clause-3_2 ;
+    cov:clauseNumber "3.2.5" ;
+    cov:clauseTitle "Global attributes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.5 Global attributes"@en .
+
+html:Clause-3_2_5_1 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_5 ;
+    cov:clauseNumber "3.2.5.1" ;
+    cov:clauseTitle "The id attribute"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.5.1 The id attribute"@en .
+
+html:Clause-3_2_5_2 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_5 ;
+    cov:clauseNumber "3.2.5.2" ;
+    cov:clauseTitle "The title attribute"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.5.2 The title attribute"@en .
+
+html:Clause-3_2_5_3 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_5 ;
+    cov:clauseNumber "3.2.5.3" ;
+    cov:clauseTitle "The lang and xml:lang attributes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.5.3 The lang and xml:lang attributes"@en .
+
+html:Clause-3_2_5_4 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_5 ;
+    cov:clauseNumber "3.2.5.4" ;
+    cov:clauseTitle "The translate attribute"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.5.4 The translate attribute"@en .
+
+html:Clause-3_2_5_5 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_5 ;
+    cov:clauseNumber "3.2.5.5" ;
+    cov:clauseTitle "The xml:base attribute (XML only)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.5.5 The xml:base attribute (XML only)"@en .
+
+html:Clause-3_2_5_6 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_5 ;
+    cov:clauseNumber "3.2.5.6" ;
+    cov:clauseTitle "The dir attribute"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.5.6 The dir attribute"@en .
+
+html:Clause-3_2_5_7 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_5 ;
+    cov:clauseNumber "3.2.5.7" ;
+    cov:clauseTitle "The class attribute"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.5.7 The class attribute"@en .
+
+html:Clause-3_2_5_8 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_5 ;
+    cov:clauseNumber "3.2.5.8" ;
+    cov:clauseTitle "The style attribute"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.5.8 The style attribute"@en .
+
+html:Clause-3_2_5_9 a cov:Clause ;
+    cov:parentClause html:Clause-3_2_5 ;
+    cov:clauseNumber "3.2.5.9" ;
+    cov:clauseTitle "Embedding custom non-visible data with the data-* attributes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.5.9 Embedding custom non-visible data with the data-* attributes"@en .
+
+html:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "The elements of HTML"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    rdfs:label "4 The elements of HTML"@en .
+
+html:Clause-4_1 a cov:Clause ;
+    cov:parentClause html:Clause-4 ;
+    cov:clauseNumber "4.1" ;
+    cov:clauseTitle "The root element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    rdfs:label "4.1 The root element"@en .
+
+html:Clause-4_1_1 a cov:Clause ;
+    cov:parentClause html:Clause-4_1 ;
+    cov:clauseNumber "4.1.1" ;
+    cov:clauseTitle "The html element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.1.1 The html element"@en .
+
+html:Clause-4_2 a cov:Clause ;
+    cov:parentClause html:Clause-4 ;
+    cov:clauseNumber "4.2" ;
+    cov:clauseTitle "Document metadata"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    rdfs:label "4.2 Document metadata"@en .
+
+html:Clause-4_2_1 a cov:Clause ;
+    cov:parentClause html:Clause-4_2 ;
+    cov:clauseNumber "4.2.1" ;
+    cov:clauseTitle "The head element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.1 The head element"@en .
+
+html:Clause-4_2_2 a cov:Clause ;
+    cov:parentClause html:Clause-4_2 ;
+    cov:clauseNumber "4.2.2" ;
+    cov:clauseTitle "The title element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.2 The title element"@en .
+
+html:Clause-4_2_3 a cov:Clause ;
+    cov:parentClause html:Clause-4_2 ;
+    cov:clauseNumber "4.2.3" ;
+    cov:clauseTitle "The base element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.3 The base element"@en .
+
+html:Clause-4_2_4 a cov:Clause ;
+    cov:parentClause html:Clause-4_2 ;
+    cov:clauseNumber "4.2.4" ;
+    cov:clauseTitle "The link element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.4 The link element"@en .
+
+html:Clause-4_2_5 a cov:Clause ;
+    cov:parentClause html:Clause-4_2 ;
+    cov:clauseNumber "4.2.5" ;
+    cov:clauseTitle "The meta element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.5 The meta element"@en .
+
+html:Clause-4_2_6 a cov:Clause ;
+    cov:parentClause html:Clause-4_2 ;
+    cov:clauseNumber "4.2.6" ;
+    cov:clauseTitle "The style element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2.6 The style element"@en .
+
+html:Clause-4_3 a cov:Clause ;
+    cov:parentClause html:Clause-4 ;
+    cov:clauseNumber "4.3" ;
+    cov:clauseTitle "Sections"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    rdfs:label "4.3 Sections"@en .
+
+html:Clause-4_3_1 a cov:Clause ;
+    cov:parentClause html:Clause-4_3 ;
+    cov:clauseNumber "4.3.1" ;
+    cov:clauseTitle "The body element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3.1 The body element"@en .
+
+html:Clause-4_3_2 a cov:Clause ;
+    cov:parentClause html:Clause-4_3 ;
+    cov:clauseNumber "4.3.2" ;
+    cov:clauseTitle "The article element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3.2 The article element"@en .
+
+html:Clause-4_3_3 a cov:Clause ;
+    cov:parentClause html:Clause-4_3 ;
+    cov:clauseNumber "4.3.3" ;
+    cov:clauseTitle "The section element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3.3 The section element"@en .
+
+html:Clause-4_3_4 a cov:Clause ;
+    cov:parentClause html:Clause-4_3 ;
+    cov:clauseNumber "4.3.4" ;
+    cov:clauseTitle "The nav element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3.4 The nav element"@en .
+
+html:Clause-4_3_5 a cov:Clause ;
+    cov:parentClause html:Clause-4_3 ;
+    cov:clauseNumber "4.3.5" ;
+    cov:clauseTitle "The aside element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3.5 The aside element"@en .
+
+html:Clause-4_3_6 a cov:Clause ;
+    cov:parentClause html:Clause-4_3 ;
+    cov:clauseNumber "4.3.6" ;
+    cov:clauseTitle "The h1 , h2 , h3 , h4 , h5 , and h6 elements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3.6 The h1 , h2 , h3 , h4 , h5 , and h6 elements"@en .
+
+html:Clause-4_3_7 a cov:Clause ;
+    cov:parentClause html:Clause-4_3 ;
+    cov:clauseNumber "4.3.7" ;
+    cov:clauseTitle "The header element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3.7 The header element"@en .
+
+html:Clause-4_3_8 a cov:Clause ;
+    cov:parentClause html:Clause-4_3 ;
+    cov:clauseNumber "4.3.8" ;
+    cov:clauseTitle "The footer element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3.8 The footer element"@en .
+
+html:Clause-4_3_9 a cov:Clause ;
+    cov:parentClause html:Clause-4_3 ;
+    cov:clauseNumber "4.3.9" ;
+    cov:clauseTitle "The address element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3.9 The address element"@en .
+
+html:Clause-4_4 a cov:Clause ;
+    cov:parentClause html:Clause-4 ;
+    cov:clauseNumber "4.4" ;
+    cov:clauseTitle "Grouping content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    rdfs:label "4.4 Grouping content"@en .
+
+html:Clause-4_4_1 a cov:Clause ;
+    cov:parentClause html:Clause-4_4 ;
+    cov:clauseNumber "4.4.1" ;
+    cov:clauseTitle "The p element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.1 The p element"@en .
+
+html:Clause-4_4_2 a cov:Clause ;
+    cov:parentClause html:Clause-4_4 ;
+    cov:clauseNumber "4.4.2" ;
+    cov:clauseTitle "The hr element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.2 The hr element"@en .
+
+html:Clause-4_4_3 a cov:Clause ;
+    cov:parentClause html:Clause-4_4 ;
+    cov:clauseNumber "4.4.3" ;
+    cov:clauseTitle "The pre element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.3 The pre element"@en .
+
+html:Clause-4_4_4 a cov:Clause ;
+    cov:parentClause html:Clause-4_4 ;
+    cov:clauseNumber "4.4.4" ;
+    cov:clauseTitle "The blockquote element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.4 The blockquote element"@en .
+
+html:Clause-4_4_5 a cov:Clause ;
+    cov:parentClause html:Clause-4_4 ;
+    cov:clauseNumber "4.4.5" ;
+    cov:clauseTitle "The ol element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.5 The ol element"@en .
+
+html:Clause-4_4_6 a cov:Clause ;
+    cov:parentClause html:Clause-4_4 ;
+    cov:clauseNumber "4.4.6" ;
+    cov:clauseTitle "The ul element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.6 The ul element"@en .
+
+html:Clause-4_4_7 a cov:Clause ;
+    cov:parentClause html:Clause-4_4 ;
+    cov:clauseNumber "4.4.7" ;
+    cov:clauseTitle "The li element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.7 The li element"@en .
+
+html:Clause-4_4_8 a cov:Clause ;
+    cov:parentClause html:Clause-4_4 ;
+    cov:clauseNumber "4.4.8" ;
+    cov:clauseTitle "The dl element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.8 The dl element"@en .
+
+html:Clause-4_4_9 a cov:Clause ;
+    cov:parentClause html:Clause-4_4 ;
+    cov:clauseNumber "4.4.9" ;
+    cov:clauseTitle "The dt element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.9 The dt element"@en .
+
+html:Clause-4_4_10 a cov:Clause ;
+    cov:parentClause html:Clause-4_4 ;
+    cov:clauseNumber "4.4.10" ;
+    cov:clauseTitle "The dd element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.10 The dd element"@en .
+
+html:Clause-4_4_11 a cov:Clause ;
+    cov:parentClause html:Clause-4_4 ;
+    cov:clauseNumber "4.4.11" ;
+    cov:clauseTitle "The figure element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.11 The figure element"@en .
+
+html:Clause-4_4_12 a cov:Clause ;
+    cov:parentClause html:Clause-4_4 ;
+    cov:clauseNumber "4.4.12" ;
+    cov:clauseTitle "The figcaption element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.12 The figcaption element"@en .
+
+html:Clause-4_4_13 a cov:Clause ;
+    cov:parentClause html:Clause-4_4 ;
+    cov:clauseNumber "4.4.13" ;
+    cov:clauseTitle "The div element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.13 The div element"@en .
+
+html:Clause-4_4_14 a cov:Clause ;
+    cov:parentClause html:Clause-4_4 ;
+    cov:clauseNumber "4.4.14" ;
+    cov:clauseTitle "The main element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4.14 The main element"@en .
+
+html:Clause-4_5 a cov:Clause ;
+    cov:parentClause html:Clause-4 ;
+    cov:clauseNumber "4.5" ;
+    cov:clauseTitle "Text-level semantics"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    rdfs:label "4.5 Text-level semantics"@en .
+
+html:Clause-4_5_1 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.1" ;
+    cov:clauseTitle "The a element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.1 The a element"@en .
+
+html:Clause-4_5_2 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.2" ;
+    cov:clauseTitle "The em element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.2 The em element"@en .
+
+html:Clause-4_5_3 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.3" ;
+    cov:clauseTitle "The strong element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.3 The strong element"@en .
+
+html:Clause-4_5_4 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.4" ;
+    cov:clauseTitle "The small element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.4 The small element"@en .
+
+html:Clause-4_5_5 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.5" ;
+    cov:clauseTitle "The s element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.5 The s element"@en .
+
+html:Clause-4_5_6 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.6" ;
+    cov:clauseTitle "The cite element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.6 The cite element"@en .
+
+html:Clause-4_5_7 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.7" ;
+    cov:clauseTitle "The q element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.7 The q element"@en .
+
+html:Clause-4_5_8 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.8" ;
+    cov:clauseTitle "The dfn element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.8 The dfn element"@en .
+
+html:Clause-4_5_9 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.9" ;
+    cov:clauseTitle "The abbr element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.9 The abbr element"@en .
+
+html:Clause-4_5_10 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.10" ;
+    cov:clauseTitle "The data element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.10 The data element"@en .
+
+html:Clause-4_5_11 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.11" ;
+    cov:clauseTitle "The time element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.11 The time element"@en .
+
+html:Clause-4_5_12 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.12" ;
+    cov:clauseTitle "The code element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.12 The code element"@en .
+
+html:Clause-4_5_13 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.13" ;
+    cov:clauseTitle "The var element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.13 The var element"@en .
+
+html:Clause-4_5_14 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.14" ;
+    cov:clauseTitle "The samp element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.14 The samp element"@en .
+
+html:Clause-4_5_15 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.15" ;
+    cov:clauseTitle "The kbd element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.15 The kbd element"@en .
+
+html:Clause-4_5_16 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.16" ;
+    cov:clauseTitle "The sub and sup elements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.16 The sub and sup elements"@en .
+
+html:Clause-4_5_17 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.17" ;
+    cov:clauseTitle "The i element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.17 The i element"@en .
+
+html:Clause-4_5_18 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.18" ;
+    cov:clauseTitle "The b element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.18 The b element"@en .
+
+html:Clause-4_5_19 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.19" ;
+    cov:clauseTitle "The u element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.19 The u element"@en .
+
+html:Clause-4_5_20 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.20" ;
+    cov:clauseTitle "The mark element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.20 The mark element"@en .
+
+html:Clause-4_5_21 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.21" ;
+    cov:clauseTitle "The ruby element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.21 The ruby element"@en .
+
+html:Clause-4_5_22 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.22" ;
+    cov:clauseTitle "The rb element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.22 The rb element"@en .
+
+html:Clause-4_5_23 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.23" ;
+    cov:clauseTitle "The rt element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.23 The rt element"@en .
+
+html:Clause-4_5_24 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.24" ;
+    cov:clauseTitle "The rtc element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.24 The rtc element"@en .
+
+html:Clause-4_5_25 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.25" ;
+    cov:clauseTitle "The rp element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.25 The rp element"@en .
+
+html:Clause-4_5_26 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.26" ;
+    cov:clauseTitle "The bdi element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.26 The bdi element"@en .
+
+html:Clause-4_5_27 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.27" ;
+    cov:clauseTitle "The bdo element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.27 The bdo element"@en .
+
+html:Clause-4_5_28 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.28" ;
+    cov:clauseTitle "The span element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.28 The span element"@en .
+
+html:Clause-4_5_29 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.29" ;
+    cov:clauseTitle "The br element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.29 The br element"@en .
+
+html:Clause-4_5_30 a cov:Clause ;
+    cov:parentClause html:Clause-4_5 ;
+    cov:clauseNumber "4.5.30" ;
+    cov:clauseTitle "The wbr element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5.30 The wbr element"@en .
+
+html:Clause-4_6 a cov:Clause ;
+    cov:parentClause html:Clause-4 ;
+    cov:clauseNumber "4.6" ;
+    cov:clauseTitle "Edits"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    rdfs:label "4.6 Edits"@en .
+
+html:Clause-4_6_1 a cov:Clause ;
+    cov:parentClause html:Clause-4_6 ;
+    cov:clauseNumber "4.6.1" ;
+    cov:clauseTitle "The ins element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.6.1 The ins element"@en .
+
+html:Clause-4_6_2 a cov:Clause ;
+    cov:parentClause html:Clause-4_6 ;
+    cov:clauseNumber "4.6.2" ;
+    cov:clauseTitle "The del element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.6.2 The del element"@en .
+
+html:Clause-4_7 a cov:Clause ;
+    cov:parentClause html:Clause-4 ;
+    cov:clauseNumber "4.7" ;
+    cov:clauseTitle "Embedded content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    rdfs:label "4.7 Embedded content"@en .
+
+html:Clause-4_7_1 a cov:Clause ;
+    cov:parentClause html:Clause-4_7 ;
+    cov:clauseNumber "4.7.1" ;
+    cov:clauseTitle "The img element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.1 The img element"@en .
+
+html:Clause-4_7_2 a cov:Clause ;
+    cov:parentClause html:Clause-4_7 ;
+    cov:clauseNumber "4.7.2" ;
+    cov:clauseTitle "The iframe element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.2 The iframe element"@en .
+
+html:Clause-4_7_3 a cov:Clause ;
+    cov:parentClause html:Clause-4_7 ;
+    cov:clauseNumber "4.7.3" ;
+    cov:clauseTitle "The embed element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.3 The embed element"@en .
+
+html:Clause-4_7_4 a cov:Clause ;
+    cov:parentClause html:Clause-4_7 ;
+    cov:clauseNumber "4.7.4" ;
+    cov:clauseTitle "The object element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.4 The object element"@en .
+
+html:Clause-4_7_5 a cov:Clause ;
+    cov:parentClause html:Clause-4_7 ;
+    cov:clauseNumber "4.7.5" ;
+    cov:clauseTitle "The param element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.5 The param element"@en .
+
+html:Clause-4_7_6 a cov:Clause ;
+    cov:parentClause html:Clause-4_7 ;
+    cov:clauseNumber "4.7.6" ;
+    cov:clauseTitle "The video element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.6 The video element"@en .
+
+html:Clause-4_7_7 a cov:Clause ;
+    cov:parentClause html:Clause-4_7 ;
+    cov:clauseNumber "4.7.7" ;
+    cov:clauseTitle "The audio element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.7 The audio element"@en .
+
+html:Clause-4_7_8 a cov:Clause ;
+    cov:parentClause html:Clause-4_7 ;
+    cov:clauseNumber "4.7.8" ;
+    cov:clauseTitle "The source element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.8 The source element"@en .
+
+html:Clause-4_7_9 a cov:Clause ;
+    cov:parentClause html:Clause-4_7 ;
+    cov:clauseNumber "4.7.9" ;
+    cov:clauseTitle "The track element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.9 The track element"@en .
+
+html:Clause-4_7_11 a cov:Clause ;
+    cov:parentClause html:Clause-4_7 ;
+    cov:clauseNumber "4.7.11" ;
+    cov:clauseTitle "The map element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.11 The map element"@en .
+
+html:Clause-4_7_12 a cov:Clause ;
+    cov:parentClause html:Clause-4_7 ;
+    cov:clauseNumber "4.7.12" ;
+    cov:clauseTitle "The area element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.12 The area element"@en .
+
+html:Clause-4_7_14 a cov:Clause ;
+    cov:parentClause html:Clause-4_7 ;
+    cov:clauseNumber "4.7.14" ;
+    cov:clauseTitle "MathML"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.14 MathML"@en .
+
+html:Clause-4_7_15 a cov:Clause ;
+    cov:parentClause html:Clause-4_7 ;
+    cov:clauseNumber "4.7.15" ;
+    cov:clauseTitle "SVG"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.15 SVG"@en .
+
+html:Clause-4_7_16 a cov:Clause ;
+    cov:parentClause html:Clause-4_7 ;
+    cov:clauseNumber "4.7.16" ;
+    cov:clauseTitle "Dimension attributes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7.16 Dimension attributes"@en .
+
+html:Clause-4_9 a cov:Clause ;
+    cov:parentClause html:Clause-4 ;
+    cov:clauseNumber "4.9" ;
+    cov:clauseTitle "Tabular data"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    rdfs:label "4.9 Tabular data"@en .
+
+html:Clause-4_9_1 a cov:Clause ;
+    cov:parentClause html:Clause-4_9 ;
+    cov:clauseNumber "4.9.1" ;
+    cov:clauseTitle "The table element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.9.1 The table element"@en .
+
+html:Clause-4_9_2 a cov:Clause ;
+    cov:parentClause html:Clause-4_9 ;
+    cov:clauseNumber "4.9.2" ;
+    cov:clauseTitle "The caption element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.9.2 The caption element"@en .
+
+html:Clause-4_9_3 a cov:Clause ;
+    cov:parentClause html:Clause-4_9 ;
+    cov:clauseNumber "4.9.3" ;
+    cov:clauseTitle "The colgroup element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.9.3 The colgroup element"@en .
+
+html:Clause-4_9_4 a cov:Clause ;
+    cov:parentClause html:Clause-4_9 ;
+    cov:clauseNumber "4.9.4" ;
+    cov:clauseTitle "The col element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.9.4 The col element"@en .
+
+html:Clause-4_9_5 a cov:Clause ;
+    cov:parentClause html:Clause-4_9 ;
+    cov:clauseNumber "4.9.5" ;
+    cov:clauseTitle "The tbody element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.9.5 The tbody element"@en .
+
+html:Clause-4_9_6 a cov:Clause ;
+    cov:parentClause html:Clause-4_9 ;
+    cov:clauseNumber "4.9.6" ;
+    cov:clauseTitle "The thead element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.9.6 The thead element"@en .
+
+html:Clause-4_9_7 a cov:Clause ;
+    cov:parentClause html:Clause-4_9 ;
+    cov:clauseNumber "4.9.7" ;
+    cov:clauseTitle "The tfoot element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.9.7 The tfoot element"@en .
+
+html:Clause-4_9_8 a cov:Clause ;
+    cov:parentClause html:Clause-4_9 ;
+    cov:clauseNumber "4.9.8" ;
+    cov:clauseTitle "The tr element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.9.8 The tr element"@en .
+
+html:Clause-4_9_9 a cov:Clause ;
+    cov:parentClause html:Clause-4_9 ;
+    cov:clauseNumber "4.9.9" ;
+    cov:clauseTitle "The td element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.9.9 The td element"@en .
+
+html:Clause-4_9_10 a cov:Clause ;
+    cov:parentClause html:Clause-4_9 ;
+    cov:clauseNumber "4.9.10" ;
+    cov:clauseTitle "The th element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.9.10 The th element"@en .
+
+html:Clause-4_10 a cov:Clause ;
+    cov:parentClause html:Clause-4 ;
+    cov:clauseNumber "4.10" ;
+    cov:clauseTitle "Forms"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    rdfs:label "4.10 Forms"@en .
+
+html:Clause-4_10_2 a cov:Clause ;
+    cov:parentClause html:Clause-4_10 ;
+    cov:clauseNumber "4.10.2" ;
+    cov:clauseTitle "Categories"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.10.2 Categories"@en .
+
+html:Clause-4_10_3 a cov:Clause ;
+    cov:parentClause html:Clause-4_10 ;
+    cov:clauseNumber "4.10.3" ;
+    cov:clauseTitle "The form element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.10.3 The form element"@en .
+
+html:Clause-4_10_4 a cov:Clause ;
+    cov:parentClause html:Clause-4_10 ;
+    cov:clauseNumber "4.10.4" ;
+    cov:clauseTitle "The label element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.10.4 The label element"@en .
+
+html:Clause-4_10_5 a cov:Clause ;
+    cov:parentClause html:Clause-4_10 ;
+    cov:clauseNumber "4.10.5" ;
+    cov:clauseTitle "The input element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.10.5 The input element"@en .
+
+html:Clause-4_10_6 a cov:Clause ;
+    cov:parentClause html:Clause-4_10 ;
+    cov:clauseNumber "4.10.6" ;
+    cov:clauseTitle "The button element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.10.6 The button element"@en .
+
+html:Clause-4_10_7 a cov:Clause ;
+    cov:parentClause html:Clause-4_10 ;
+    cov:clauseNumber "4.10.7" ;
+    cov:clauseTitle "The select element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.10.7 The select element"@en .
+
+html:Clause-4_10_8 a cov:Clause ;
+    cov:parentClause html:Clause-4_10 ;
+    cov:clauseNumber "4.10.8" ;
+    cov:clauseTitle "The datalist element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.10.8 The datalist element"@en .
+
+html:Clause-4_10_9 a cov:Clause ;
+    cov:parentClause html:Clause-4_10 ;
+    cov:clauseNumber "4.10.9" ;
+    cov:clauseTitle "The optgroup element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.10.9 The optgroup element"@en .
+
+html:Clause-4_10_10 a cov:Clause ;
+    cov:parentClause html:Clause-4_10 ;
+    cov:clauseNumber "4.10.10" ;
+    cov:clauseTitle "The option element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.10.10 The option element"@en .
+
+html:Clause-4_10_11 a cov:Clause ;
+    cov:parentClause html:Clause-4_10 ;
+    cov:clauseNumber "4.10.11" ;
+    cov:clauseTitle "The textarea element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.10.11 The textarea element"@en .
+
+html:Clause-4_10_12 a cov:Clause ;
+    cov:parentClause html:Clause-4_10 ;
+    cov:clauseNumber "4.10.12" ;
+    cov:clauseTitle "The keygen element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.10.12 The keygen element"@en .
+
+html:Clause-4_10_13 a cov:Clause ;
+    cov:parentClause html:Clause-4_10 ;
+    cov:clauseNumber "4.10.13" ;
+    cov:clauseTitle "The output element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.10.13 The output element"@en .
+
+html:Clause-4_10_14 a cov:Clause ;
+    cov:parentClause html:Clause-4_10 ;
+    cov:clauseNumber "4.10.14" ;
+    cov:clauseTitle "The progress element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.10.14 The progress element"@en .
+
+html:Clause-4_10_15 a cov:Clause ;
+    cov:parentClause html:Clause-4_10 ;
+    cov:clauseNumber "4.10.15" ;
+    cov:clauseTitle "The meter element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.10.15 The meter element"@en .
+
+html:Clause-4_10_16 a cov:Clause ;
+    cov:parentClause html:Clause-4_10 ;
+    cov:clauseNumber "4.10.16" ;
+    cov:clauseTitle "The fieldset element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.10.16 The fieldset element"@en .
+
+html:Clause-4_10_17 a cov:Clause ;
+    cov:parentClause html:Clause-4_10 ;
+    cov:clauseNumber "4.10.17" ;
+    cov:clauseTitle "The legend element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.10.17 The legend element"@en .
+
+html:Clause-4_11 a cov:Clause ;
+    cov:parentClause html:Clause-4 ;
+    cov:clauseNumber "4.11" ;
+    cov:clauseTitle "Scripting"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    rdfs:label "4.11 Scripting"@en .
+
+html:Clause-4_11_1 a cov:Clause ;
+    cov:parentClause html:Clause-4_11 ;
+    cov:clauseNumber "4.11.1" ;
+    cov:clauseTitle "The script element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.11.1 The script element"@en .
+
+html:Clause-4_11_2 a cov:Clause ;
+    cov:parentClause html:Clause-4_11 ;
+    cov:clauseNumber "4.11.2" ;
+    cov:clauseTitle "The noscript element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.11.2 The noscript element"@en .
+
+html:Clause-4_11_3 a cov:Clause ;
+    cov:parentClause html:Clause-4_11 ;
+    cov:clauseNumber "4.11.3" ;
+    cov:clauseTitle "The template element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.11.3 The template element"@en .
+
+html:Clause-4_11_4 a cov:Clause ;
+    cov:parentClause html:Clause-4_11 ;
+    cov:clauseNumber "4.11.4" ;
+    cov:clauseTitle "The canvas element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "4.11.4 The canvas element"@en .

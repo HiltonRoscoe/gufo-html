@@ -36,7 +36,7 @@
 #   HtmlLanguage — abstract individual, then AbstractIndividualType.
 #   ConcreteSyntax, HtmlSyntax, XhtmlSyntax, XmlWellFormedness — abstract
 #     individual, then AbstractIndividualType.
-#   HtmlNamespace — abstract individual, then AbstractIndividualType.
+#   ElementNamespace, HtmlNamespace — abstract individual, then AbstractIndividualType.
 #   ContentModel — abstract individual, then AbstractIndividualType.
 #   HtmlDocument — object, then Kind (functional complex, not gufo:Object).
 #   HtmlSyntaxDocument, XhtmlSyntaxDocument — object, then SubKind.
@@ -116,8 +116,15 @@ html:signaledBy a owl:ObjectProperty ;
 # Namespace, document, element
 # ---------------------------------------------------------------------------
 
-html:HtmlNamespace a owl:Class , gufo:AbstractIndividualType ;
+html:ElementNamespace a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "element namespace"@en ;
+    skos:definition "A namespace that, with a local name, picks out an element type. The HTML namespace is one. A foreign element in an HTML document uses another."@en ;
+    cov:clauseNumber "2.1.2" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a second HTML namespace."@en .
+
+html:HtmlNamespace a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf html:ElementNamespace ;
     rdfs:label "HTML namespace"@en ;
     skos:definition "The namespace http://www.w3.org/1999/xhtml. Elements defined by this recommendation are in this namespace except where a clause says otherwise. In the HTML syntax the colon is not a namespace prefix."@en ;
     cov:clauseNumber "2.8" ;
@@ -126,7 +133,7 @@ html:HtmlNamespace a owl:Class , gufo:AbstractIndividualType ;
 html:namespaceUri a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:label "namespace URI"@en ;
     skos:definition "The namespace name, as an IRI string."@en ;
-    rdfs:domain html:HtmlNamespace ;
+    rdfs:domain html:ElementNamespace ;
     rdfs:range xsd:anyURI ;
     cov:clauseNumber "2.8" .
 
@@ -162,7 +169,7 @@ html:inNamespace a owl:ObjectProperty , owl:FunctionalProperty ;
     rdfs:label "in namespace"@en ;
     skos:definition "Relates an element type to the namespace of its expanded name."@en ;
     rdfs:domain html:ElementType ;
-    rdfs:range html:HtmlNamespace ;
+    rdfs:range html:ElementNamespace ;
     cov:clauseNumber "2.1.2" .
 
 html:hasContentModel a owl:ObjectProperty , owl:FunctionalProperty ;

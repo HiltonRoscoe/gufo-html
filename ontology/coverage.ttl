@@ -100,3 +100,792 @@ html:Coverage-12_3 a cov:ClauseCoverage ;
     cov:status "encoded" ;
     cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#applicationXhtmlXml> ;
     rdfs:label "12.3 coverage"@en .
+
+# ELEMENT-CATALOG-LEAVES
+
+html:Coverage-3_2_4_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.4.1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#MetadataContent> ;
+    rdfs:label "3.2.4.1.1 coverage"@en .
+
+html:Coverage-3_2_4_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.4.1.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#FlowContent> ;
+    rdfs:label "3.2.4.1.2 coverage"@en .
+
+html:Coverage-3_2_4_1_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.4.1.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#SectioningContent> ;
+    rdfs:label "3.2.4.1.3 coverage"@en .
+
+html:Coverage-3_2_4_1_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.4.1.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#HeadingContent> ;
+    rdfs:label "3.2.4.1.4 coverage"@en .
+
+html:Coverage-3_2_4_1_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.4.1.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#PhrasingContent> ;
+    rdfs:label "3.2.4.1.5 coverage"@en .
+
+html:Coverage-3_2_4_1_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.4.1.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#EmbeddedContent> ;
+    rdfs:label "3.2.4.1.6 coverage"@en .
+
+html:Coverage-3_2_4_1_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.4.1.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#InteractiveContent> ;
+    rdfs:label "3.2.4.1.7 coverage"@en .
+
+html:Coverage-3_2_4_1_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.4.1.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#PalpableContent> ;
+    rdfs:label "3.2.4.1.8 coverage"@en .
+
+html:Coverage-3_2_4_1_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.4.1.9" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#ScriptSupportingElement> ;
+    rdfs:label "3.2.4.1.9 coverage"@en .
+
+html:Coverage-3_2_4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.4.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 3.2.4.2 gives a transparent element the content model of its parent. The allowed children are not one fixed class, so an all-values-from restriction would name the wrong model. Child order remains the limit recorded for section 3.2.4."@en ;
+    rdfs:label "3.2.4.2 coverage"@en .
+
+html:Coverage-3_2_4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.4.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 3.2.4.3 groups consecutive phrasing content into paragraphs by walking the children in order. OWL 2 DL has no sequence constructor, so that grouping is not an axiom. The phrasing-content class is not a paragraph."@en ;
+    rdfs:label "3.2.4.3 coverage"@en .
+
+html:Coverage-3_2_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#AccessKeyAttribute>,
+                    <https://hiltonroscoe.com/ns/gufo/html#ClassAttribute>,
+                    <https://hiltonroscoe.com/ns/gufo/html#ContentEditableAttribute>,
+                    <https://hiltonroscoe.com/ns/gufo/html#DirAttribute>,
+                    <https://hiltonroscoe.com/ns/gufo/html#HiddenAttribute>,
+                    <https://hiltonroscoe.com/ns/gufo/html#IdAttribute>,
+                    <https://hiltonroscoe.com/ns/gufo/html#LangAttribute>,
+                    <https://hiltonroscoe.com/ns/gufo/html#SpellcheckAttribute>,
+                    <https://hiltonroscoe.com/ns/gufo/html#StyleAttribute>,
+                    <https://hiltonroscoe.com/ns/gufo/html#TabIndexAttribute>,
+                    <https://hiltonroscoe.com/ns/gufo/html#TitleAttribute>,
+                    <https://hiltonroscoe.com/ns/gufo/html#TranslateAttribute>,
+                    <https://hiltonroscoe.com/ns/gufo/html#EventHandlerAttribute>,
+                    <https://hiltonroscoe.com/ns/gufo/html#AttributeType> ;
+    rdfs:label "3.2.5 coverage"@en .
+
+html:Coverage-3_2_5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.5.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 3.2.5.1 requires an id value to be unique among the elements of that one document. An OWL key on the element would make the value unique across every document, which this recommendation does not say. The id attribute class is declared. The per-document uniqueness is not an axiom."@en ;
+    rdfs:label "3.2.5.1 coverage"@en .
+
+html:Coverage-3_2_5_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.5.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#TitleAttribute> ;
+    rdfs:label "3.2.5.2 coverage"@en .
+
+html:Coverage-3_2_5_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.5.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 3.2.5.3 requires the lang and xml:lang values to be BCP 47 language tags. https://hiltonroscoe.com/ns/gufo/bcp47# models RFC 5646 and RFC 4647, and this recommendation cites undated bcp47.txt, so the editions differ. This module does not import that ontology and does not declare a second language-tag class."@en ;
+    rdfs:label "3.2.5.3 coverage"@en .
+
+html:Coverage-3_2_5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.5.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#TranslateAttribute>,
+                    <https://hiltonroscoe.com/ns/gufo/html#TranslateKeyword> ;
+    rdfs:label "3.2.5.4 coverage"@en .
+
+html:Coverage-3_2_5_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.5.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 3.2.5.5 defines xml:base by XML Base. https://hiltonroscoe.com/ns/gufo/xmlbase# models XML Base (Second Edition), 28 January 2009, and this recommendation cites an undated latest-version link. This module does not import that ontology. Resolving a base URI is that specification's procedure, not an axiom here."@en ;
+    rdfs:label "3.2.5.5 coverage"@en .
+
+html:Coverage-3_2_5_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.5.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 3.2.5.6 enumerates the dir keywords ltr, rtl, and auto, and those keywords are a closed class. The auto state chooses a direction by scanning the text in order. OWL 2 DL does not state that scan."@en ;
+    rdfs:label "3.2.5.6 coverage"@en .
+
+html:Coverage-3_2_5_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.5.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#ClassAttribute> ;
+    rdfs:label "3.2.5.7 coverage"@en .
+
+html:Coverage-3_2_5_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.5.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 3.2.5.8 says the style attribute's value is a CSS declaration block. No CSS ontology is on main. This recommendation cites undated CSS 2.1, so this module does not import https://hiltonroscoe.com/ns/gufo/css# and does not declare CSS properties."@en ;
+    rdfs:label "3.2.5.8 coverage"@en .
+
+html:Coverage-3_2_5_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.5.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 3.2.5.9 names custom attributes by a pattern, data- followed by a name that must not contain uppercase letters. That pattern is not an enumeration of attribute individuals, and this module does not state it as a regular expression. The data-* attribute class is the attribute kind."@en ;
+    rdfs:label "3.2.5.9 coverage"@en .
+
+html:Coverage-4_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#HtmlElementType> ;
+    rdfs:label "4.1.1 coverage"@en .
+
+html:Coverage-4_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#HeadElementType> ;
+    rdfs:label "4.2.1 coverage"@en .
+
+html:Coverage-4_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#TitleElementType> ;
+    rdfs:label "4.2.2 coverage"@en .
+
+html:Coverage-4_2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#BaseElementType> ;
+    rdfs:label "4.2.3 coverage"@en .
+
+html:Coverage-4_2_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#LinkElementType> ;
+    rdfs:label "4.2.4 coverage"@en .
+
+html:Coverage-4_2_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#MetaElementType> ;
+    rdfs:label "4.2.5 coverage"@en .
+
+html:Coverage-4_2_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#StyleElementType> ;
+    rdfs:label "4.2.6 coverage"@en .
+
+html:Coverage-4_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#BodyElementType> ;
+    rdfs:label "4.3.1 coverage"@en .
+
+html:Coverage-4_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#ArticleElementType> ;
+    rdfs:label "4.3.2 coverage"@en .
+
+html:Coverage-4_3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#SectionElementType> ;
+    rdfs:label "4.3.3 coverage"@en .
+
+html:Coverage-4_3_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#NavElementType> ;
+    rdfs:label "4.3.4 coverage"@en .
+
+html:Coverage-4_3_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#AsideElementType> ;
+    rdfs:label "4.3.5 coverage"@en .
+
+html:Coverage-4_3_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#H1ElementType>,
+                    <https://hiltonroscoe.com/ns/gufo/html#H2ElementType>,
+                    <https://hiltonroscoe.com/ns/gufo/html#H3ElementType>,
+                    <https://hiltonroscoe.com/ns/gufo/html#H4ElementType>,
+                    <https://hiltonroscoe.com/ns/gufo/html#H5ElementType>,
+                    <https://hiltonroscoe.com/ns/gufo/html#H6ElementType> ;
+    rdfs:label "4.3.6 coverage"@en .
+
+html:Coverage-4_3_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#HeaderElementType> ;
+    rdfs:label "4.3.7 coverage"@en .
+
+html:Coverage-4_3_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#FooterElementType> ;
+    rdfs:label "4.3.8 coverage"@en .
+
+html:Coverage-4_3_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3.9" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#AddressElementType> ;
+    rdfs:label "4.3.9 coverage"@en .
+
+html:Coverage-4_4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#PElementType> ;
+    rdfs:label "4.4.1 coverage"@en .
+
+html:Coverage-4_4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#HrElementType> ;
+    rdfs:label "4.4.2 coverage"@en .
+
+html:Coverage-4_4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#PreElementType> ;
+    rdfs:label "4.4.3 coverage"@en .
+
+html:Coverage-4_4_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#BlockquoteElementType> ;
+    rdfs:label "4.4.4 coverage"@en .
+
+html:Coverage-4_4_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#OlElementType> ;
+    rdfs:label "4.4.5 coverage"@en .
+
+html:Coverage-4_4_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#UlElementType> ;
+    rdfs:label "4.4.6 coverage"@en .
+
+html:Coverage-4_4_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#LiElementType> ;
+    rdfs:label "4.4.7 coverage"@en .
+
+html:Coverage-4_4_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#DlElementType> ;
+    rdfs:label "4.4.8 coverage"@en .
+
+html:Coverage-4_4_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.9" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#DtElementType> ;
+    rdfs:label "4.4.9 coverage"@en .
+
+html:Coverage-4_4_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#DdElementType> ;
+    rdfs:label "4.4.10 coverage"@en .
+
+html:Coverage-4_4_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.11" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#FigureElementType> ;
+    rdfs:label "4.4.11 coverage"@en .
+
+html:Coverage-4_4_12 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.12" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#FigcaptionElementType> ;
+    rdfs:label "4.4.12 coverage"@en .
+
+html:Coverage-4_4_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.13" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#DivElementType> ;
+    rdfs:label "4.4.13 coverage"@en .
+
+html:Coverage-4_4_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4.14" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#MainElementType> ;
+    rdfs:label "4.4.14 coverage"@en .
+
+html:Coverage-4_5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#AElementType> ;
+    rdfs:label "4.5.1 coverage"@en .
+
+html:Coverage-4_5_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#EmElementType> ;
+    rdfs:label "4.5.2 coverage"@en .
+
+html:Coverage-4_5_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#StrongElementType> ;
+    rdfs:label "4.5.3 coverage"@en .
+
+html:Coverage-4_5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#SmallElementType> ;
+    rdfs:label "4.5.4 coverage"@en .
+
+html:Coverage-4_5_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#SElementType> ;
+    rdfs:label "4.5.5 coverage"@en .
+
+html:Coverage-4_5_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#CiteElementType> ;
+    rdfs:label "4.5.6 coverage"@en .
+
+html:Coverage-4_5_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#QElementType> ;
+    rdfs:label "4.5.7 coverage"@en .
+
+html:Coverage-4_5_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#DfnElementType> ;
+    rdfs:label "4.5.8 coverage"@en .
+
+html:Coverage-4_5_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.9" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#AbbrElementType> ;
+    rdfs:label "4.5.9 coverage"@en .
+
+html:Coverage-4_5_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#DataElementType> ;
+    rdfs:label "4.5.10 coverage"@en .
+
+html:Coverage-4_5_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.11" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#TimeElementType> ;
+    rdfs:label "4.5.11 coverage"@en .
+
+html:Coverage-4_5_12 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.12" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#CodeElementType> ;
+    rdfs:label "4.5.12 coverage"@en .
+
+html:Coverage-4_5_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.13" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#VarElementType> ;
+    rdfs:label "4.5.13 coverage"@en .
+
+html:Coverage-4_5_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.14" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#SampElementType> ;
+    rdfs:label "4.5.14 coverage"@en .
+
+html:Coverage-4_5_15 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.15" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#KbdElementType> ;
+    rdfs:label "4.5.15 coverage"@en .
+
+html:Coverage-4_5_16 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.16" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#SubElementType>,
+                    <https://hiltonroscoe.com/ns/gufo/html#SupElementType> ;
+    rdfs:label "4.5.16 coverage"@en .
+
+html:Coverage-4_5_17 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.17" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#IElementType> ;
+    rdfs:label "4.5.17 coverage"@en .
+
+html:Coverage-4_5_18 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.18" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#BElementType> ;
+    rdfs:label "4.5.18 coverage"@en .
+
+html:Coverage-4_5_19 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.19" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#UElementType> ;
+    rdfs:label "4.5.19 coverage"@en .
+
+html:Coverage-4_5_20 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.20" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#MarkElementType> ;
+    rdfs:label "4.5.20 coverage"@en .
+
+html:Coverage-4_5_21 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.21" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#RubyElementType> ;
+    rdfs:label "4.5.21 coverage"@en .
+
+html:Coverage-4_5_22 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.22" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#RbElementType> ;
+    rdfs:label "4.5.22 coverage"@en .
+
+html:Coverage-4_5_23 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.23" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#RtElementType> ;
+    rdfs:label "4.5.23 coverage"@en .
+
+html:Coverage-4_5_24 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.24" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#RtcElementType> ;
+    rdfs:label "4.5.24 coverage"@en .
+
+html:Coverage-4_5_25 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.25" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#RpElementType> ;
+    rdfs:label "4.5.25 coverage"@en .
+
+html:Coverage-4_5_26 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.26" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#BdiElementType> ;
+    rdfs:label "4.5.26 coverage"@en .
+
+html:Coverage-4_5_27 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.27" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#BdoElementType> ;
+    rdfs:label "4.5.27 coverage"@en .
+
+html:Coverage-4_5_28 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.28" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#SpanElementType> ;
+    rdfs:label "4.5.28 coverage"@en .
+
+html:Coverage-4_5_29 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.29" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#BrElementType> ;
+    rdfs:label "4.5.29 coverage"@en .
+
+html:Coverage-4_5_30 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.5.30" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#WbrElementType> ;
+    rdfs:label "4.5.30 coverage"@en .
+
+html:Coverage-4_6_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.6.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#InsElementType> ;
+    rdfs:label "4.6.1 coverage"@en .
+
+html:Coverage-4_6_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.6.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#DelElementType> ;
+    rdfs:label "4.6.2 coverage"@en .
+
+html:Coverage-4_7_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#ImgElementType> ;
+    rdfs:label "4.7.1 coverage"@en .
+
+html:Coverage-4_7_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#IframeElementType> ;
+    rdfs:label "4.7.2 coverage"@en .
+
+html:Coverage-4_7_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#EmbedElementType> ;
+    rdfs:label "4.7.3 coverage"@en .
+
+html:Coverage-4_7_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#ObjectElementType> ;
+    rdfs:label "4.7.4 coverage"@en .
+
+html:Coverage-4_7_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#ParamElementType> ;
+    rdfs:label "4.7.5 coverage"@en .
+
+html:Coverage-4_7_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#VideoElementType> ;
+    rdfs:label "4.7.6 coverage"@en .
+
+html:Coverage-4_7_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#AudioElementType> ;
+    rdfs:label "4.7.7 coverage"@en .
+
+html:Coverage-4_7_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#SourceElementType> ;
+    rdfs:label "4.7.8 coverage"@en .
+
+html:Coverage-4_7_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.9" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#TrackElementType> ;
+    rdfs:label "4.7.9 coverage"@en .
+
+html:Coverage-4_7_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.11" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#MapElementType> ;
+    rdfs:label "4.7.11 coverage"@en .
+
+html:Coverage-4_7_12 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.12" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#AreaElementType> ;
+    rdfs:label "4.7.12 coverage"@en .
+
+html:Coverage-4_7_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.14" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 4.7.14 places the math element in the embedded, phrasing, and flow categories, and that category axiom is stated on the math element type. The user-agent steps that wrap stray text in an mtext element and replace a broken subtree with an merror element are ordered recovery steps. OWL 2 DL does not state those steps. MathML element semantics belong to MathML. https://hiltonroscoe.com/ns/gufo/mathml# models MathML Core rather than the undated MathML this recommendation cites, so this module does not import it and the math element is not a subclass of a class from that ontology."@en ;
+    rdfs:label "4.7.14 coverage"@en .
+
+html:Coverage-4_7_15 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.15" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 4.7.15 places the svg element in the embedded, phrasing, and flow categories, and that category axiom is stated on the svg element type. Exporting an SVG fragment, and the rules for foreign content inside it, are procedures this module does not state. https://hiltonroscoe.com/ns/gufo/svg2# models SVG 2 rather than the undated SVG 1.1 this recommendation cites, so this module does not import it and the svg element is not a subclass of a class from that ontology."@en ;
+    rdfs:label "4.7.15 coverage"@en .
+
+html:Coverage-4_7_16 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.7.16" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 4.7.16 defines the width and height attributes and requires each value to be a non-negative integer. Those attribute types and that value type are axioms. The same section also requires the two numbers to stay within half a pixel of the resource's aspect ratio. That inequality is not an OWL axiom."@en ;
+    rdfs:label "4.7.16 coverage"@en .
+
+html:Coverage-4_9_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.9.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#TableElementType> ;
+    rdfs:label "4.9.1 coverage"@en .
+
+html:Coverage-4_9_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.9.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#CaptionElementType> ;
+    rdfs:label "4.9.2 coverage"@en .
+
+html:Coverage-4_9_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.9.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#ColgroupElementType> ;
+    rdfs:label "4.9.3 coverage"@en .
+
+html:Coverage-4_9_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.9.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#ColElementType> ;
+    rdfs:label "4.9.4 coverage"@en .
+
+html:Coverage-4_9_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.9.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#TbodyElementType> ;
+    rdfs:label "4.9.5 coverage"@en .
+
+html:Coverage-4_9_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.9.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#TheadElementType> ;
+    rdfs:label "4.9.6 coverage"@en .
+
+html:Coverage-4_9_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.9.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#TfootElementType> ;
+    rdfs:label "4.9.7 coverage"@en .
+
+html:Coverage-4_9_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.9.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#TrElementType> ;
+    rdfs:label "4.9.8 coverage"@en .
+
+html:Coverage-4_9_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.9.9" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#TdElementType> ;
+    rdfs:label "4.9.9 coverage"@en .
+
+html:Coverage-4_9_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.9.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#ThElementType> ;
+    rdfs:label "4.9.10 coverage"@en .
+
+html:Coverage-4_10_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#FormAssociatedElement>,
+                    <https://hiltonroscoe.com/ns/gufo/html#ListedElement>,
+                    <https://hiltonroscoe.com/ns/gufo/html#LabelableElement>,
+                    <https://hiltonroscoe.com/ns/gufo/html#SubmittableElement>,
+                    <https://hiltonroscoe.com/ns/gufo/html#ResettableElement>,
+                    <https://hiltonroscoe.com/ns/gufo/html#ReassociateableElement> ;
+    rdfs:label "4.10.2 coverage"@en .
+
+html:Coverage-4_10_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#FormElementType> ;
+    rdfs:label "4.10.3 coverage"@en .
+
+html:Coverage-4_10_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#LabelElementType> ;
+    rdfs:label "4.10.4 coverage"@en .
+
+html:Coverage-4_10_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#InputElementType> ;
+    rdfs:label "4.10.5 coverage"@en .
+
+html:Coverage-4_10_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#ButtonElementType> ;
+    rdfs:label "4.10.6 coverage"@en .
+
+html:Coverage-4_10_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#SelectElementType> ;
+    rdfs:label "4.10.7 coverage"@en .
+
+html:Coverage-4_10_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#DatalistElementType> ;
+    rdfs:label "4.10.8 coverage"@en .
+
+html:Coverage-4_10_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10.9" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#OptgroupElementType> ;
+    rdfs:label "4.10.9 coverage"@en .
+
+html:Coverage-4_10_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#OptionElementType> ;
+    rdfs:label "4.10.10 coverage"@en .
+
+html:Coverage-4_10_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10.11" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#TextareaElementType> ;
+    rdfs:label "4.10.11 coverage"@en .
+
+html:Coverage-4_10_12 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10.12" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#KeygenElementType> ;
+    rdfs:label "4.10.12 coverage"@en .
+
+html:Coverage-4_10_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10.13" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#OutputElementType> ;
+    rdfs:label "4.10.13 coverage"@en .
+
+html:Coverage-4_10_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10.14" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#ProgressElementType> ;
+    rdfs:label "4.10.14 coverage"@en .
+
+html:Coverage-4_10_15 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10.15" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#MeterElementType> ;
+    rdfs:label "4.10.15 coverage"@en .
+
+html:Coverage-4_10_16 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10.16" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#FieldsetElementType> ;
+    rdfs:label "4.10.16 coverage"@en .
+
+html:Coverage-4_10_17 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.10.17" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#LegendElementType> ;
+    rdfs:label "4.10.17 coverage"@en .
+
+html:Coverage-4_11_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.11.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#ScriptElementType> ;
+    rdfs:label "4.11.1 coverage"@en .
+
+html:Coverage-4_11_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.11.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#NoscriptElementType> ;
+    rdfs:label "4.11.2 coverage"@en .
+
+html:Coverage-4_11_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.11.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#TemplateElementType> ;
+    rdfs:label "4.11.3 coverage"@en .
+
+html:Coverage-4_11_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.11.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#CanvasElementType> ;
+    rdfs:label "4.11.4 coverage"@en .

@@ -18,6 +18,8 @@
         No media-type class is declared in this namespace.
         This spine declares no domain class. The document module declares the
         language, the authoring document, the element, and the parse event.
+        The elements module declares the element types, content categories,
+        and global attributes. Ordered child lists stay recorded.
         The reference rows below are copied
         from docs/clause-map.md and are fixed before any axiom of a construct.
         Publication, formal language, constraint, violation, amends, and alignsWith
