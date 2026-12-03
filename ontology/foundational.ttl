@@ -5,13 +5,20 @@
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 <https://hiltonroscoe.com/ns/gufo/html#> a owl:Ontology ;
-    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xmlmedia#> ;
     dc:title "gUFO-HTML spine"@en ;
     rdfs:comment """
         Phase 1 spine of HTML5, W3C Recommendation, 28 October 2014.
         The pinned copy is references/REC-html5-20141028.html.
-        gUFO and markup are imported. No other ontology is imported.
-        No domain class is declared. The reference rows below are copied
+        gUFO and markup are imported.
+        RFC 7303 is imported too: T5, same construct, editions match.
+        text/html and application/xhtml+xml use xmlmedia:MediaType.
+        No media-type class is declared in this namespace.
+        This spine declares no domain class. The document module declares the
+        language, the authoring document, the element, and the parse event.
+        The reference rows below are copied
         from docs/clause-map.md and are fixed before any axiom of a construct.
         Publication, formal language, constraint, violation, amends, and alignsWith
         stay in https://hiltonroscoe.com/ns/gufo/markup#.
@@ -138,8 +145,8 @@
         No owner axiom is false of a media type, and this specification does not
         need a new media-type class. T5, same construct. A later module that names
         text/html or application/xhtml+xml owl:imports that ontology and uses
-        xmlmedia:MediaType. This spine does not import it, and it does not declare
-        a media-type class.
+        xmlmedia:MediaType. This ontology imports that module for the T5 row,
+        and it does not declare a media-type class.
 
         Web IDL, ECMAScript 5.1, the HTTP/1.1 RFC set 7230 through 7235, and the
         Unicode Standard at an undated versions address. No ontology on main. T4.

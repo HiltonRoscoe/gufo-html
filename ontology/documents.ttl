@@ -1,0 +1,329 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, copied before any axiom. The spine comment is the full table.
+# This module imports gUFO, markup, and the RFC 7303 ontology.
+# T5 for RFC 7303: editions match, no owner axiom is false of a media type,
+# and this specification does not need a new media-type class.
+# text/html and application/xhtml+xml are individuals of xmlmedia:MediaType.
+#
+# XML. T2. Cited edition is the undated latest-version link. The modeled
+# edition is XML 1.0 Fifth Edition, 26 November 2008. Not an import.
+# Not a subclass. This owner axiom is false of an HTML-syntax document:
+# an XML document matches the XML document production and its well-formedness
+# constraints. Section 8.2 says the HTML syntax is a separate language.
+# markup:alignsWith is stated only in ontology/alignment.ttl.
+#
+# SGML. T2. The text says neither authoring format is an SGML application.
+# Section 8.2 returns the HTML syntax to a non-SGML basis. Not an import.
+# Not a subclass. This owner axiom is false: an SGML document is a character
+# sequence organized as an SGML document instance with a document type
+# definition. Alignment is in ontology/alignment.ttl.
+#
+# DOM. T4. No ontology on main. Not an import. This module does not declare
+# the DOM node classes. Section 3.1 and section 3.2.2 stay recorded.
+#
+# gUFO, particular then stereotype:
+#   HtmlRecommendation — object, then SubKind of markup:Recommendation.
+#   HtmlLanguage — abstract individual, then AbstractIndividualType.
+#   ConcreteSyntax, HtmlSyntax, XhtmlSyntax, XmlWellFormedness — abstract
+#     individual, then AbstractIndividualType.
+#   HtmlNamespace — abstract individual, then AbstractIndividualType.
+#   ContentModel — abstract individual, then AbstractIndividualType.
+#   HtmlDocument — object, then Kind (functional complex, not gufo:Object).
+#   HtmlSyntaxDocument, XhtmlSyntaxDocument — object, then SubKind.
+#   ConformingDocument — object, then Role.
+#   Element — object, then Kind (functional complex).
+#   RootElement — object, then SubKind.
+#   ElementType — types, then Type. No endurant stereotype.
+#   HtmlElementType — object, then SubKind, and an instance of ElementType.
+#   Attribute — intrinsic mode, then Kind.
+#   HtmlProcessor — object, then Kind of gufo:Object.
+#   HtmlParse — event, then EventType.
+#   SemanticMisuse — situation, then SituationType.
+#   IntendedPurpose — abstract individual, then the markup constraint class.
+
+<https://hiltonroscoe.com/ns/gufo/html#documents> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xmlmedia#> ;
+    dc:title "gUFO-HTML documents"@en ;
+    rdfs:comment "Authoring document, element, syntax, and parse event for HTML5, W3C Recommendation, 28 October 2014. The spine declares no domain class. This module does not import the XML, SGML, or DOM ontologies."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Publication and language
+# ---------------------------------------------------------------------------
+
+html:HtmlRecommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "HTML recommendation"@en ;
+    skos:definition "The W3C Recommendation that states the HTML language. The tracked edition is HTML5, 28 October 2014."@en ;
+    rdfs:comment "Object, then SubKind. Not a second publication kind. The publication is not the formal language."@en .
+
+html:HtmlLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "HTML language"@en ;
+    skos:definition "The abstract language for documents and applications stated by this recommendation. The HTML syntax and the XHTML syntax are two concrete syntaxes of this one language. A different rule-set is a different language."@en ;
+    cov:clauseNumber "1.6" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a document and not a kind of object."@en .
+
+html:ConcreteSyntax a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "concrete syntax"@en ;
+    skos:definition "A rule-set for transmitting a resource that uses the HTML language. This recommendation defines two such syntaxes."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en .
+
+html:HtmlSyntax a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf html:ConcreteSyntax ;
+    owl:disjointWith html:XhtmlSyntax , html:XmlWellFormedness ;
+    rdfs:label "HTML syntax"@en ;
+    skos:definition "The concrete syntax suggested for most authors, version 5.0 of the HTML syntax. It is not the XML document production and it is not an SGML application. A resource labeled text/html is processed with these rules."@en ;
+    cov:clauseNumber "8.2" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Disjoint with the XHTML syntax and with XML well-formedness. The tokenizer steps are not this class."@en .
+
+html:XhtmlSyntax a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf html:ConcreteSyntax ;
+    rdfs:label "XHTML syntax"@en ;
+    skos:definition "The concrete syntax that is an application of XML, version 5.0 of the XHTML syntax. This recommendation adds no syntax-level requirement beyond the cited XML and Namespaces rules. A resource labeled application/xhtml+xml is processed as XML."@en ;
+    cov:clauseNumber "9.1" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a subclass of an XML document. The cited XML edition is undated, so the XML ontology is not imported."@en .
+
+html:XmlWellFormedness a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "XML well-formedness"@en ;
+    skos:definition "The rule that a document matches the XML document production and its well-formedness constraints. Stated here because the XML ontology is not imported. An HTML-syntax document does not obey this rule."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A local statement of the owner axiom that is false of an HTML-syntax document. Not a class of https://hiltonroscoe.com/ns/gufo/xml#."@en .
+
+html:signaledBy a owl:ObjectProperty ;
+    rdfs:label "signaled by"@en ;
+    skos:definition "Relates a concrete syntax to the media type whose label selects that syntax."@en ;
+    rdfs:domain html:ConcreteSyntax ;
+    rdfs:range xmlmedia:MediaType ;
+    cov:clauseNumber "12.1" .
+
+# ---------------------------------------------------------------------------
+# Namespace, document, element
+# ---------------------------------------------------------------------------
+
+html:HtmlNamespace a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "HTML namespace"@en ;
+    skos:definition "The namespace http://www.w3.org/1999/xhtml. Elements defined by this recommendation are in this namespace except where a clause says otherwise. In the HTML syntax the colon is not a namespace prefix."@en ;
+    cov:clauseNumber "2.8" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en .
+
+html:namespaceUri a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "namespace URI"@en ;
+    skos:definition "The namespace name, as an IRI string."@en ;
+    rdfs:domain html:HtmlNamespace ;
+    rdfs:range xsd:anyURI ;
+    cov:clauseNumber "2.8" .
+
+html:hasConcreteSyntax a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has concrete syntax"@en ;
+    skos:definition "Relates a document to the one concrete syntax it is written in."@en ;
+    rdfs:domain html:HtmlDocument ;
+    rdfs:range html:ConcreteSyntax ;
+    cov:clauseNumber "8.1" .
+
+html:hasRootElement a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has root element"@en ;
+    skos:definition "Relates a document to its single root element."@en ;
+    rdfs:domain html:HtmlDocument ;
+    rdfs:range html:RootElement ;
+    cov:clauseNumber "8.1" .
+
+html:hasElementType a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has element type"@en ;
+    skos:definition "Relates an element to the one element type named by its local name and namespace."@en ;
+    rdfs:domain html:Element ;
+    rdfs:range html:ElementType ;
+    cov:clauseNumber "2.1.2" .
+
+html:hasLocalName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "has local name"@en ;
+    skos:definition "The local name that, with a namespace, picks out an element type."@en ;
+    rdfs:domain html:ElementType ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "2.1.2" .
+
+html:inNamespace a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "in namespace"@en ;
+    skos:definition "Relates an element type to the namespace of its expanded name."@en ;
+    rdfs:domain html:ElementType ;
+    rdfs:range html:HtmlNamespace ;
+    cov:clauseNumber "2.1.2" .
+
+html:hasContentModel a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has content model"@en ;
+    skos:definition "Relates an element type to the rule for what that element may contain."@en ;
+    rdfs:domain html:ElementType ;
+    rdfs:range html:ContentModel ;
+    cov:clauseNumber "3.2.3" .
+
+html:HtmlDocument a owl:Class , owl:NamedIndividual , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:hasRootElement ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:RootElement
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:hasConcreteSyntax ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:ConcreteSyntax
+    ] ;
+    rdfs:label "HTML document"@en ;
+    skos:definition "An authoring document in the HTML language: one functional complex with a single root element and one concrete syntax. It is the document authors and authoring tools produce. It is not the DOM document object."@en ;
+    cov:clauseNumber "2.2.1" ;
+    rdfs:comment "Object, then Kind, under functional complex. Not a subclass of an XML document and not a subclass of an SGML document. Alignment is not subclass."@en .
+
+html:HtmlSyntaxDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:HtmlDocument ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:hasConcreteSyntax ;
+        owl:hasValue html:htmlSyntax
+    ] ;
+    owl:disjointWith html:XhtmlSyntaxDocument ;
+    rdfs:label "HTML-syntax document"@en ;
+    skos:definition "A document written in the HTML syntax. Its root is an html element. The order of the BOM, comments, DOCTYPE, and root is a writing rule this class does not sequence."@en ;
+    cov:clauseNumber "8.1" ;
+    rdfs:comment "Object, then SubKind. The parent kind is the HTML document."@en .
+
+html:XhtmlSyntaxDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:HtmlDocument ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:hasConcreteSyntax ;
+        owl:hasValue html:xhtmlSyntax
+    ] ;
+    rdfs:label "XHTML-syntax document"@en ;
+    skos:definition "A document written in the XHTML syntax. The syntax rules are the cited XML and Namespaces rules. This recommendation adds none. The document is not a subclass of the XML document class, because the cited XML edition is not the modeled Fifth Edition."@en ;
+    cov:clauseNumber "9.1" ;
+    rdfs:comment "Object, then SubKind. Not a subclass of https://hiltonroscoe.com/ns/gufo/xml#Document."@en .
+
+html:ConformingDocument a owl:Class , gufo:Role ;
+    rdfs:subClassOf html:HtmlDocument ;
+    rdfs:label "conforming document"@en ;
+    skos:definition "A document in its role of meeting every document conformance criterion. The same document is still that document when a checker has not applied the criteria. User-agent conformance is not this role."@en ;
+    cov:clauseNumber "2.2.1" ;
+    rdfs:comment "Object, then Role. The parent kind is the HTML document. There is no implied link from this role to a user agent."@en .
+
+html:Element a owl:Class , owl:NamedIndividual , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:hasElementType ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:ElementType
+    ] ;
+    rdfs:label "element"@en ;
+    skos:definition "A node of the authoring tree, classified by exactly one element type. An HTML element is an element in the HTML namespace, whether the document uses the HTML syntax or the XHTML syntax."@en ;
+    cov:clauseNumber "3.2.1" ;
+    rdfs:comment "Object, then Kind, under functional complex. Not a DOM element interface."@en .
+
+html:ElementType a owl:Class , owl:NamedIndividual , gufo:Type ;
+    gufo:categorizes html:Element ;
+    rdfs:label "element type"@en ;
+    skos:definition "The set of elements that share a local name and a namespace. A specific element type is an instance of this class and a subclass of element. The type is not the element."@en ;
+    cov:clauseNumber "2.1.2" ;
+    rdfs:comment "Types, then Type. No endurant stereotype. Not a relator and not the element."@en .
+
+html:HtmlElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "html element type"@en ;
+    skos:definition "The element type whose local name is html and whose namespace is the HTML namespace. The root of an HTML-syntax document is an element of this type."@en ;
+    cov:clauseNumber "8.1" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element."@en .
+
+html:RootElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:HtmlElementType ;
+    rdfs:label "root element"@en ;
+    skos:definition "The one element of a document that is not in the content of any other element. It is an html element."@en ;
+    cov:clauseNumber "8.1" ;
+    rdfs:comment "Object, then SubKind. The parent is the html element type."@en .
+
+html:ContentModel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "content model"@en ;
+    skos:definition "The rule that says what an element of a given type may contain. The child order of a particular element type is not an OWL sequence."@en ;
+    cov:clauseNumber "3.2.3" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Section 3.2.4's ordering requirement is recorded, not encoded as a sequence."@en .
+
+html:Attribute a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:inheresInElement ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:Element
+    ] ;
+    rdfs:label "attribute"@en ;
+    skos:definition "A characteristic of an element other than its type or its content. It inheres in that one element. Attributes defined by this recommendation have no namespace except where a clause says otherwise."@en ;
+    cov:clauseNumber "3.2.3" ;
+    rdfs:comment "Intrinsic mode, then Kind."@en .
+
+html:inheresInElement a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:label "inheres in element"@en ;
+    skos:definition "Relates an attribute to the element that bears it."@en ;
+    rdfs:domain html:Attribute ;
+    rdfs:range html:Element ;
+    cov:clauseNumber "3.2.3" .
+
+# ---------------------------------------------------------------------------
+# Processor and parse. The processor is not the parse event.
+# ---------------------------------------------------------------------------
+
+html:HtmlProcessor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "HTML processor"@en ;
+    skos:definition "A user agent that processes HTML-syntax or XHTML-syntax documents under this recommendation. Web browsers and non-interactive presentation agents are processors. The processor is not the parse event and not the document."@en ;
+    cov:clauseNumber "2.2.1" ;
+    rdfs:comment "Object, then Kind. No finer gUFO class: a processor is not a functional complex of the document, not a collection of documents, and not a quantity."@en .
+
+html:HtmlParse a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "HTML parse"@en ;
+    skos:definition "An event in which a processor applies the HTML-syntax parsing rules to a resource and yields a document. The tokenizer and tree-construction steps are not this class."@en ;
+    cov:clauseNumber "8.2" ;
+    rdfs:comment "Event, then EventType. A before/after step of section 8.2 is not a new class."@en .
+
+html:yieldsDocument a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "yields document"@en ;
+    skos:definition "Relates a parse event to the one document that event yields."@en ;
+    rdfs:domain html:HtmlParse ;
+    rdfs:range html:HtmlDocument ;
+    cov:clauseNumber "8.2" .
+
+# ---------------------------------------------------------------------------
+# Semantic misuse. Section 3.2.1.
+# ---------------------------------------------------------------------------
+
+html:IntendedPurpose a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "intended purpose"@en ;
+    skos:definition "The constraint that an element, attribute, or attribute value is used for the meaning this recommendation gives it."@en ;
+    cov:clauseNumber "3.2.1" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType, via the markup constraint."@en .
+
+html:SemanticMisuse a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "semantic misuse"@en ;
+    skos:definition "A situation in which an element or attribute is used for a purpose other than the meaning this recommendation defines for it."@en ;
+    cov:clauseNumber "3.2.1" ;
+    rdfs:comment "Situation, then SituationType. An error of this specification is a subclass of markup:Violation."@en .

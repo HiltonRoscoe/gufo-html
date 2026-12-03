@@ -1,0 +1,126 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Document questions. A negative is inconsistency or disjoint.
+<https://hiltonroscoe.com/ns/gufo/html#documents-cq> a owl:Ontology ;
+    dc:title "gUFO-HTML document competency questions"@en ;
+    rdfs:comment "Positive entailments for the document module. The negatives are the disjoint syntaxes and a sample HTML-syntax document forced onto the XHTML syntax."@en .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-recommendation-defines-language> a cq:Question ;
+    cq:id "recommendation-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { html:html5Recommendation markup:defines html:htmlLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-sample-document> a cq:Question ;
+    cq:id "sample-html-document" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        ASK { html:sampleHtmlDocument a html:HtmlSyntaxDocument }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-root-element-type> a cq:Question ;
+    cq:id "root-is-html-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        ASK { html:sampleRoot a html:HtmlElementType }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-element-type-categorizes> a cq:Question ;
+    cq:id "element-type-categorizes" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { html:ElementType gufo:categorizes html:Element }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-text-html> a cq:Question ;
+    cq:id "text-html-is-media-type" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        PREFIX xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#>
+        ASK { html:textHtml a xmlmedia:MediaType }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-xhtml-suffix> a cq:Question ;
+    cq:id "xhtml-xml-suffix" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        PREFIX xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#>
+        ASK { html:applicationXhtmlXml xmlmedia:hasStructuredSyntaxSuffix xmlmedia:plusXml }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-parse-event> a cq:Question ;
+    cq:id "parse-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { html:sampleParse a gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-document-aligns> a cq:Question ;
+    cq:id "document-aligns-xml" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { html:HtmlDocument markup:alignsWith xml1:Document }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-syntax-disjoint> a cq:Question ;
+    cq:id "html-syntax-disjoint-xhtml" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left html:HtmlSyntax ;
+    cq:right html:XhtmlSyntax .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-well-formedness-disjoint> a cq:Question ;
+    cq:id "html-syntax-disjoint-xml-well-formedness" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left html:HtmlSyntax ;
+    cq:right html:XmlWellFormedness .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-forbidden-syntax> a cq:Question ;
+    cq:id "html-document-cannot-use-xhtml-syntax" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/html#forbidden-syntax-probe> a owl:Ontology .
+        html:sampleHtmlDocument a html:XhtmlSyntaxDocument .
+        """ .

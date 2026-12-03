@@ -2,7 +2,7 @@
 
 The tracked edition is the W3C Recommendation of 28 October 2014, `https://www.w3.org/TR/2014/REC-html5-20141028/`. The pinned copy is `references/REC-html5-20141028.html`. No corrigendum of that recommendation is pinned.
 
-This phase declares no domain class. The rows below are fixed before any axiom of a construct. They are copied into the comment of `ontology/foundational.ttl` and, where the row is a citation, into `ontology/references.ttl`. The spine imports `http://purl.org/nemo/gufo#` and `https://hiltonroscoe.com/ns/gufo/markup#` only. Those two imports are not reference-table rows.
+The spine declares no domain class. The document module declares the language, the authoring document, the element, and the parse event. The rows below were fixed before those axioms. They are copied into the comment of `ontology/foundational.ttl` and, where the row is a citation, into `ontology/references.ttl`. The spine imports `http://purl.org/nemo/gufo#` and `https://hiltonroscoe.com/ns/gufo/markup#` only. Those two imports are not reference-table rows.
 
 ## Other pinned documents
 
@@ -40,7 +40,7 @@ gUFO and markup are imported. XDM, the function library, serialization, and the 
 | Charmod | Non-normative. Fundamentals, undated `http://www.w3.org/TR/charmod/` | `https://hiltonroscoe.com/ns/gufo/charmod#` models the Recommendation of 15 February 2005 | T2. Citation. Not an import. |
 | Encoding | undated `http://www.w3.org/TR/encoding/` | No ontology | T4. Section 2.2.2 uses that specification's decoder terms. Those terms are not declared here. |
 | RFC 3629 | RFC 3629 | `https://hiltonroscoe.com/ns/gufo/utf8#` models RFC 3629, STD 63, November 2003 | Editions match. The decoder term is the Encoding specification's, not a class of this ontology. Naming RFC 3629 is not that decoder. T4. Not an import. |
-| RFC 7303 | RFC 7303 | `https://hiltonroscoe.com/ns/gufo/xmlmedia#` models RFC 7303, XML Media Types, July 2014 | Editions match. No owner axiom is false of a media type, and this specification does not need a new media-type class. T5, same construct. The module that names `text/html` or `application/xhtml+xml` imports that ontology and uses `xmlmedia:MediaType`. This spine does not. |
+| RFC 7303 | RFC 7303, XML Media Types, July 2014 | `https://hiltonroscoe.com/ns/gufo/xmlmedia#` models that RFC | Editions match. No owner axiom is false of a media type, and this specification does not need a new media-type class. T5, same construct. The spine imports that ontology. `text/html` and `application/xhtml+xml` are individuals of `xmlmedia:MediaType`. |
 | Web IDL, ECMAScript 5.1, HTTP/1.1 (RFC 7230 through RFC 7235), Unicode | Undated or an unmodeled snapshot, as in the register below | No ontology on main | T4. Citation. Not an import. No classes of those documents are declared here. |
 
 Every other normative reference in the register is T4: no ontology on main models that cited edition, or the entry only names the document. No classes of that document are declared in this namespace. Non-normative references are not incorporated, except Charmod and XSLT 1.0, which are the T2 rows above because an ontology of a different edition is on main.
@@ -134,23 +134,22 @@ ISO 8601 is non-normative in this recommendation. No local text. It stays a cita
 |---|---|---|
 | P1 | `ontology/foundational.ttl` | Spine. No domain class. Reference rows only. |
 | P1 | `ontology/references.ttl` | Citation records. Not imported by the spine. |
-| Later | Introduction and conformance | The language is a `markup:FormalLanguage`. The recommendation is a `markup:Recommendation`. Conformance is a situation. A violation is a `markup:Violation`. |
-| Later | Section 3, the document tree | The document construct and the element construct of this namespace. Not a subclass of an XML document or element, and not a class of the DOM specification. |
-| Later | Section 4, elements | An element type categorizes elements. Ordered content models are SHACL, or recorded with that expressivity limit, when the phase opens. |
+| P2 | `ontology/documents.ttl` | Language, recommendation, authoring document, element type, attribute, processor, and parse event. `text/html` and `application/xhtml+xml` are `xmlmedia:MediaType`. |
+| P2 | `ontology/alignment.ttl` | `markup:alignsWith` to the XML and SGML document and element. Not an import. |
+| Later | Section 4, the element catalog | Each element type categorizes elements. Ordered content models stay recorded until a phase can state the child order. |
 | Later | Section 5, loading pages | Navigation is an event. The document is not that event. |
 | Later | Section 6, web application APIs | Web IDL and ECMAScript have no ontology. Those leaves, when opened, are recorded and the rationale names that missing owner. |
-| Later | Section 8, the HTML syntax | The grammar is this language. The tree-construction steps are an ordered algorithm. OWL 2 DL does not state those steps. A before/after sentence is not a new class. |
+| Later | Section 8.2, the tokenizer | The tree-construction steps stay recorded. OWL 2 DL does not state those steps. |
 | Later | Section 8.2.7, infoset coercion | The T2 infoset row. The coercion is not an information item. |
-| Later | Section 9, the XHTML syntax | Not a subclass of the XML document. The T2 XML row still holds: the cited XML entry is undated. |
 | Later | Section 10, rendering | CSS has no ontology on main. The leaves name that missing owner. |
-| Later | Section 12, IANA | `text/html` and `application/xhtml+xml` use `xmlmedia:MediaType`. That module imports `https://hiltonroscoe.com/ns/gufo/xmlmedia#`. |
+| Later | The other IANA registrations | `text/html` and `application/xhtml+xml` are already individuals of `xmlmedia:MediaType`. |
 | Not a phase | Polyglot and the differences draft | Pinned and recorded. Not axiomatized. |
 
 ## Leaves
 
-The extractor's section tree, production identifiers, and requirement rows are `ontology/extracted-manifest.txt` and `ontology/provisions.tsv`. `ontology/clauses.ttl` has no leaf in this phase. A leaf is added with the phase that axiomatizes it.
+The extractor's section tree, production identifiers, and requirement rows are `ontology/extracted-manifest.txt` and `ontology/provisions.tsv`. `ontology/clauses.ttl` lists the leaves this revision closes. A later leaf is added with the phase that axiomatizes it.
 
-The recommendation's conformance clause gives its lowercase requirement words the force of the RFC 2119 words and says they are not written in uppercase. The gate's extractor, for this `w3c` policy, records the uppercase words. This phase adds no coverage leaf, so those sentences are not closed. A later phase does not treat the uppercase table as the whole requirement set.
+The recommendation's conformance clause gives its lowercase requirement words the force of the RFC 2119 words and says they are not written in uppercase. The gate's extractor, for this `w3c` policy, records the uppercase words. Those sentences are not the whole requirement set. Section 2.2 is recorded because the levels belong to the markup module.
 
 ## Type and token
 

@@ -1,0 +1,100 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/html#documents-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/html#documents> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xmlmedia#> ;
+    dc:title "gUFO-HTML document examples"@en ;
+    rdfs:comment "One recommendation, one language, the two syntaxes, one HTML-syntax document, and the two media types. No XML import and no DOM individual."@en .
+
+# These declarations keep the assertions logical. An IRI-to-IRI triple whose
+# predicate is undeclared in this file is typed as an annotation.
+html:signaledBy a owl:ObjectProperty .
+html:hasConcreteSyntax a owl:ObjectProperty .
+html:hasRootElement a owl:ObjectProperty .
+html:hasElementType a owl:ObjectProperty .
+html:hasContentModel a owl:ObjectProperty .
+html:inNamespace a owl:ObjectProperty .
+html:inheresInElement a owl:ObjectProperty .
+html:yieldsDocument a owl:ObjectProperty .
+html:hasLocalName a owl:DatatypeProperty .
+html:namespaceUri a owl:DatatypeProperty .
+
+html:html5Recommendation a html:HtmlRecommendation , markup:HostSpecification ;
+    rdfs:label "HTML5, W3C Recommendation, 28 October 2014"@en ;
+    markup:defines html:htmlLanguage .
+
+html:htmlLanguage a html:HtmlLanguage ;
+    rdfs:label "HTML language"@en .
+
+html:textHtml a xmlmedia:MediaType ;
+    xmlmedia:typeName "text" ;
+    xmlmedia:subtypeName "html" ;
+    rdfs:label "text/html"@en .
+
+html:applicationXhtmlXml a xmlmedia:MediaType ;
+    xmlmedia:typeName "application" ;
+    xmlmedia:subtypeName "xhtml+xml" ;
+    xmlmedia:hasStructuredSyntaxSuffix xmlmedia:plusXml ;
+    rdfs:label "application/xhtml+xml"@en ;
+    owl:differentFrom html:textHtml .
+
+html:htmlSyntax a html:HtmlSyntax ;
+    rdfs:label "HTML syntax"@en ;
+    html:signaledBy html:textHtml ;
+    owl:differentFrom html:xhtmlSyntax .
+
+html:xhtmlSyntax a html:XhtmlSyntax ;
+    rdfs:label "XHTML syntax"@en ;
+    html:signaledBy html:applicationXhtmlXml .
+
+html:xmlWellFormedness a html:XmlWellFormedness ;
+    rdfs:label "XML well-formedness"@en ;
+    owl:differentFrom html:htmlSyntax .
+
+html:htmlNamespace a html:HtmlNamespace ;
+    rdfs:label "HTML namespace"@en ;
+    html:namespaceUri "http://www.w3.org/1999/xhtml"^^xsd:anyURI .
+
+html:htmlContentModel a html:ContentModel ;
+    rdfs:label "html element content model"@en .
+
+html:HtmlElementType html:hasLocalName "html" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:htmlContentModel .
+
+html:sampleRoot a html:RootElement ;
+    rdfs:label "sample root element"@en ;
+    html:hasElementType html:HtmlElementType .
+
+html:sampleHtmlDocument a html:HtmlSyntaxDocument , html:ConformingDocument ;
+    rdfs:label "sample HTML-syntax document"@en ;
+    html:hasRootElement html:sampleRoot ;
+    html:hasConcreteSyntax html:htmlSyntax .
+
+html:sampleAttribute a html:Attribute ;
+    rdfs:label "sample attribute"@en ;
+    html:inheresInElement html:sampleRoot .
+
+html:sampleProcessor a html:HtmlProcessor ;
+    rdfs:label "sample HTML processor"@en .
+
+html:sampleParse a html:HtmlParse ;
+    rdfs:label "sample HTML parse"@en ;
+    html:yieldsDocument html:sampleHtmlDocument .
+
+html:intendedPurpose a html:IntendedPurpose ;
+    rdfs:label "intended purpose of an element"@en .
+
+html:sampleMisuse a html:SemanticMisuse ;
+    rdfs:label "sample semantic misuse"@en ;
+    markup:violates html:intendedPurpose ;
+    markup:violationSubject html:sampleRoot .
