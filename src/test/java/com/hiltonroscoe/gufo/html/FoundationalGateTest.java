@@ -28,7 +28,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Global gate. The spine declares no domain class.
- * Domain classes live in {@code ontology/documents.ttl} and {@code ontology/elements.ttl}.
+ * Domain classes live in the document, element, navigation, interaction,
+ * rendering, link, obsolete, and IANA modules.
  * The catalogs are the question list the gate runs.
  * A pinned edition in {@code references/} is re-extracted and compared with
  * {@code ontology/extracted-manifest.txt} and {@code ontology/provisions.tsv}.
@@ -56,6 +57,18 @@ class FoundationalGateTest {
                 ROOT.resolve("ontology/documents-abox.ttl"),
                 ROOT.resolve("ontology/elements.ttl"),
                 ROOT.resolve("ontology/elements-abox.ttl"),
+                ROOT.resolve("ontology/navigation.ttl"),
+                ROOT.resolve("ontology/navigation-abox.ttl"),
+                ROOT.resolve("ontology/interaction.ttl"),
+                ROOT.resolve("ontology/interaction-abox.ttl"),
+                ROOT.resolve("ontology/rendering.ttl"),
+                ROOT.resolve("ontology/rendering-abox.ttl"),
+                ROOT.resolve("ontology/links.ttl"),
+                ROOT.resolve("ontology/links-abox.ttl"),
+                ROOT.resolve("ontology/obsolete.ttl"),
+                ROOT.resolve("ontology/obsolete-abox.ttl"),
+                ROOT.resolve("ontology/iana-registrations.ttl"),
+                ROOT.resolve("ontology/iana-registrations-abox.ttl"),
                 ROOT.resolve("ontology/alignment.ttl"));
         assertEquals(0, PublicationTransform.countSpecQuotes(NS + "specQuote", files));
         assertEquals(0, domainClassCount(spine));
@@ -88,6 +101,7 @@ class FoundationalGateTest {
         var cqs = new java.util.ArrayList<>(CqCatalog.read(ROOT.resolve("cq/foundational-cq.ttl")));
         cqs.addAll(CqCatalog.read(ROOT.resolve("cq/documents-cq.ttl")));
         cqs.addAll(CqCatalog.read(ROOT.resolve("cq/elements-cq.ttl")));
+        cqs.addAll(CqCatalog.read(ROOT.resolve("cq/behavior-cq.ttl")));
         var ids = cqs.stream().map(CqSpec::id).toList();
         assertTrue(ids.contains("imports-gufo"), ids.toString());
         assertTrue(ids.contains("imports-markup"), ids.toString());

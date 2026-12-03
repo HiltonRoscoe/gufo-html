@@ -1,0 +1,15 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/html#rendering-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/html#rendering> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-HTML rendering examples"@en ;
+    rdfs:comment "The sample paragraph in the being-rendered role. No CSS property individual."@en .
+
+html:sampleParagraph a html:BeingRendered .

@@ -1,0 +1,382 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows for this module, before the axioms.
+# DOM. T4. No ontology on main. https://hiltonroscoe.com/ns/gufo/dom# is not
+# imported. The Window object is not a class here.
+# Web IDL. T4. Not imported. History, Location, WindowProxy, and the
+# application cache API are not classes here.
+# ECMAScript. T4. Not imported.
+# URL. T4. No ontology on main. An entry URL is a string, not an individual
+# of an unimported URL class, and not an RFC 3986 URI.
+# RFC 3986. T2. Not an import. An origin is not an RFC 3986 URI.
+#
+# gUFO, particular then stereotype:
+#   Browsing context — object, then Kind. No finer gUFO class.
+#   Nested, top-level, auxiliary, and secondary contexts — object, then SubKind.
+#   Origin and sandbox flag — abstract individual, then AbstractIndividualType.
+#   Session history, sandbox flag set, and application cache — object, then
+#   Kind of variable collection.
+#   Session-history entry and cache entry — object, then Kind. No finer gUFO class.
+#   Cache-entry categories — object, then SubKind. A resource may fall into
+#   more than one category, so the categories are not disjoint.
+#   Navigation — event, then EventType.
+
+<https://hiltonroscoe.com/ns/gufo/html#navigation> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/html#documents> ;
+    dc:title "gUFO-HTML navigation"@en ;
+    rdfs:comment "Browsing contexts, origins, sandbox flags, session history, the navigation event, and application caches of HTML5, W3C Recommendation, 28 October 2014. Ordered navigation and cache procedures stay recorded. This module does not import DOM, Web IDL, ECMAScript, or a URL ontology."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+html:hasActiveDocument a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain html:BrowsingContext ;
+    rdfs:range html:HtmlDocument ;
+    rdfs:label "has active document"@en .
+
+html:hasSessionHistory a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain html:BrowsingContext ;
+    rdfs:range html:SessionHistory ;
+    rdfs:label "has session history"@en .
+
+html:hasActiveSandboxFlagSet a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain html:BrowsingContext ;
+    rdfs:range html:SandboxFlagSet ;
+    rdfs:label "has active sandboxing flag set"@en .
+
+html:hasParentBrowsingContext a owl:ObjectProperty , owl:FunctionalProperty , owl:AsymmetricProperty ;
+    rdfs:domain html:NestedBrowsingContext ;
+    rdfs:range html:BrowsingContext ;
+    rdfs:label "has parent browsing context"@en .
+
+html:openedBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain html:AuxiliaryBrowsingContext ;
+    rdfs:range html:BrowsingContext ;
+    rdfs:label "opened by"@en .
+
+html:navigatesContext a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain html:HtmlNavigation ;
+    rdfs:range html:BrowsingContext ;
+    rdfs:label "navigates context"@en .
+
+html:yieldsActiveDocument a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain html:HtmlNavigation ;
+    rdfs:range html:HtmlDocument ;
+    rdfs:label "yields active document"@en .
+
+html:hasHistoryEntry a owl:ObjectProperty ;
+    rdfs:domain html:SessionHistory ;
+    rdfs:range html:SessionHistoryEntry ;
+    rdfs:label "has history entry"@en ;
+    rdfs:comment "Membership only. The session order of entries is not this property."@en .
+
+html:hasSandboxFlag a owl:ObjectProperty ;
+    rdfs:domain html:SandboxFlagSet ;
+    rdfs:range html:SandboxFlag ;
+    rdfs:label "has sandbox flag"@en .
+
+html:hasCacheEntry a owl:ObjectProperty ;
+    rdfs:domain html:ApplicationCache ;
+    rdfs:range html:CacheEntry ;
+    rdfs:label "has cache entry"@en .
+
+html:cachesDocument a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain html:MasterEntry ;
+    rdfs:range html:HtmlDocument ;
+    rdfs:label "caches document"@en ;
+    rdfs:comment "A master entry records a document. The entry is not the document."@en .
+
+html:browsingContextName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain html:BrowsingContext ;
+    rdfs:range xsd:string ;
+    rdfs:label "browsing context name"@en ;
+    rdfs:comment "Optional. A valid name does not start with U+005F, and underscore names are reserved. That character rule is not a datatype facet."@en .
+
+html:entryUrl a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain html:SessionHistoryEntry ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "entry URL"@en ;
+    rdfs:comment "The entry's URL string. Not an individual of an unimported URL ontology, and not an RFC 3986 URI."@en .
+
+html:originScheme a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain html:TupleOrigin ;
+    rdfs:range xsd:string ;
+    rdfs:label "origin scheme"@en .
+
+html:originHost a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain html:TupleOrigin ;
+    rdfs:range xsd:string ;
+    rdfs:label "origin host"@en .
+
+html:originPort a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain html:TupleOrigin ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:label "origin port"@en .
+
+html:BrowsingContext a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:hasActiveDocument ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:HtmlDocument
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:hasSessionHistory ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:SessionHistory
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:hasActiveSandboxFlagSet ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:SandboxFlagSet
+    ] ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf ( html:NestedBrowsingContext html:TopLevelBrowsingContext )
+    ] ;
+    owl:disjointWith html:HtmlDocument ;
+    rdfs:label "browsing context"@en ;
+    skos:definition "An environment in which a document is presented. One document is the active document. The browsing context is not that document."@en ;
+    cov:clauseNumber "5.1" ;
+    rdfs:comment "Object, then Kind. A browsing context is not the document, not a collection of elements, and not a quantity. No finer gUFO class applies."@en .
+
+html:NestedBrowsingContext a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:BrowsingContext ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:hasParentBrowsingContext ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:BrowsingContext
+    ] ;
+    owl:disjointWith html:TopLevelBrowsingContext ;
+    owl:disjointWith html:AuxiliaryBrowsingContext ;
+    rdfs:label "nested browsing context"@en ;
+    skos:definition "A browsing context instantiated by an element in another browsing context's document."@en ;
+    cov:clauseNumber "5.1.1" ;
+    rdfs:comment "Object, then SubKind."@en .
+
+html:TopLevelBrowsingContext a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:BrowsingContext ;
+    rdfs:label "top-level browsing context"@en ;
+    skos:definition "A browsing context that is not nested through an element."@en ;
+    cov:clauseNumber "5.1" ;
+    rdfs:comment "Object, then SubKind."@en .
+
+html:AuxiliaryBrowsingContext a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:TopLevelBrowsingContext ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:openedBy ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:BrowsingContext
+    ] ;
+    rdfs:label "auxiliary browsing context"@en ;
+    skos:definition "A top-level browsing context created by another browsing context and not nested through an element."@en ;
+    cov:clauseNumber "5.1.2" ;
+    rdfs:comment "Object, then SubKind."@en .
+
+html:SecondaryBrowsingContext a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:BrowsingContext ;
+    rdfs:label "secondary browsing context"@en ;
+    skos:definition "A browsing context that forms part of the user agent's interface, apart from the main content area. A user agent may support these."@en ;
+    cov:clauseNumber "5.1.3" ;
+    rdfs:comment "Object, then SubKind. Support is optional, so this is not a superclass of every browsing context."@en .
+
+html:Origin a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf ( html:OpaqueOrigin html:TupleOrigin )
+    ] ;
+    rdfs:label "origin"@en ;
+    skos:definition "Either an opaque identifier or a tuple of scheme, host, and port. An origin is not an RFC 3986 URI."@en ;
+    cov:clauseNumber "5.3" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en .
+
+html:OpaqueOrigin a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf html:Origin ;
+    owl:disjointWith html:TupleOrigin ;
+    rdfs:label "opaque origin"@en ;
+    skos:definition "An origin that is an opaque identifier rather than a scheme, host, and port."@en ;
+    cov:clauseNumber "5.3" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en .
+
+html:TupleOrigin a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf html:Origin ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:originScheme ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange xsd:string
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:originHost ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange xsd:string
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:originPort ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "tuple origin"@en ;
+    skos:definition "An origin consisting of a scheme, a host, and a port. Extra data may be present and is not required by this class."@en ;
+    cov:clauseNumber "5.3" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The scheme and host are strings in this recommendation's sense, not individuals of an unimported URI class."@en .
+
+html:SandboxFlag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            html:sandboxedNavigationFlag
+            html:sandboxedAuxiliaryNavigationFlag
+            html:sandboxedTopLevelNavigationFlag
+            html:sandboxedPluginsFlag
+            html:sandboxedOriginFlag
+            html:sandboxedFormsFlag
+            html:sandboxedPointerLockFlag
+            html:sandboxedScriptsFlag
+            html:sandboxedAutomaticFeaturesFlag
+            html:sandboxedFullscreenFlag
+        )
+    ] ;
+    rdfs:label "sandboxing flag"@en ;
+    skos:definition "One of the ten sandboxing flags a browsing context's flag set can carry."@en ;
+    cov:clauseNumber "5.4" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The ten flags are the whole set."@en .
+
+html:sandboxedNavigationFlag a html:SandboxFlag ;
+    rdfs:label "sandboxed navigation browsing context flag"@en ;
+    owl:differentFrom html:sandboxedAuxiliaryNavigationFlag , html:sandboxedTopLevelNavigationFlag , html:sandboxedPluginsFlag , html:sandboxedOriginFlag , html:sandboxedFormsFlag , html:sandboxedPointerLockFlag , html:sandboxedScriptsFlag , html:sandboxedAutomaticFeaturesFlag , html:sandboxedFullscreenFlag .
+
+html:sandboxedAuxiliaryNavigationFlag a html:SandboxFlag ;
+    rdfs:label "sandboxed auxiliary navigation browsing context flag"@en ;
+    owl:differentFrom html:sandboxedTopLevelNavigationFlag , html:sandboxedPluginsFlag , html:sandboxedOriginFlag , html:sandboxedFormsFlag , html:sandboxedPointerLockFlag , html:sandboxedScriptsFlag , html:sandboxedAutomaticFeaturesFlag , html:sandboxedFullscreenFlag .
+
+html:sandboxedTopLevelNavigationFlag a html:SandboxFlag ;
+    rdfs:label "sandboxed top-level navigation browsing context flag"@en ;
+    owl:differentFrom html:sandboxedPluginsFlag , html:sandboxedOriginFlag , html:sandboxedFormsFlag , html:sandboxedPointerLockFlag , html:sandboxedScriptsFlag , html:sandboxedAutomaticFeaturesFlag , html:sandboxedFullscreenFlag .
+
+html:sandboxedPluginsFlag a html:SandboxFlag ;
+    rdfs:label "sandboxed plugins browsing context flag"@en ;
+    owl:differentFrom html:sandboxedOriginFlag , html:sandboxedFormsFlag , html:sandboxedPointerLockFlag , html:sandboxedScriptsFlag , html:sandboxedAutomaticFeaturesFlag , html:sandboxedFullscreenFlag .
+
+html:sandboxedOriginFlag a html:SandboxFlag ;
+    rdfs:label "sandboxed origin browsing context flag"@en ;
+    owl:differentFrom html:sandboxedFormsFlag , html:sandboxedPointerLockFlag , html:sandboxedScriptsFlag , html:sandboxedAutomaticFeaturesFlag , html:sandboxedFullscreenFlag .
+
+html:sandboxedFormsFlag a html:SandboxFlag ;
+    rdfs:label "sandboxed forms browsing context flag"@en ;
+    owl:differentFrom html:sandboxedPointerLockFlag , html:sandboxedScriptsFlag , html:sandboxedAutomaticFeaturesFlag , html:sandboxedFullscreenFlag .
+
+html:sandboxedPointerLockFlag a html:SandboxFlag ;
+    rdfs:label "sandboxed pointer lock browsing context flag"@en ;
+    owl:differentFrom html:sandboxedScriptsFlag , html:sandboxedAutomaticFeaturesFlag , html:sandboxedFullscreenFlag .
+
+html:sandboxedScriptsFlag a html:SandboxFlag ;
+    rdfs:label "sandboxed scripts browsing context flag"@en ;
+    owl:differentFrom html:sandboxedAutomaticFeaturesFlag , html:sandboxedFullscreenFlag .
+
+html:sandboxedAutomaticFeaturesFlag a html:SandboxFlag ;
+    rdfs:label "sandboxed automatic features browsing context flag"@en ;
+    owl:differentFrom html:sandboxedFullscreenFlag .
+
+html:sandboxedFullscreenFlag a html:SandboxFlag ;
+    rdfs:label "sandboxed fullscreen browsing context flag"@en .
+
+html:SandboxFlagSet a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:VariableCollection ;
+    rdfs:label "sandboxing flag set"@en ;
+    skos:definition "The set of sandboxing flags that is active for a browsing context. The set may be empty and may change."@en ;
+    cov:clauseNumber "5.4" ;
+    rdfs:comment "Object, then Kind."@en .
+
+html:SessionHistory a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:VariableCollection ;
+    owl:disjointWith html:HtmlDocument ;
+    rdfs:label "session history"@en ;
+    skos:definition "The collection of session history entries of one browsing context. The entries form a list; the list order is not this class."@en ;
+    cov:clauseNumber "5.5.1" ;
+    rdfs:comment "Object, then Kind. The session order is an ordered list, and this class does not state that order."@en .
+
+html:SessionHistoryEntry a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    owl:disjointWith html:HtmlDocument ;
+    rdfs:label "session history entry"@en ;
+    skos:definition "One entry in a browsing context's session history, identified by a URL string."@en ;
+    cov:clauseNumber "5.5.1" ;
+    rdfs:comment "Object, then Kind. An entry is not the document and not the history. No finer gUFO class applies."@en .
+
+html:HtmlNavigation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith html:HtmlDocument ;
+    rdfs:label "navigation"@en ;
+    skos:definition "An event in which a browsing context comes to present a document."@en ;
+    cov:clauseNumber "5.6" ;
+    rdfs:comment "Event, then EventType. The page-load steps are an ordered procedure and are not this class."@en .
+
+html:ApplicationCache a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:VariableCollection ;
+    owl:disjointWith html:HtmlDocument ;
+    rdfs:label "application cache"@en ;
+    skos:definition "A set of cached resources grouped for offline use. Downloading and selecting a cache are ordered procedures and are not this class."@en ;
+    cov:clauseNumber "5.7.2" ;
+    rdfs:comment "Object, then Kind."@en .
+
+html:CacheEntry a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "application cache entry"@en ;
+    skos:definition "A cached resource in an application cache. One resource may fall into more than one entry category."@en ;
+    cov:clauseNumber "5.7.2" ;
+    rdfs:comment "Object, then Kind. An entry is not the cache and not an HTML element. No finer gUFO class applies."@en .
+
+html:MasterEntry a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:CacheEntry ;
+    rdfs:label "master cache entry"@en ;
+    skos:definition "A cache entry for a document that named this cache. The entry records that document and is not a second document class."@en ;
+    cov:clauseNumber "5.7.2" ;
+    rdfs:comment "Object, then SubKind."@en .
+
+html:ManifestEntry a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:CacheEntry ;
+    rdfs:label "manifest cache entry"@en ;
+    skos:definition "A cache entry for the cache's manifest resource."@en ;
+    cov:clauseNumber "5.7.2" ;
+    rdfs:comment "Object, then SubKind. Not disjoint with the other entry categories."@en .
+
+html:ExplicitEntry a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:CacheEntry ;
+    rdfs:label "explicit cache entry"@en ;
+    skos:definition "A cache entry listed in the manifest's explicit section."@en ;
+    cov:clauseNumber "5.7.2" ;
+    rdfs:comment "Object, then SubKind. Not disjoint with the other entry categories."@en .
+
+html:FallbackEntry a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:CacheEntry ;
+    rdfs:label "fallback cache entry"@en ;
+    skos:definition "A cache entry listed in the manifest's fallback section."@en ;
+    cov:clauseNumber "5.7.2" ;
+    rdfs:comment "Object, then SubKind. Not disjoint with the other entry categories."@en .
+
+html:ForeignCacheEntry a owl:Class , gufo:Role ;
+    rdfs:subClassOf html:CacheEntry ;
+    rdfs:label "foreign cache entry"@en ;
+    skos:definition "An explicit or fallback entry whose own manifest names a different cache."@en ;
+    cov:clauseNumber "5.7.2" ;
+    rdfs:comment "Object, then Role."@en .

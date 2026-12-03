@@ -1,0 +1,69 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/html#navigation-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/html#navigation> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-HTML navigation examples"@en ;
+    rdfs:comment "One browsing context, one opaque origin, one tuple origin, one navigation, and one application cache. No Window individual and no URL individual."@en .
+
+html:hasActiveDocument a owl:ObjectProperty .
+html:hasSessionHistory a owl:ObjectProperty .
+html:hasActiveSandboxFlagSet a owl:ObjectProperty .
+html:navigatesContext a owl:ObjectProperty .
+html:yieldsActiveDocument a owl:ObjectProperty .
+html:hasHistoryEntry a owl:ObjectProperty .
+html:hasSandboxFlag a owl:ObjectProperty .
+html:hasCacheEntry a owl:ObjectProperty .
+html:cachesDocument a owl:ObjectProperty .
+html:entryUrl a owl:DatatypeProperty .
+html:originScheme a owl:DatatypeProperty .
+html:originHost a owl:DatatypeProperty .
+html:originPort a owl:DatatypeProperty .
+
+html:sampleSandboxFlagSet a html:SandboxFlagSet ;
+    rdfs:label "sample sandboxing flag set"@en ;
+    html:hasSandboxFlag html:sandboxedScriptsFlag .
+
+html:sampleSessionHistory a html:SessionHistory ;
+    rdfs:label "sample session history"@en ;
+    html:hasHistoryEntry html:sampleHistoryEntry .
+
+html:sampleHistoryEntry a html:SessionHistoryEntry ;
+    rdfs:label "sample session history entry"@en ;
+    html:entryUrl "https://example.invalid/"^^xsd:anyURI .
+
+html:sampleBrowsingContext a html:BrowsingContext ;
+    rdfs:label "sample browsing context"@en ;
+    html:hasActiveDocument html:sampleHtmlDocument ;
+    html:hasSessionHistory html:sampleSessionHistory ;
+    html:hasActiveSandboxFlagSet html:sampleSandboxFlagSet .
+
+html:sampleNavigation a html:HtmlNavigation ;
+    rdfs:label "sample navigation"@en ;
+    html:navigatesContext html:sampleBrowsingContext ;
+    html:yieldsActiveDocument html:sampleHtmlDocument .
+
+html:sampleOpaqueOrigin a html:OpaqueOrigin ;
+    rdfs:label "sample opaque origin"@en ;
+    owl:differentFrom html:sampleTupleOrigin .
+
+html:sampleTupleOrigin a html:TupleOrigin ;
+    rdfs:label "sample tuple origin"@en ;
+    html:originScheme "https" ;
+    html:originHost "example.invalid" ;
+    html:originPort "443"^^xsd:nonNegativeInteger .
+
+html:sampleApplicationCache a html:ApplicationCache ;
+    rdfs:label "sample application cache"@en ;
+    html:hasCacheEntry html:sampleMasterEntry .
+
+html:sampleMasterEntry a html:MasterEntry ;
+    rdfs:label "sample master cache entry"@en ;
+    html:cachesDocument html:sampleHtmlDocument .

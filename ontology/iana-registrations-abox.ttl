@@ -1,0 +1,36 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/html#iana-registrations-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/html#iana-registrations> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xmlmedia#> ;
+    dc:title "gUFO-HTML IANA examples"@en ;
+    rdfs:comment "The three remaining media-type individuals and one web+ scheme. text/html and application/xhtml+xml stay in the document examples."@en .
+
+html:multipartMixedReplace a xmlmedia:MediaType ;
+    xmlmedia:typeName "multipart" ;
+    xmlmedia:subtypeName "x-mixed-replace" ;
+    rdfs:label "multipart/x-mixed-replace"@en ;
+    owl:differentFrom html:textHtml , html:applicationXhtmlXml , html:applicationXWwwFormUrlencoded , html:textCacheManifest .
+
+html:applicationXWwwFormUrlencoded a xmlmedia:MediaType ;
+    xmlmedia:typeName "application" ;
+    xmlmedia:subtypeName "x-www-form-urlencoded" ;
+    rdfs:label "application/x-www-form-urlencoded"@en ;
+    owl:differentFrom html:textHtml , html:applicationXhtmlXml , html:textCacheManifest .
+
+html:textCacheManifest a xmlmedia:MediaType ;
+    xmlmedia:typeName "text" ;
+    xmlmedia:subtypeName "cache-manifest" ;
+    rdfs:label "text/cache-manifest"@en ;
+    owl:differentFrom html:textHtml , html:applicationXhtmlXml .
+
+html:webPlusExample a html:WebPlusScheme ;
+    rdfs:label "web+example"@en .

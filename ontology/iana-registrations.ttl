@@ -1,0 +1,53 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows for this module, before the axioms.
+# RFC 7303. T5, same construct. Media types are xmlmedia:MediaType.
+# No second media-type class is declared in this namespace.
+# text/html and application/xhtml+xml are already individuals.
+# URL and RFC 3986. A web+ scheme name is not an RFC 3986 URI class.
+# The processing of multipart/x-mixed-replace is the page-load procedure in
+# section 5.6.5 and stays recorded there.
+#
+# gUFO, particular then stereotype:
+#   web+ scheme — abstract individual, then AbstractIndividualType.
+#   The set of such schemes is not closed.
+
+<https://hiltonroscoe.com/ns/gufo/html#iana-registrations> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xmlmedia#> ,
+                <https://hiltonroscoe.com/ns/gufo/html#documents> ;
+    dc:title "gUFO-HTML IANA registrations"@en ;
+    rdfs:comment "The IANA registrations of HTML5, W3C Recommendation, 28 October 2014, other than text/html and application/xhtml+xml. multipart/x-mixed-replace, application/x-www-form-urlencoded, and text/cache-manifest are xmlmedia:MediaType. web+ is a scheme-name class. This module does not declare a second media-type class."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+html:WebPlusScheme a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "web+ scheme"@en ;
+    skos:definition "A URL scheme whose name begins with the characters web+ and that is not used for a core platform feature. The set of such names is not closed, and the name pattern is not a closed enumeration."@en ;
+    cov:clauseNumber "12.6" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not an RFC 3986 URI class."@en .
+
+# These vocabularies are different classifications. A link keyword is not a
+# sandbox flag, an origin, a contenteditable keyword, or a web+ scheme.
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        html:SandboxFlag
+        html:Origin
+        html:LinkType
+        html:ContentEditableKeyword
+        html:ContentEditableState
+        html:DesignModeState
+        html:SpellcheckDefault
+        html:WebPlusScheme
+    ) .

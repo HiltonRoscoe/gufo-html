@@ -1,0 +1,168 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows for this module, before the axioms.
+# DOM. T4. https://hiltonroscoe.com/ns/gufo/dom# is not imported. Inertness
+# applies to nodes, and this module does not declare a node class.
+# Web IDL. T4. Not imported. Focus APIs, click(), and designMode's IDL
+# attribute are not declared here.
+# ECMAScript. T4. Not imported.
+# CSS. T4. https://hiltonroscoe.com/ns/gufo/css# is not imported. Whether a
+# hidden element is shown can be overridden by a style sheet.
+# HTML Editing APIs and UndoManager. T4. Not imported. This edition defines
+# the contenteditable keywords and states that editing host, active range,
+# and the editing commands are defined in that other specification.
+#
+# gUFO, particular then stereotype:
+#   Focused — object, then Role of element.
+#   Contenteditable keyword and state, designMode state, spellcheck default —
+#   abstract individual, then AbstractIndividualType.
+
+<https://hiltonroscoe.com/ns/gufo/html#interaction> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/html#elements> ;
+    dc:title "gUFO-HTML interaction"@en ;
+    rdfs:comment "Focus, contenteditable keywords, designMode states, and spellcheck defaults of HTML5, W3C Recommendation, 28 October 2014. Sequential focus order and editing commands stay recorded. This module does not import DOM, Web IDL, ECMAScript, or CSS."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+html:contentEditableKeyword a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain html:ContentEditableAttribute ;
+    rdfs:range html:ContentEditableKeyword ;
+    rdfs:label "contenteditable keyword"@en .
+
+html:keywordSelectsState a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain html:ContentEditableKeyword ;
+    rdfs:range html:ContentEditableState ;
+    rdfs:label "keyword selects state"@en .
+
+html:hasDesignMode a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain html:HtmlDocument ;
+    rdfs:range html:DesignModeState ;
+    rdfs:label "has design mode"@en .
+
+# An element is not an attribute, so the focus role, which is a role of an element, does not apply to an attribute.
+html:Element owl:disjointWith html:Attribute .
+
+html:Focused a owl:Class , gufo:Role ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "focused element"@en ;
+    skos:definition "An element at which the document's key events are targeted. A document may have no such element. How many elements are focused follows platform conventions, so this role is not a functional property of the document."@en ;
+    cov:clauseNumber "7.4" ;
+    rdfs:comment "Object, then Role."@en .
+
+html:ContentEditableKeyword a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( html:contentEditableEmptyKeyword html:contentEditableTrueKeyword html:contentEditableFalseKeyword )
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:keywordSelectsState ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:ContentEditableState
+    ] ;
+    rdfs:label "contenteditable keyword"@en ;
+    skos:definition "One of the contenteditable keywords: the empty string, true, and false. The inherit state is the missing attribute, and it is not one of these keywords."@en ;
+    cov:clauseNumber "7.6.1" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The three keywords are the whole set."@en .
+
+html:ContentEditableState a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( html:contentEditableTrueState html:contentEditableFalseState html:contentEditableInheritState )
+    ] ;
+    rdfs:label "contenteditable state"@en ;
+    skos:definition "One of the contenteditable states true, false, and inherit. The empty keyword and the true keyword both select the true state."@en ;
+    cov:clauseNumber "7.6.1" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The three states are the whole set."@en .
+
+html:contentEditableEmptyKeyword a html:ContentEditableKeyword ;
+    rdfs:label "empty contenteditable keyword"@en ;
+    html:keywordSelectsState html:contentEditableTrueState ;
+    owl:differentFrom html:contentEditableTrueKeyword , html:contentEditableFalseKeyword .
+
+html:contentEditableTrueKeyword a html:ContentEditableKeyword ;
+    rdfs:label "true"@en ;
+    html:keywordSelectsState html:contentEditableTrueState ;
+    owl:differentFrom html:contentEditableFalseKeyword .
+
+html:contentEditableFalseKeyword a html:ContentEditableKeyword ;
+    rdfs:label "false"@en ;
+    html:keywordSelectsState html:contentEditableFalseState .
+
+html:contentEditableTrueState a html:ContentEditableState ;
+    rdfs:label "true state"@en ;
+    owl:differentFrom html:contentEditableFalseState , html:contentEditableInheritState .
+
+html:contentEditableFalseState a html:ContentEditableState ;
+    rdfs:label "false state"@en ;
+    owl:differentFrom html:contentEditableInheritState .
+
+html:contentEditableInheritState a html:ContentEditableState ;
+    rdfs:label "inherit state"@en .
+
+html:ContentEditableAttribute rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty html:contentEditableKeyword ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass html:ContentEditableKeyword
+] .
+
+html:DesignModeState a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( html:designModeOn html:designModeOff )
+    ] ;
+    rdfs:label "designMode state"@en ;
+    skos:definition "The designMode of a document: either enabled or disabled."@en ;
+    cov:clauseNumber "7.6.2" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Setting the state also focuses the document and resets the selection; those steps are not this class."@en .
+
+html:designModeOn a html:DesignModeState ;
+    rdfs:label "on"@en ;
+    owl:differentFrom html:designModeOff .
+
+html:designModeOff a html:DesignModeState ;
+    rdfs:label "off"@en .
+
+html:HtmlDocument rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty html:hasDesignMode ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass html:DesignModeState
+] .
+
+html:SpellcheckDefault a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( html:spellcheckTrueByDefault html:spellcheckFalseByDefault html:spellcheckInheritByDefault )
+    ] ;
+    rdfs:label "spellcheck default"@en ;
+    skos:definition "The default spelling-and-grammar behavior of an element: true-by-default, false-by-default, or inherit-by-default."@en ;
+    cov:clauseNumber "7.6.5" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The three defaults are the whole set."@en .
+
+html:spellcheckTrueByDefault a html:SpellcheckDefault ;
+    rdfs:label "true-by-default"@en ;
+    owl:differentFrom html:spellcheckFalseByDefault , html:spellcheckInheritByDefault .
+
+html:spellcheckFalseByDefault a html:SpellcheckDefault ;
+    rdfs:label "false-by-default"@en ;
+    owl:differentFrom html:spellcheckInheritByDefault .
+
+html:spellcheckInheritByDefault a html:SpellcheckDefault ;
+    rdfs:label "inherit-by-default"@en .

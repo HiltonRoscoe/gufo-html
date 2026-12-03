@@ -1,0 +1,26 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/html#links-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/html#links> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-HTML link examples"@en ;
+    rdfs:comment "One hyperlink and one rel attribute carrying the alternate keyword. No URL individual."@en .
+
+html:relKeyword a owl:ObjectProperty .
+html:inheresInElement a owl:ObjectProperty .
+html:hasElementType a owl:ObjectProperty .
+
+html:sampleHyperlink a html:AElementType , html:Hyperlink ;
+    rdfs:label "sample hyperlink"@en ;
+    html:hasElementType html:AElementType .
+
+html:sampleRel a html:RelAttribute ;
+    rdfs:label "sample rel attribute"@en ;
+    html:relKeyword html:linkTypeAlternate ;
+    html:inheresInElement html:sampleHyperlink .

@@ -889,3 +889,572 @@ html:Coverage-4_11_4 a cov:ClauseCoverage ;
     cov:status "encoded" ;
     cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#CanvasElementType> ;
     rdfs:label "4.11.4 coverage"@en .
+
+# BEHAVIOR-CLASS-LEAVES
+
+html:Coverage-4_8_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#Hyperlink> ;
+    rdfs:label "4.8.1 coverage"@en .
+
+html:Coverage-4_8_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Following a hyperlink resolves a URL, chooses a browsing context, and then navigates. Those steps are an ordered procedure. This module states the hyperlink role and does not state the steps."@en ;
+    rdfs:label "4.8.2 coverage"@en .
+
+html:Coverage-4_8_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Downloading a hyperlink retrieves the linked resource by an ordered procedure. This module states the hyperlink role and does not state the download steps."@en ;
+    rdfs:label "4.8.3 coverage"@en .
+
+html:Coverage-4_8_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The rel attribute's value is split on spaces and compared case-insensitively. That tokenization is an ordered procedure. html:LinkType is the keyword class, and the defined keywords are its individuals."@en ;
+    rdfs:label "4.8.4 coverage"@en .
+
+html:Coverage-4_8_4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#linkTypeAlternate> ;
+    rdfs:label "4.8.4.1 coverage"@en .
+
+html:Coverage-4_8_4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.4.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#linkTypeAuthor> ;
+    rdfs:label "4.8.4.2 coverage"@en .
+
+html:Coverage-4_8_4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.4.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#linkTypeBookmark> ;
+    rdfs:label "4.8.4.3 coverage"@en .
+
+html:Coverage-4_8_4_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.4.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#linkTypeHelp> ;
+    rdfs:label "4.8.4.4 coverage"@en .
+
+html:Coverage-4_8_4_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.4.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#linkTypeIcon> ;
+    rdfs:label "4.8.4.5 coverage"@en .
+
+html:Coverage-4_8_4_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.4.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#linkTypeLicense> ;
+    rdfs:label "4.8.4.6 coverage"@en .
+
+html:Coverage-4_8_4_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.4.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#linkTypeNofollow> ;
+    rdfs:label "4.8.4.7 coverage"@en .
+
+html:Coverage-4_8_4_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.4.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The noreferrer keyword's effect is to omit the Referer header while following the hyperlink. That omission is a step of the ordered following procedure. The keyword individual is html:linkTypeNoreferrer."@en ;
+    rdfs:label "4.8.4.8 coverage"@en .
+
+html:Coverage-4_8_4_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.4.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The prefetch keyword's effect is that a user agent may fetch the linked resource before it is needed. That fetch is an ordered retrieval. The keyword individual is html:linkTypePrefetch."@en ;
+    rdfs:label "4.8.4.9 coverage"@en .
+
+html:Coverage-4_8_4_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.4.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#linkTypeSearch> ;
+    rdfs:label "4.8.4.10 coverage"@en .
+
+html:Coverage-4_8_4_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.4.11" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The stylesheet keyword's effect is to apply a CSS style sheet. https://hiltonroscoe.com/ns/gufo/css# is not imported, and this module does not declare a style-sheet class. The keyword individual is html:linkTypeStylesheet."@en ;
+    rdfs:label "4.8.4.11 coverage"@en .
+
+html:Coverage-4_8_4_12 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.4.12" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#linkTypeTag> ;
+    rdfs:label "4.8.4.12 coverage"@en .
+
+html:Coverage-4_8_4_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.4.13" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#linkTypeNext> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#linkTypePrev> ;
+    rdfs:label "4.8.4.13 coverage"@en .
+
+html:Coverage-4_8_4_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.8.4.14" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#LinkType> ;
+    rdfs:label "4.8.4.14 coverage"@en .
+
+html:Coverage-5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#BrowsingContext> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#TopLevelBrowsingContext> ;
+    rdfs:label "5.1 coverage"@en .
+
+html:Coverage-5_1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#NestedBrowsingContext> ;
+    rdfs:label "5.1.1 coverage"@en .
+
+html:Coverage-5_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#AuxiliaryBrowsingContext> ;
+    rdfs:label "5.1.2 coverage"@en .
+
+html:Coverage-5_1_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#SecondaryBrowsingContext> ;
+    rdfs:label "5.1.3 coverage"@en .
+
+html:Coverage-5_1_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Whether one browsing context is familiar with another, and whether it is allowed to navigate the other, is decided by an ordered algorithm over origins, ancestors, and sandbox flags. This module states the browsing context, the origin, and the flags, and does not state that algorithm."@en ;
+    rdfs:label "5.1.4 coverage"@en .
+
+html:Coverage-5_1_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Each browsing context has an ordered list of directly reachable browsing contexts, and that list includes the context itself. OWL 2 DL has no sequence constructor for that list."@en ;
+    rdfs:label "5.1.5 coverage"@en .
+
+html:Coverage-5_1_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A browsing context name is optional. A valid name is a string that does not start with U+005F, while names starting with an underscore are reserved for special keywords. That character rule is not a closed set of names. html:browsingContextName is the optional string."@en ;
+    rdfs:label "5.1.6 coverage"@en .
+
+html:Coverage-5_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 5.2 defines the Window object and WindowProxy as Web IDL interfaces. This module does not import Web IDL and does not declare those interfaces. The browsing context class is html:BrowsingContext."@en ;
+    rdfs:label "5.2 coverage"@en .
+
+html:Coverage-5_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#Origin> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#OpaqueOrigin> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#TupleOrigin> ;
+    rdfs:label "5.3 coverage"@en .
+
+html:Coverage-5_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Relaxing the same-origin restriction is the ordered document.domain algorithm. This module states the origin and does not state those steps."@en ;
+    rdfs:label "5.3.1 coverage"@en .
+
+html:Coverage-5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#SandboxFlag> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#SandboxFlagSet> ;
+    rdfs:label "5.4 coverage"@en .
+
+html:Coverage-5_5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.5.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The session history is a flat list of entries in session order. OWL 2 DL has no sequence constructor for that list. html:SessionHistory is the collection and html:SessionHistoryEntry is the entry."@en ;
+    rdfs:label "5.5.1 coverage"@en .
+
+html:Coverage-5_5_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.5.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The History interface is a Web IDL interface. This module does not import Web IDL and does not declare that interface. The session history class is html:SessionHistory."@en ;
+    rdfs:label "5.5.2 coverage"@en .
+
+html:Coverage-5_5_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.5.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The Location interface is a Web IDL interface. This module does not import Web IDL and does not declare that interface."@en ;
+    rdfs:label "5.5.3 coverage"@en .
+
+html:Coverage-5_5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.5.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The implementation notes describe how a session history entry is stored and restored when the user traverses the history. That storage and restoration is an ordered procedure."@en ;
+    rdfs:label "5.5.4 coverage"@en .
+
+html:Coverage-5_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation> ;
+    rdfs:label "5.6 coverage"@en .
+
+html:Coverage-5_6_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Navigating across documents resolves a URL, picks a browsing context, and runs the matching page-load model, in that order. html:HtmlNavigation is the event. The steps are not axioms."@en ;
+    rdfs:label "5.6.1 coverage"@en .
+
+html:Coverage-5_6_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The page-load processing model for HTML files is an ordered sequence of parse and tree-construction steps. html:HtmlNavigation is the event."@en ;
+    rdfs:label "5.6.2 coverage"@en .
+
+html:Coverage-5_6_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The page-load processing model for XML files is an ordered sequence of XML parsing steps that fill a tree. This module does not state those steps."@en ;
+    rdfs:label "5.6.3 coverage"@en .
+
+html:Coverage-5_6_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The page-load processing model for text files wraps the response bytes in a document by an ordered procedure."@en ;
+    rdfs:label "5.6.4 coverage"@en .
+
+html:Coverage-5_6_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The page-load processing model for multipart/x-mixed-replace replaces the displayed document as each body part arrives. That replacement is an ordered procedure. The media type individual is html:multipartMixedReplace."@en ;
+    rdfs:label "5.6.5 coverage"@en .
+
+html:Coverage-5_6_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The page-load processing model for media waits on the media resource and then presents it, by an ordered procedure."@en ;
+    rdfs:label "5.6.6 coverage"@en .
+
+html:Coverage-5_6_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The page-load processing model for content that uses plugins hands the response to a plugin by an ordered procedure."@en ;
+    rdfs:label "5.6.7 coverage"@en .
+
+html:Coverage-5_6_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The page-load processing model for inline content that has no DOM builds a display by an ordered procedure."@en ;
+    rdfs:label "5.6.8 coverage"@en .
+
+html:Coverage-5_6_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Navigating to a fragment identifier scrolls to an indicated element by an ordered procedure and does not create a new document."@en ;
+    rdfs:label "5.6.9 coverage"@en .
+
+html:Coverage-5_6_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "History traversal moves the session history to another entry by an ordered procedure. The entry order is not an axiom."@en ;
+    rdfs:label "5.6.10 coverage"@en .
+
+html:Coverage-5_6_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.11" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Unloading a document runs the prompt-to-unload and unload steps in order. Those steps are an ordered procedure."@en ;
+    rdfs:label "5.6.11 coverage"@en .
+
+html:Coverage-5_6_12 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6.12" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Aborting a document load cancels the in-flight navigation by an ordered procedure."@en ;
+    rdfs:label "5.6.12 coverage"@en .
+
+html:Coverage-5_7_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#ApplicationCache> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#CacheEntry> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#MasterEntry> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#ManifestEntry> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#ExplicitEntry> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#FallbackEntry> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#ForeignCacheEntry> ;
+    rdfs:label "5.7.2 coverage"@en .
+
+html:Coverage-5_7_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The cache manifest syntax is a line-oriented grammar of sections and tokens. This module states the application cache and the entry categories, and does not state that grammar."@en ;
+    rdfs:label "5.7.3 coverage"@en .
+
+html:Coverage-5_7_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Downloading or updating an application cache fetches the manifest and the listed resources by an ordered procedure."@en ;
+    rdfs:label "5.7.4 coverage"@en .
+
+html:Coverage-5_7_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The application cache selection algorithm chooses a cache for a browsing context by an ordered procedure."@en ;
+    rdfs:label "5.7.5 coverage"@en .
+
+html:Coverage-5_7_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Changes to the networking model rewrite how a fetch consults the application cache. Those changes are an ordered procedure."@en ;
+    rdfs:label "5.7.6 coverage"@en .
+
+html:Coverage-5_7_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Expiring application caches deletes caches that are no longer used, by an ordered procedure."@en ;
+    rdfs:label "5.7.7 coverage"@en .
+
+html:Coverage-5_7_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The disk-space rules decide whether a cache update may store more bytes. That decision is an ordered procedure."@en ;
+    rdfs:label "5.7.8 coverage"@en .
+
+html:Coverage-5_7_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The application cache API is a Web IDL interface. This module does not import Web IDL and does not declare that interface. The cache class is html:ApplicationCache."@en ;
+    rdfs:label "5.7.9 coverage"@en .
+
+html:Coverage-5_7_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7.10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The onLine attribute is a Web IDL attribute of NavigatorOnLine. This module does not import Web IDL and does not declare that interface."@en ;
+    rdfs:label "5.7.10 coverage"@en .
+
+html:Coverage-7_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The hidden attribute normally means the element is not being rendered, and a style sheet may override that. https://hiltonroscoe.com/ns/gufo/css# is not imported, so not-rendered is not a subclass of the hidden attribute. The attribute class is already html:HiddenAttribute."@en ;
+    rdfs:label "7.1 coverage"@en .
+
+html:Coverage-7_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An inert subtree includes text nodes and other DOM nodes, not only elements. https://hiltonroscoe.com/ns/gufo/dom# is not imported, and this module does not declare a node class."@en ;
+    rdfs:label "7.2 coverage"@en .
+
+html:Coverage-7_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Activation is the click() operation, a Web IDL method. This module does not import Web IDL and does not declare that method."@en ;
+    rdfs:label "7.3 coverage"@en .
+
+html:Coverage-7_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#Focused> ;
+    rdfs:label "7.4 coverage"@en .
+
+html:Coverage-7_4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.4.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Sequential focus navigation orders focusable elements by tabindex and then by document order. OWL 2 DL has no sequence constructor for that order. The tabindex attribute class is already html:TabIndexAttribute. html:Focused is the focus role."@en ;
+    rdfs:label "7.4.1 coverage"@en .
+
+html:Coverage-7_4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.4.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Focus management moves focus among elements by an ordered procedure, including the sequential navigation search."@en ;
+    rdfs:label "7.4.2 coverage"@en .
+
+html:Coverage-7_4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.4.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The document-level focus APIs are Web IDL members. This module does not import Web IDL and does not declare those members. html:Focused is the focus role."@en ;
+    rdfs:label "7.4.3 coverage"@en .
+
+html:Coverage-7_4_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.4.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The element-level focus APIs are Web IDL members. This module does not import Web IDL and does not declare those members. html:Focused is the focus role."@en ;
+    rdfs:label "7.4.4 coverage"@en .
+
+html:Coverage-7_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "An accesskey value is an ordered set of unique space-separated code points, and the processing model assigns a shortcut by an ordered procedure. The accesskey attribute class is already html:AccessKeyAttribute."@en ;
+    rdfs:label "7.5 coverage"@en .
+
+html:Coverage-7_6_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.6.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#ContentEditableKeyword> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#ContentEditableState> ;
+    rdfs:label "7.6.1 coverage"@en .
+
+html:Coverage-7_6_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.6.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Setting designMode compares the new value case-insensitively and then focuses the document and resets the selection. Those effects are an ordered procedure. The enabled and disabled states are html:designModeOn and html:designModeOff."@en ;
+    rdfs:label "7.6.2 coverage"@en .
+
+html:Coverage-7_6_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.6.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The suggested white-space value for an in-page editor is a CSS property. https://hiltonroscoe.com/ns/gufo/css# is not imported, and this module does not declare that property."@en ;
+    rdfs:label "7.6.3 coverage"@en .
+
+html:Coverage-7_6_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.6.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This edition says that active range, editing host, editable, and the editing command methods are defined in the HTML Editing APIs specification, and that undo is defined in the UndoManager specification. Those specifications are not imported, and this module does not declare those terms."@en ;
+    rdfs:label "7.6.4 coverage"@en .
+
+html:Coverage-7_6_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.6.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#SpellcheckDefault> ;
+    rdfs:label "7.6.5 coverage"@en .
+
+html:Coverage-10_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#BeingRendered> ;
+    rdfs:label "10.1 coverage"@en .
+
+html:Coverage-10_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The user agent style sheet and presentational hints are CSS cascade contributions. https://hiltonroscoe.com/ns/gufo/css# is not imported, and this module does not declare those CSS constructs. html:BeingRendered is the role defined for an element that has layout boxes."@en ;
+    rdfs:label "10.2 coverage"@en .
+
+html:Coverage-10_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The expected presentation of non-replaced elements is stated as CSS user-agent style rules. https://hiltonroscoe.com/ns/gufo/css# is not imported, and this module does not declare those properties."@en ;
+    rdfs:label "10.3 coverage"@en .
+
+html:Coverage-10_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The expected presentation of replaced elements is stated as CSS user-agent style rules. https://hiltonroscoe.com/ns/gufo/css# is not imported, and this module does not declare those properties."@en ;
+    rdfs:label "10.4 coverage"@en .
+
+html:Coverage-10_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Bindings are CSS binding rules for elements such as meter and progress. https://hiltonroscoe.com/ns/gufo/css# is not imported, and this module does not declare those bindings."@en ;
+    rdfs:label "10.5 coverage"@en .
+
+html:Coverage-10_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The expected presentation of frames and framesets is stated as CSS user-agent style rules. https://hiltonroscoe.com/ns/gufo/css# is not imported. The obsolete frame element types are html:FrameElementType, html:FramesetElementType, and html:NoframesElementType."@en ;
+    rdfs:label "10.6 coverage"@en .
+
+html:Coverage-10_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The expected presentation of interactive media is stated as CSS user-agent style rules. https://hiltonroscoe.com/ns/gufo/css# is not imported, and this module does not declare those properties."@en ;
+    rdfs:label "10.7 coverage"@en .
+
+html:Coverage-10_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The expected presentation for print media is stated as CSS page rules. https://hiltonroscoe.com/ns/gufo/css# is not imported, and this module does not declare those rules."@en ;
+    rdfs:label "10.8 coverage"@en .
+
+html:Coverage-10_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.9" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The expected presentation of an unstyled XML document is stated as CSS user-agent style rules. https://hiltonroscoe.com/ns/gufo/css# is not imported, and this module does not declare those properties."@en ;
+    rdfs:label "10.9 coverage"@en .
+
+html:Coverage-11_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "11.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The obsolete but conforming features are restricted string values of attributes on element types already declared, such as a border value limited to zero on an image. Those restrictions are string constraints, not a new element type."@en ;
+    rdfs:label "11.1 coverage"@en .
+
+html:Coverage-11_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "11.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#ObsoleteElement> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#AppletElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#AcronymElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#BgsoundElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#DirElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#FrameElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#FramesetElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#NoframesElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#HgroupElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#IsindexElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#ListingElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#NextidElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#NoembedElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#PlaintextElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#StrikeElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#XmpElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#BasefontElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#BigElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#BlinkElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#CenterElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#FontElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#MarqueeElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#MulticolElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#NobrElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#SpacerElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#TtElementType> ;
+    rdfs:label "11.2 coverage"@en .
+
+html:Coverage-11_3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "11.3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#AppletElementType> ;
+    rdfs:label "11.3.1 coverage"@en .
+
+html:Coverage-11_3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "11.3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#MarqueeElementType> ;
+    rdfs:label "11.3.2 coverage"@en .
+
+html:Coverage-11_3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "11.3.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#FrameElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#FramesetElementType> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#NoframesElementType> ;
+    rdfs:label "11.3.3 coverage"@en .
+
+html:Coverage-11_3_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "11.3.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section adds Web IDL attributes to existing interfaces, including HTMLAnchorElement, and says an acronym element is treated like an abbr element for semantics and rendering. This module does not import Web IDL. html:AcronymElementType is not the same class as html:AbbrElementType."@en ;
+    rdfs:label "11.3.4 coverage"@en .
+
+html:Coverage-12_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "12.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#multipartMixedReplace> ;
+    rdfs:label "12.2 coverage"@en .
+
+html:Coverage-12_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "12.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#applicationXWwwFormUrlencoded> ;
+    rdfs:label "12.4 coverage"@en .
+
+html:Coverage-12_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "12.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#textCacheManifest> ;
+    rdfs:label "12.5 coverage"@en .
+
+html:Coverage-12_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "12.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#WebPlusScheme> ;
+    rdfs:label "12.6 coverage"@en .

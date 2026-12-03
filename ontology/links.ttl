@@ -1,0 +1,143 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows for this module, before the axioms.
+# URL. T4. Not an import. Following a hyperlink resolves a URL by an ordered
+# procedure. No URL class is declared here.
+# CSS. T4. https://hiltonroscoe.com/ns/gufo/css# is not imported. The
+# stylesheet keyword's effect is a style sheet, and that class is not declared
+# here. The keyword individual is still declared.
+# RFC 3986. T2. Not an import.
+#
+# gUFO, particular then stereotype:
+#   Hyperlink — object, then Role of element. An a element without an href is
+#   not in this role.
+#   Link type — abstract individual, then AbstractIndividualType. The set is
+#   not closed.
+#   rel attribute — intrinsic mode, then SubKind of attribute.
+
+<https://hiltonroscoe.com/ns/gufo/html#links> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/html#elements> ;
+    dc:title "gUFO-HTML links"@en ;
+    rdfs:comment "Hyperlinks and rel keywords of HTML5, W3C Recommendation, 28 October 2014. Following a hyperlink, downloading it, and the rel tokenization stay recorded. This module does not import a URL ontology or CSS."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+html:relKeyword a owl:ObjectProperty ;
+    rdfs:domain html:RelAttribute ;
+    rdfs:range html:LinkType ;
+    rdfs:label "rel keyword"@en ;
+    rdfs:comment "A rel attribute may carry more than one keyword. Splitting the attribute on spaces is not this property."@en .
+
+html:Hyperlink a owl:Class , gufo:Role ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "hyperlink"@en ;
+    skos:definition "An a or area element that has an href and therefore creates a link. An a element without an href is not in this role."@en ;
+    cov:clauseNumber "4.8.1" ;
+    rdfs:comment "Object, then Role. Following the hyperlink is an ordered procedure and is not this class."@en .
+
+html:RelAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:label "rel attribute type"@en ;
+    skos:definition "The attribute whose tokens are link types. The tokens are a space-separated list; that list order is not this class."@en ;
+    cov:clauseNumber "4.8.4" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted: instance of the attribute-type powertype, and subclass of attribute."@en .
+
+html:LinkType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "link type"@en ;
+    skos:definition "A keyword of a rel attribute. This recommendation defines some keywords, and further keywords may be registered. The set is not closed."@en ;
+    cov:clauseNumber "4.8.4.14" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a closed enumeration."@en .
+
+html:linkTypeAlternate a html:LinkType ;
+    rdfs:label "alternate"@en ;
+    skos:definition "The link type for an alternate representation of the current document."@en ;
+    cov:clauseNumber "4.8.4.1" ;
+    owl:differentFrom html:linkTypeAuthor , html:linkTypeBookmark , html:linkTypeHelp , html:linkTypeIcon , html:linkTypeLicense , html:linkTypeNofollow , html:linkTypeNoreferrer , html:linkTypePrefetch , html:linkTypeSearch , html:linkTypeStylesheet , html:linkTypeTag , html:linkTypeNext , html:linkTypePrev .
+
+html:linkTypeAuthor a html:LinkType ;
+    rdfs:label "author"@en ;
+    skos:definition "The link type for a description of the author of the current document."@en ;
+    cov:clauseNumber "4.8.4.2" ;
+    owl:differentFrom html:linkTypeBookmark , html:linkTypeHelp , html:linkTypeIcon , html:linkTypeLicense , html:linkTypeNofollow , html:linkTypeNoreferrer , html:linkTypePrefetch , html:linkTypeSearch , html:linkTypeStylesheet , html:linkTypeTag , html:linkTypeNext , html:linkTypePrev .
+
+html:linkTypeBookmark a html:LinkType ;
+    rdfs:label "bookmark"@en ;
+    skos:definition "The link type for a permalink for the nearest ancestor section."@en ;
+    cov:clauseNumber "4.8.4.3" ;
+    owl:differentFrom html:linkTypeHelp , html:linkTypeIcon , html:linkTypeLicense , html:linkTypeNofollow , html:linkTypeNoreferrer , html:linkTypePrefetch , html:linkTypeSearch , html:linkTypeStylesheet , html:linkTypeTag , html:linkTypeNext , html:linkTypePrev .
+
+html:linkTypeHelp a html:LinkType ;
+    rdfs:label "help"@en ;
+    skos:definition "The link type for context-sensitive help for the current document or element."@en ;
+    cov:clauseNumber "4.8.4.4" ;
+    owl:differentFrom html:linkTypeIcon , html:linkTypeLicense , html:linkTypeNofollow , html:linkTypeNoreferrer , html:linkTypePrefetch , html:linkTypeSearch , html:linkTypeStylesheet , html:linkTypeTag , html:linkTypeNext , html:linkTypePrev .
+
+html:linkTypeIcon a html:LinkType ;
+    rdfs:label "icon"@en ;
+    skos:definition "The link type for an icon representing the current document."@en ;
+    cov:clauseNumber "4.8.4.5" ;
+    owl:differentFrom html:linkTypeLicense , html:linkTypeNofollow , html:linkTypeNoreferrer , html:linkTypePrefetch , html:linkTypeSearch , html:linkTypeStylesheet , html:linkTypeTag , html:linkTypeNext , html:linkTypePrev .
+
+html:linkTypeLicense a html:LinkType ;
+    rdfs:label "license"@en ;
+    skos:definition "The link type for a license that applies to the current document."@en ;
+    cov:clauseNumber "4.8.4.6" ;
+    owl:differentFrom html:linkTypeNofollow , html:linkTypeNoreferrer , html:linkTypePrefetch , html:linkTypeSearch , html:linkTypeStylesheet , html:linkTypeTag , html:linkTypeNext , html:linkTypePrev .
+
+html:linkTypeNofollow a html:LinkType ;
+    rdfs:label "nofollow"@en ;
+    skos:definition "The link type for a hyperlink the author does not endorse."@en ;
+    cov:clauseNumber "4.8.4.7" ;
+    owl:differentFrom html:linkTypeNoreferrer , html:linkTypePrefetch , html:linkTypeSearch , html:linkTypeStylesheet , html:linkTypeTag , html:linkTypeNext , html:linkTypePrev .
+
+html:linkTypeNoreferrer a html:LinkType ;
+    rdfs:label "noreferrer"@en ;
+    skos:definition "The link type whose effect, while following the hyperlink, is to omit the referrer. That omission is a step of following the hyperlink and is not this individual."@en ;
+    cov:clauseNumber "4.8.4.8" ;
+    owl:differentFrom html:linkTypePrefetch , html:linkTypeSearch , html:linkTypeStylesheet , html:linkTypeTag , html:linkTypeNext , html:linkTypePrev .
+
+html:linkTypePrefetch a html:LinkType ;
+    rdfs:label "prefetch"@en ;
+    skos:definition "The link type whose effect is that a user agent may fetch the target before it is needed. That fetch is not this individual."@en ;
+    cov:clauseNumber "4.8.4.9" ;
+    owl:differentFrom html:linkTypeSearch , html:linkTypeStylesheet , html:linkTypeTag , html:linkTypeNext , html:linkTypePrev .
+
+html:linkTypeSearch a html:LinkType ;
+    rdfs:label "search"@en ;
+    skos:definition "The link type for a resource that can be used to search the current document and its related pages."@en ;
+    cov:clauseNumber "4.8.4.10" ;
+    owl:differentFrom html:linkTypeStylesheet , html:linkTypeTag , html:linkTypeNext , html:linkTypePrev .
+
+html:linkTypeStylesheet a html:LinkType ;
+    rdfs:label "stylesheet"@en ;
+    skos:definition "The link type for a style sheet that applies to the current document. The style sheet is a CSS resource, and this individual is not a CSS class."@en ;
+    cov:clauseNumber "4.8.4.11" ;
+    owl:differentFrom html:linkTypeTag , html:linkTypeNext , html:linkTypePrev .
+
+html:linkTypeTag a html:LinkType ;
+    rdfs:label "tag"@en ;
+    skos:definition "The link type for a tag that applies to the current document."@en ;
+    cov:clauseNumber "4.8.4.12" ;
+    owl:differentFrom html:linkTypeNext , html:linkTypePrev .
+
+html:linkTypeNext a html:LinkType ;
+    rdfs:label "next"@en ;
+    skos:definition "The link type for the next document in a sequence. A document may belong to more than one sequence, so this keyword is not a functional property of the document."@en ;
+    cov:clauseNumber "4.8.4.13" ;
+    owl:differentFrom html:linkTypePrev .
+
+html:linkTypePrev a html:LinkType ;
+    rdfs:label "prev"@en ;
+    skos:definition "The link type for the previous document in a sequence. A document may belong to more than one sequence, so this keyword is not a functional property of the document."@en ;
+    cov:clauseNumber "4.8.4.13" .

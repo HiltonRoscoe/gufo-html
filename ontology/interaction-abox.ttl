@@ -1,0 +1,27 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/html#interaction-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/html#interaction> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-HTML interaction examples"@en ;
+    rdfs:comment "One focused paragraph, one contenteditable attribute, and the sample document's designMode. No editing-host individual and no Web IDL individual."@en .
+
+html:contentEditableKeyword a owl:ObjectProperty .
+html:hasDesignMode a owl:ObjectProperty .
+html:inheresInElement a owl:ObjectProperty .
+
+html:sampleParagraph a html:Focused ;
+    rdfs:label "sample focused paragraph"@en .
+
+html:sampleContentEditable a html:ContentEditableAttribute ;
+    rdfs:label "sample contenteditable attribute"@en ;
+    html:contentEditableKeyword html:contentEditableTrueKeyword ;
+    html:inheresInElement html:sampleParagraph .
+
+html:sampleHtmlDocument html:hasDesignMode html:designModeOff .
