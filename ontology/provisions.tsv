@@ -1,0 +1,17 @@
+h2_conformance	MUST	The key words MUST , MUST NOT , REQUIRED , SHOULD , SHOULD NOT , RECOMMENDED , MAY , and OPTIONAL in this specification are to be interpreted as described in [ RFC2119 ].
+h3_character-encoding	SHOULD	Documents served with an XML content type therefore do not need to use any of the HTML encoding declaration methods, although if the document might be interpreted as text/html it SHOULD do so.
+h3_doctype	SHOULD	Because XHTML requires a lower-case html element, Polyglot documents SHOULD use lower-case html for the element named in the DOCTYPE declaration.
+h4_empty-elements	MUST	All elements listed as void in the HTML specification or in an extension spec, MUST in polyglot markup have the syntactic form of an XML empty-element tag ( <foo/> ).
+h4_empty-elements	MUST NOT	Other elements MUST NOT use the XML empty-element tag syntax.
+h4_raw-text-elements	MUST	In polyglot markup , the contents of all elements listed as raw text elements in the HTML specification or in an extension spec, MUST conform to the extra requirements defined in this section.
+h4_language-attributes	SHOULD	The root element SHOULD always specify the language, or else HTML’s fallback language effect may step in and cause the language to vary depending on whether the document is consumed as XML (where the fallback language is not required to work) or consumed via file URI (where fallback language via external HTTP Content-Language would not work).
+h3_named-entity-references	SHOULD	Note that polyglot markup may use decimal values for escape characters (such as &#160; in the previous example); however, the Character Model for the World Wide Web recommends that content SHOULD use the hexadecimal form of character escapes rather than the decimal form when both are available.
+conformance-requirements	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHOULD", "SHOULD NOT", "MAY", and "OPTIONAL" in the normative parts of this document are to be interpreted as described in RFC2119.
+conformance-requirements	MAY	The key word "OPTIONALLY" in the normative parts of this document is to be interpreted with the same normative meaning as "MAY" and "OPTIONAL".
+conformance-classes	SHOULD	(This is only a "SHOULD" and not a "MUST" requirement because it has been proven to be impossible.
+extensibility-0	MAY	Applicable specifications MAY define new document content (e.g.
+extensibility-0	MAY	a foobar element), MAY prohibit certain otherwise conforming content (e.g.
+extensibility-0	MAY	prohibit use of <table>s), or MAY change the semantics, DOM mappings, or other processing rules for content defined in this specification.
+extensibility-0	SHOULD	For such cases, the applicable specifications SHOULD define conformance terminology.
+loading-the-media-resource	MAY	"If and only if the media type is not given by a Content-Type field, the recipient MAY attempt to guess the media type via inspection of its content and / or the name extension(s) of the URI used to identify the resource.").
+sourcing-out-of-band-text-tracks	MAY	"If and only if the media type is not given by a Content-Type field, the recipient MAY attempt to guess the media type via inspection of its content and / or the name extension(s) of the URI used to identify the resource.").
