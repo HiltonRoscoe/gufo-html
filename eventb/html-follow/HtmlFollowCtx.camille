@@ -1,0 +1,19 @@
+context HtmlFollowCtx /* Carriers for clause 4.8.2. The occurrence is html:HtmlNavigation. The link set is machine state: links.ttl is not imported by navigation.ttl. */
+
+sets
+  Context /* Individuals of html:BrowsingContext. Not the document. */
+  Link /* Machine state for the hyperlink being followed. Not html:Hyperlink. */
+  Phase /* pending or followed. */
+  Offset /* linkStart or linkAdvanced. */
+
+constants
+  pending
+  followed
+  linkStart
+  linkAdvanced
+
+axioms
+  @phases partition(Phase,{pending},{followed}) /* The phases are distinct and exhaust Phase. */
+  @offsets partition(Offset,{linkStart},{linkAdvanced}) /* The offsets are distinct and exhaust Offset. */
+
+end

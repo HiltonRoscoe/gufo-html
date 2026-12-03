@@ -1,0 +1,31 @@
+machine HtmlParseM /* Abstract machine for clause 8.2. Before the parse the input is at inputStart. After it the parse has yielded a document and the offset has advanced. */
+
+sees HtmlParseCtx
+
+variables
+  phase /* Current phase. Machine state, not a gUFO class. */
+  offset /* Current offset into the input. Machine state. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_offset offset∈Offset
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ scanning
+  @init_offset offset ≔ inputStart
+  end
+
+  event parse /* The HTML parse has yielded its document. */
+  any document
+  where
+  @grd_phase phase=scanning
+  @grd_offset offset=inputStart
+  @grd_document document∈Document
+  then
+  @act_phase phase ≔ yielded
+  @act_offset offset ≔ inputAdvanced
+  end
+
+end

@@ -1,0 +1,32 @@
+machine HtmlFollowM /* Abstract machine for clause 4.8.2. Before following, the browsing context is pending at linkStart. After it the context has followed and the offset has advanced. */
+
+sees HtmlFollowCtx
+
+variables
+  phase /* Current phase. Machine state, not a gUFO class. */
+  offset /* Offset in the following steps. Machine state. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_offset offset∈Offset
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_offset offset ≔ linkStart
+  end
+
+  event follow /* The browsing context has followed the link. */
+  any browsing link
+  where
+  @grd_phase phase=pending
+  @grd_offset offset=linkStart
+  @grd_browsing browsing∈Context
+  @grd_link link∈Link
+  then
+  @act_phase phase ≔ followed
+  @act_offset offset ≔ linkAdvanced
+  end
+
+end

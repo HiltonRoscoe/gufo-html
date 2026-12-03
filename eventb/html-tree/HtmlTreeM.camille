@@ -1,0 +1,31 @@
+machine HtmlTreeM /* Abstract machine for clause 8.2.5. Before insertion the child slot is open. After it an element has been placed and the offset has moved. */
+
+sees HtmlTreeCtx
+
+variables
+  phase /* Current phase. Machine state, not a gUFO class. */
+  offset /* Offset of the next child. Machine state, not a sequence of DOM nodes. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_offset offset∈Offset
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_offset offset ≔ childStart
+  end
+
+  event insert /* Tree construction has inserted one element. */
+  any child
+  where
+  @grd_phase phase=open
+  @grd_offset offset=childStart
+  @grd_child child∈Element
+  then
+  @act_phase phase ≔ inserted
+  @act_offset offset ≔ childPlaced
+  end
+
+end

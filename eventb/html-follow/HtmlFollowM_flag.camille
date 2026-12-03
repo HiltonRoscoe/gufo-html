@@ -1,0 +1,40 @@
+machine HtmlFollowM_flag /* Superposition. followedFlag records that the browsing context has followed. */
+
+refines HtmlFollowM
+
+sees HtmlFollowCtx
+
+variables
+  phase /* Retained from HtmlFollowM. */
+  offset /* Retained from HtmlFollowM. */
+  followedFlag /* Machine view of the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_offset offset∈Offset
+  @typing_flag followedFlag∈BOOL
+  @glue phase=followed ⇔ followedFlag=TRUE /* Gluing invariant. followed is exactly a completed follow. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_offset offset ≔ linkStart
+  @init_flag followedFlag ≔ FALSE
+  end
+
+  event follow /* Same guards as the abstract event. Sets the flag as the phase and the offset change. */
+  refines follow
+  any browsing link
+  where
+  @grd_phase phase=pending
+  @grd_offset offset=linkStart
+  @grd_browsing browsing∈Context
+  @grd_link link∈Link
+  then
+  @act_phase phase ≔ followed
+  @act_offset offset ≔ linkAdvanced
+  @act_flag followedFlag ≔ TRUE
+  end
+
+end
