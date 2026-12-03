@@ -1,0 +1,47 @@
+machine HtmlTokenM /* Abstract machine for clause 8.2.4. Each advance applies the successor and moves the offset. Finish is the after-state when the input has been read. */
+
+sees HtmlTokenCtx
+
+variables
+  phase /* tokenScanning, then tokenDone. */
+  state /* The current tokenizer state. The walk starts in the data state. */
+  input /* The input being tokenized. */
+  offset /* The current offset into that input. */
+  symbol /* The symbol at that offset. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_state state∈TokenState
+  @typing_input input∈InputText
+  @typing_offset offset∈Offset
+  @typing_symbol symbol∈InputSymbol
+
+events
+  event INITIALISATION /* Start in the data state at the first offset. */
+  then
+  @init_phase phase ≔ tokenScanning
+  @init_state state ≔ dataState
+  @init_input input ≔ initialInput
+  @init_offset offset ≔ initialOffset
+  @init_symbol symbol ≔ initialSymbol
+  end
+
+  event advance /* One successor step. The phase stays tokenScanning, so the next symbol can be read. */
+  where
+  @grd_phase phase=tokenScanning
+  @grd_input inInput(input ↦ offset)=TRUE
+  then
+  @act_state state ≔ nextState(state ↦ symbol)
+  @act_offset offset ≔ nextOffset(input ↦ offset)
+  @act_symbol symbol ≔ nextSymbol(input ↦ nextOffset(input ↦ offset))
+  end
+
+  event finish /* The offset has left the input. The walk stops at tokenDone. */
+  where
+  @grd_phase phase=tokenScanning
+  @grd_input inInput(input ↦ offset)=FALSE
+  then
+  @act_phase phase ≔ tokenDone
+  end
+
+end

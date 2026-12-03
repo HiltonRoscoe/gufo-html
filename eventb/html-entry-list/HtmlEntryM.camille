@@ -1,0 +1,50 @@
+machine HtmlEntryM /* Abstract machine for clause 4.10.22.3. take walks one entry of the list. HtmlSubmitM still submits the form after that walk. There is no event class for this clause. */
+
+sees HtmlEntryCtx
+
+variables
+  phase /* collecting, then listed. */
+  form /* The form whose list is being walked. */
+  entries /* That form's entry list. */
+  offset /* The current position in the list. */
+  entry /* The entry at that position. */
+  control /* The successful control at that position. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_form form∈Form
+  @typing_entries entries∈EntrySequence
+  @typing_offset offset∈Offset
+  @typing_entry entry∈Entry
+  @typing_control control∈Control
+
+events
+  event INITIALISATION /* Start at the first position of one form's list. */
+  then
+  @init_phase phase ≔ collecting
+  @init_form form ≔ initialForm
+  @init_entries entries ≔ initialEntries
+  @init_offset offset ≔ initialOffset
+  @init_entry entry ≔ initialEntry
+  @init_control control ≔ initialControl
+  end
+
+  event take /* Take the entry and the control at the current position, then move to the next position. */
+  where
+  @grd_phase phase=collecting
+  @grd_list inList(entries ↦ offset)=TRUE
+  then
+  @act_entry entry ≔ entryAt(form ↦ offset)
+  @act_control control ≔ controlAt(form ↦ offset)
+  @act_offset offset ≔ nextEntry(form ↦ offset)
+  end
+
+  event close /* The position has left the list. */
+  where
+  @grd_phase phase=collecting
+  @grd_list inList(entries ↦ offset)=FALSE
+  then
+  @act_phase phase ≔ listed
+  end
+
+end

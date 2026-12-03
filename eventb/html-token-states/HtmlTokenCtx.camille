@@ -1,0 +1,113 @@
+context HtmlTokenCtx /* Carriers for the tokenizer of clause 8.2.4. The states are machine state. The successor is a total function of a state and a symbol. */
+
+sets
+  InputText /* The input the tokenizer reads. Machine state. */
+  Offset /* A position in that input. An open carrier, so the walk can pass more than two positions. */
+  TokenState /* The tokenizer states of section 8.2.4. */
+  InputSymbol /* The symbol at the current offset. Machine state. */
+  Procedure /* The character-reference procedure of section 8.2.4.69. */
+  Phase /* tokenScanning while the walk continues, tokenDone when the offset leaves the input. */
+
+constants
+  tokenScanning /* The walk is still reading the input. */
+  tokenDone /* The offset has left the input. */
+  initialInput /* One input individual. */
+  initialOffset /* The first offset. */
+  initialSymbol /* The symbol at the first offset. */
+  characterReference /* Section 8.2.4.69. A procedure the states invoke, not one of those states. */
+  inInput /* Whether an offset still lies in an input. */
+  nextState /* The successor of a state on a symbol. Section order is not this function. */
+  referenceReturn /* The state the character-reference procedure returns on a symbol. */
+  nextOffset /* The offset that follows an offset in an input. */
+  nextSymbol /* The symbol at an offset of an input. */
+  dataState
+  characterReferenceInDataState
+  RCDATAState
+  characterReferenceInRCDATAState
+  RAWTEXTState
+  scriptDataState
+  PLAINTEXTState
+  tagOpenState
+  endTagOpenState
+  tagNameState
+  RCDATALessThanSignState
+  RCDATAEndTagOpenState
+  RCDATAEndTagNameState
+  RAWTEXTLessThanSignState
+  RAWTEXTEndTagOpenState
+  RAWTEXTEndTagNameState
+  scriptDataLessThanSignState
+  scriptDataEndTagOpenState
+  scriptDataEndTagNameState
+  scriptDataEscapeStartState
+  scriptDataEscapeStartDashState
+  scriptDataEscapedState
+  scriptDataEscapedDashState
+  scriptDataEscapedDashDashState
+  scriptDataEscapedLessThanSignState
+  scriptDataEscapedEndTagOpenState
+  scriptDataEscapedEndTagNameState
+  scriptDataDoubleEscapeStartState
+  scriptDataDoubleEscapedState
+  scriptDataDoubleEscapedDashState
+  scriptDataDoubleEscapedDashDashState
+  scriptDataDoubleEscapedLessThanSignState
+  scriptDataDoubleEscapeEndState
+  beforeAttributeNameState
+  attributeNameState
+  afterAttributeNameState
+  beforeAttributeValueState
+  attributeValueDoubleQuotedState
+  attributeValueSingleQuotedState
+  attributeValueUnquotedState
+  characterReferenceInAttributeValueState
+  afterAttributeValueQuotedState
+  selfClosingStartTagState
+  bogusCommentState
+  markupDeclarationOpenState
+  commentStartState
+  commentStartDashState
+  commentState
+  commentEndDashState
+  commentEndState
+  commentEndBangState
+  DOCTYPEState
+  beforeDOCTYPENameState
+  DOCTYPENameState
+  afterDOCTYPENameState
+  afterDOCTYPEPublicKeywordState
+  beforeDOCTYPEPublicIdentifierState
+  DOCTYPEPublicIdentifierDoubleQuotedState
+  DOCTYPEPublicIdentifierSingleQuotedState
+  afterDOCTYPEPublicIdentifierState
+  betweenDOCTYPEPublicAndSystemIdentifiersState
+  afterDOCTYPESystemKeywordState
+  beforeDOCTYPESystemIdentifierState
+  DOCTYPESystemIdentifierDoubleQuotedState
+  DOCTYPESystemIdentifierSingleQuotedState
+  afterDOCTYPESystemIdentifierState
+  bogusDOCTYPEState
+  CDATASectionState
+
+axioms
+  @phases partition(Phase,{tokenScanning},{tokenDone})
+  /* The two phases exhaust Phase. */
+  @states partition(TokenState,{dataState},{characterReferenceInDataState},{RCDATAState},{characterReferenceInRCDATAState},{RAWTEXTState},{scriptDataState},{PLAINTEXTState},{tagOpenState},{endTagOpenState},{tagNameState},{RCDATALessThanSignState},{RCDATAEndTagOpenState},{RCDATAEndTagNameState},{RAWTEXTLessThanSignState},{RAWTEXTEndTagOpenState},{RAWTEXTEndTagNameState},{scriptDataLessThanSignState},{scriptDataEndTagOpenState},{scriptDataEndTagNameState},{scriptDataEscapeStartState},{scriptDataEscapeStartDashState},{scriptDataEscapedState},{scriptDataEscapedDashState},{scriptDataEscapedDashDashState},{scriptDataEscapedLessThanSignState},{scriptDataEscapedEndTagOpenState},{scriptDataEscapedEndTagNameState},{scriptDataDoubleEscapeStartState},{scriptDataDoubleEscapedState},{scriptDataDoubleEscapedDashState},{scriptDataDoubleEscapedDashDashState},{scriptDataDoubleEscapedLessThanSignState},{scriptDataDoubleEscapeEndState},{beforeAttributeNameState},{attributeNameState},{afterAttributeNameState},{beforeAttributeValueState},{attributeValueDoubleQuotedState},{attributeValueSingleQuotedState},{attributeValueUnquotedState},{characterReferenceInAttributeValueState},{afterAttributeValueQuotedState},{selfClosingStartTagState},{bogusCommentState},{markupDeclarationOpenState},{commentStartState},{commentStartDashState},{commentState},{commentEndDashState},{commentEndState},{commentEndBangState},{DOCTYPEState},{beforeDOCTYPENameState},{DOCTYPENameState},{afterDOCTYPENameState},{afterDOCTYPEPublicKeywordState},{beforeDOCTYPEPublicIdentifierState},{DOCTYPEPublicIdentifierDoubleQuotedState},{DOCTYPEPublicIdentifierSingleQuotedState},{afterDOCTYPEPublicIdentifierState},{betweenDOCTYPEPublicAndSystemIdentifiersState},{afterDOCTYPESystemKeywordState},{beforeDOCTYPESystemIdentifierState},{DOCTYPESystemIdentifierDoubleQuotedState},{DOCTYPESystemIdentifierSingleQuotedState},{afterDOCTYPESystemIdentifierState},{bogusDOCTYPEState},{CDATASectionState})
+  /* Every state of 8.2.4.1 through 8.2.4.68. Their order in this partition is the section order, and the successor is nextState. */
+  @procedure partition(Procedure,{characterReference})
+  /* The character-reference procedure is a named step. It is not a tokenizer state. */
+  @input_member initialInput∈InputText
+  @offset_member initialOffset∈Offset
+  @symbol_member initialSymbol∈InputSymbol
+  @in_input inInput∈InputText×Offset→BOOL
+  /* The domain is a product. The offset is the second factor. */
+  @next_state nextState∈TokenState×InputSymbol→TokenState
+  /* The successor of the current state on the current symbol. */
+  @reference_return referenceReturn∈TokenState×InputSymbol→TokenState
+  /* The state returned by the character-reference procedure. */
+  @next_offset nextOffset∈InputText×Offset→Offset
+  /* The next offset in the input. */
+  @next_symbol nextSymbol∈InputText×Offset→InputSymbol
+  /* The symbol the next offset carries. */
+
+end

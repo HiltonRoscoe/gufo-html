@@ -1,0 +1,46 @@
+machine HtmlChildM /* Abstract machine for clause 3.2.4. place reads the child the element type assigns to the current position and advances the position. The content-model class stays in OWL. */
+
+sees HtmlChildCtx
+
+variables
+  phase /* slotOpen, then slotPlaced. */
+  elementType /* The element type whose sequence is being walked. The walk starts at html. */
+  sequence /* That element's child sequence. */
+  slot /* The current position. The walk starts at the html head position. */
+  child /* The child at the current position. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_type elementType∈ElementType
+  @typing_sequence sequence∈ChildSequence
+  @typing_slot slot∈Slot
+  @typing_child child∈Child
+
+events
+  event INITIALISATION /* Start at the html element's head position. */
+  then
+  @init_phase phase ≔ slotOpen
+  @init_type elementType ≔ htmlEl
+  @init_sequence sequence ≔ initialSequence
+  @init_slot slot ≔ htmlHeadSlot
+  @init_child child ≔ otherChild
+  end
+
+  event place /* Place the child at the current position and move to the next position. The phase stays slotOpen. */
+  where
+  @grd_phase phase=slotOpen
+  @grd_sequence inSequence(sequence ↦ slot)=TRUE
+  then
+  @act_child child ≔ childAt(elementType ↦ slot)
+  @act_slot slot ≔ nextSlot(elementType ↦ slot)
+  end
+
+  event finish /* The position has left the sequence. */
+  where
+  @grd_phase phase=slotOpen
+  @grd_sequence inSequence(sequence ↦ slot)=FALSE
+  then
+  @act_phase phase ≔ slotPlaced
+  end
+
+end

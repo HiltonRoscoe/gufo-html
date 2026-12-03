@@ -40,7 +40,7 @@
                 <https://hiltonroscoe.com/ns/gufo/markup#> ,
                 <https://hiltonroscoe.com/ns/gufo/html#documents> ;
     dc:title "gUFO-HTML elements"@en ;
-    rdfs:comment "Element types, content categories, and global attributes of HTML5, W3C Recommendation, 28 October 2014. Conditional categories are not subclasses. Ordered content models stay recorded. This module does not import DOM, CSS, MathML, SVG, BCP 47, or XML Base."@en .
+    rdfs:comment "Element types, content categories, and global attributes of HTML5, W3C Recommendation, 28 October 2014. Conditional categories are not subclasses. Ordered content models are the child-sequence machine under eventb/. This module does not import DOM, CSS, MathML, SVG, BCP 47, or XML Base."@en .
 
 skos:definition a owl:AnnotationProperty .
 cov:clauseNumber a owl:AnnotationProperty .

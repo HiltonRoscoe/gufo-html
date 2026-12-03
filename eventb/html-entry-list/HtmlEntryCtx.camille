@@ -1,0 +1,39 @@
+context HtmlEntryCtx /* Carriers for the form entry list of clause 4.10.22.3. The list is tree order of the successful controls. No DOM class is in this context. */
+
+sets
+  Form /* Individuals of html:FormElementType. The set does not redeclare the class. */
+  EntrySequence /* The entry list of one form, in tree order of the successful controls. */
+  Offset /* A position in that list. An open carrier. */
+  Entry /* The entry at a position. Machine state. */
+  Control /* The successful control at a position. Machine state, not a DOM node. */
+  Phase /* collecting while a position remains in the list, listed when the walk leaves it. */
+
+constants
+  collecting
+  listed
+  initialForm
+  initialEntries
+  initialOffset
+  initialEntry
+  initialControl
+  inList /* Whether a position belongs to an entry list. */
+  entryAt /* The entry at a form and a position. */
+  controlAt /* The successful control at a form and a position. */
+  nextEntry /* The position that follows a form and a position. */
+
+axioms
+  @phases partition(Phase,{collecting},{listed})
+  @form_member initialForm∈Form
+  @entries_member initialEntries∈EntrySequence
+  @offset_member initialOffset∈Offset
+  @entry_member initialEntry∈Entry
+  @control_member initialControl∈Control
+  @in_list inList∈EntrySequence×Offset→BOOL
+  @entry_at entryAt∈Form×Offset→Entry
+  /* The entry list. The domain is a product of the form and the position. */
+  @control_at controlAt∈Form×Offset→Control
+  /* The successful control in tree order at that position. */
+  @next_entry nextEntry∈Form×Offset→Offset
+  /* The next position in that list. */
+
+end
