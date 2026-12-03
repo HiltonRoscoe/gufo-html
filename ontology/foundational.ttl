@@ -20,6 +20,11 @@
         language, the authoring document, the element, and the parse event.
         The elements module declares the element types, content categories,
         and global attributes. Ordered child lists stay recorded.
+        The navigation, interaction, rendering, links, obsolete, and IANA
+        modules declare browsing contexts, focus and editing states, the
+        being-rendered role, rel keywords, obsolete element types, and the
+        remaining IANA registrations. Ordered procedures in those sections
+        stay recorded. Web IDL and ECMAScript are not imported.
         The reference rows below are copied
         from docs/clause-map.md and are fixed before any axiom of a construct.
         Publication, formal language, constraint, violation, amends, and alignsWith

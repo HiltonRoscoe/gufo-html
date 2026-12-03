@@ -6,7 +6,7 @@
 
 <https://hiltonroscoe.com/ns/gufo/html#clauses> a owl:Ontology ;
     dc:title "gUFO-HTML clause manifest"@en ;
-    rdfs:comment "Leaves for the document module and the element catalog. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+    rdfs:comment "Leaves for the document module, the element catalog, and the navigation, interaction, rendering, link, obsolete, and IANA modules. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
 
 html:Clause-2 a cov:Clause ;
     cov:clauseNumber "2" ;
@@ -1452,3 +1452,874 @@ html:Clause-4_11_4 a cov:Clause ;
     cov:owningPhase "P3" ;
     cov:isLeaf true ;
     rdfs:label "4.11.4 The canvas element"@en .
+
+# BEHAVIOR-CLASS-LEAVES
+
+html:Clause-4_8 a cov:Clause ;
+    cov:parentClause html:Clause-4 ;
+    cov:clauseNumber "4.8" ;
+    cov:clauseTitle "Links"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    rdfs:label "4.8 Links"@en .
+
+html:Clause-4_8_1 a cov:Clause ;
+    cov:parentClause html:Clause-4_8 ;
+    cov:clauseNumber "4.8.1" ;
+    cov:clauseTitle "Links created by a and area elements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.1 Links created by a and area elements"@en .
+
+html:Clause-4_8_2 a cov:Clause ;
+    cov:parentClause html:Clause-4_8 ;
+    cov:clauseNumber "4.8.2" ;
+    cov:clauseTitle "Following hyperlinks"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.2 Following hyperlinks"@en .
+
+html:Clause-4_8_3 a cov:Clause ;
+    cov:parentClause html:Clause-4_8 ;
+    cov:clauseNumber "4.8.3" ;
+    cov:clauseTitle "Downloading resources"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.3 Downloading resources"@en .
+
+html:Clause-4_8_4 a cov:Clause ;
+    cov:parentClause html:Clause-4_8 ;
+    cov:clauseNumber "4.8.4" ;
+    cov:clauseTitle "Link types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.4 Link types"@en .
+
+html:Clause-4_8_4_1 a cov:Clause ;
+    cov:parentClause html:Clause-4_8_4 ;
+    cov:clauseNumber "4.8.4.1" ;
+    cov:clauseTitle "Link type alternate"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.4.1 Link type alternate"@en .
+
+html:Clause-4_8_4_2 a cov:Clause ;
+    cov:parentClause html:Clause-4_8_4 ;
+    cov:clauseNumber "4.8.4.2" ;
+    cov:clauseTitle "Link type author"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.4.2 Link type author"@en .
+
+html:Clause-4_8_4_3 a cov:Clause ;
+    cov:parentClause html:Clause-4_8_4 ;
+    cov:clauseNumber "4.8.4.3" ;
+    cov:clauseTitle "Link type bookmark"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.4.3 Link type bookmark"@en .
+
+html:Clause-4_8_4_4 a cov:Clause ;
+    cov:parentClause html:Clause-4_8_4 ;
+    cov:clauseNumber "4.8.4.4" ;
+    cov:clauseTitle "Link type help"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.4.4 Link type help"@en .
+
+html:Clause-4_8_4_5 a cov:Clause ;
+    cov:parentClause html:Clause-4_8_4 ;
+    cov:clauseNumber "4.8.4.5" ;
+    cov:clauseTitle "Link type icon"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.4.5 Link type icon"@en .
+
+html:Clause-4_8_4_6 a cov:Clause ;
+    cov:parentClause html:Clause-4_8_4 ;
+    cov:clauseNumber "4.8.4.6" ;
+    cov:clauseTitle "Link type license"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.4.6 Link type license"@en .
+
+html:Clause-4_8_4_7 a cov:Clause ;
+    cov:parentClause html:Clause-4_8_4 ;
+    cov:clauseNumber "4.8.4.7" ;
+    cov:clauseTitle "Link type nofollow"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.4.7 Link type nofollow"@en .
+
+html:Clause-4_8_4_8 a cov:Clause ;
+    cov:parentClause html:Clause-4_8_4 ;
+    cov:clauseNumber "4.8.4.8" ;
+    cov:clauseTitle "Link type noreferrer"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.4.8 Link type noreferrer"@en .
+
+html:Clause-4_8_4_9 a cov:Clause ;
+    cov:parentClause html:Clause-4_8_4 ;
+    cov:clauseNumber "4.8.4.9" ;
+    cov:clauseTitle "Link type prefetch"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.4.9 Link type prefetch"@en .
+
+html:Clause-4_8_4_10 a cov:Clause ;
+    cov:parentClause html:Clause-4_8_4 ;
+    cov:clauseNumber "4.8.4.10" ;
+    cov:clauseTitle "Link type search"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.4.10 Link type search"@en .
+
+html:Clause-4_8_4_11 a cov:Clause ;
+    cov:parentClause html:Clause-4_8_4 ;
+    cov:clauseNumber "4.8.4.11" ;
+    cov:clauseTitle "Link type stylesheet"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.4.11 Link type stylesheet"@en .
+
+html:Clause-4_8_4_12 a cov:Clause ;
+    cov:parentClause html:Clause-4_8_4 ;
+    cov:clauseNumber "4.8.4.12" ;
+    cov:clauseTitle "Link type tag"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.4.12 Link type tag"@en .
+
+html:Clause-4_8_4_13 a cov:Clause ;
+    cov:parentClause html:Clause-4_8_4 ;
+    cov:clauseNumber "4.8.4.13" ;
+    cov:clauseTitle "Sequential link types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.4.13 Sequential link types"@en .
+
+html:Clause-4_8_4_14 a cov:Clause ;
+    cov:parentClause html:Clause-4_8_4 ;
+    cov:clauseNumber "4.8.4.14" ;
+    cov:clauseTitle "Other link types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8.4.14 Other link types"@en .
+
+html:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Loading Web pages"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    rdfs:label "5 Loading Web pages"@en .
+
+html:Clause-5_1 a cov:Clause ;
+    cov:parentClause html:Clause-5 ;
+    cov:clauseNumber "5.1" ;
+    cov:clauseTitle "Browsing contexts"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1 Browsing contexts"@en .
+
+html:Clause-5_1_1 a cov:Clause ;
+    cov:parentClause html:Clause-5_1 ;
+    cov:clauseNumber "5.1.1" ;
+    cov:clauseTitle "Nested browsing contexts"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1.1 Nested browsing contexts"@en .
+
+html:Clause-5_1_2 a cov:Clause ;
+    cov:parentClause html:Clause-5_1 ;
+    cov:clauseNumber "5.1.2" ;
+    cov:clauseTitle "Auxiliary browsing contexts"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1.2 Auxiliary browsing contexts"@en .
+
+html:Clause-5_1_3 a cov:Clause ;
+    cov:parentClause html:Clause-5_1 ;
+    cov:clauseNumber "5.1.3" ;
+    cov:clauseTitle "Secondary browsing contexts"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1.3 Secondary browsing contexts"@en .
+
+html:Clause-5_1_4 a cov:Clause ;
+    cov:parentClause html:Clause-5_1 ;
+    cov:clauseNumber "5.1.4" ;
+    cov:clauseTitle "Security"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1.4 Security"@en .
+
+html:Clause-5_1_5 a cov:Clause ;
+    cov:parentClause html:Clause-5_1 ;
+    cov:clauseNumber "5.1.5" ;
+    cov:clauseTitle "Groupings of browsing contexts"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1.5 Groupings of browsing contexts"@en .
+
+html:Clause-5_1_6 a cov:Clause ;
+    cov:parentClause html:Clause-5_1 ;
+    cov:clauseNumber "5.1.6" ;
+    cov:clauseTitle "Browsing context names"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1.6 Browsing context names"@en .
+
+html:Clause-5_2 a cov:Clause ;
+    cov:parentClause html:Clause-5 ;
+    cov:clauseNumber "5.2" ;
+    cov:clauseTitle "The Window object"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2 The Window object"@en .
+
+html:Clause-5_3 a cov:Clause ;
+    cov:parentClause html:Clause-5 ;
+    cov:clauseNumber "5.3" ;
+    cov:clauseTitle "Origin"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3 Origin"@en .
+
+html:Clause-5_3_1 a cov:Clause ;
+    cov:parentClause html:Clause-5_3 ;
+    cov:clauseNumber "5.3.1" ;
+    cov:clauseTitle "Relaxing the same-origin restriction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3.1 Relaxing the same-origin restriction"@en .
+
+html:Clause-5_4 a cov:Clause ;
+    cov:parentClause html:Clause-5 ;
+    cov:clauseNumber "5.4" ;
+    cov:clauseTitle "Sandboxing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.4 Sandboxing"@en .
+
+html:Clause-5_5 a cov:Clause ;
+    cov:parentClause html:Clause-5 ;
+    cov:clauseNumber "5.5" ;
+    cov:clauseTitle "Session history and navigation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    rdfs:label "5.5 Session history and navigation"@en .
+
+html:Clause-5_5_1 a cov:Clause ;
+    cov:parentClause html:Clause-5_5 ;
+    cov:clauseNumber "5.5.1" ;
+    cov:clauseTitle "The session history of browsing contexts"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.5.1 The session history of browsing contexts"@en .
+
+html:Clause-5_5_2 a cov:Clause ;
+    cov:parentClause html:Clause-5_5 ;
+    cov:clauseNumber "5.5.2" ;
+    cov:clauseTitle "The History interface"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.5.2 The History interface"@en .
+
+html:Clause-5_5_3 a cov:Clause ;
+    cov:parentClause html:Clause-5_5 ;
+    cov:clauseNumber "5.5.3" ;
+    cov:clauseTitle "The Location interface"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.5.3 The Location interface"@en .
+
+html:Clause-5_5_4 a cov:Clause ;
+    cov:parentClause html:Clause-5_5 ;
+    cov:clauseNumber "5.5.4" ;
+    cov:clauseTitle "Implementation notes for session history"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.5.4 Implementation notes for session history"@en .
+
+html:Clause-5_6 a cov:Clause ;
+    cov:parentClause html:Clause-5 ;
+    cov:clauseNumber "5.6" ;
+    cov:clauseTitle "Browsing the Web"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6 Browsing the Web"@en .
+
+html:Clause-5_6_1 a cov:Clause ;
+    cov:parentClause html:Clause-5_6 ;
+    cov:clauseNumber "5.6.1" ;
+    cov:clauseTitle "Navigating across documents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.1 Navigating across documents"@en .
+
+html:Clause-5_6_2 a cov:Clause ;
+    cov:parentClause html:Clause-5_6 ;
+    cov:clauseNumber "5.6.2" ;
+    cov:clauseTitle "Page load processing model for HTML files"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.2 Page load processing model for HTML files"@en .
+
+html:Clause-5_6_3 a cov:Clause ;
+    cov:parentClause html:Clause-5_6 ;
+    cov:clauseNumber "5.6.3" ;
+    cov:clauseTitle "Page load processing model for XML files"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.3 Page load processing model for XML files"@en .
+
+html:Clause-5_6_4 a cov:Clause ;
+    cov:parentClause html:Clause-5_6 ;
+    cov:clauseNumber "5.6.4" ;
+    cov:clauseTitle "Page load processing model for text files"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.4 Page load processing model for text files"@en .
+
+html:Clause-5_6_5 a cov:Clause ;
+    cov:parentClause html:Clause-5_6 ;
+    cov:clauseNumber "5.6.5" ;
+    cov:clauseTitle "Page load processing model for multipart/x-mixed-replace resources"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.5 Page load processing model for multipart/x-mixed-replace resources"@en .
+
+html:Clause-5_6_6 a cov:Clause ;
+    cov:parentClause html:Clause-5_6 ;
+    cov:clauseNumber "5.6.6" ;
+    cov:clauseTitle "Page load processing model for media"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.6 Page load processing model for media"@en .
+
+html:Clause-5_6_7 a cov:Clause ;
+    cov:parentClause html:Clause-5_6 ;
+    cov:clauseNumber "5.6.7" ;
+    cov:clauseTitle "Page load processing model for content that uses plugins"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.7 Page load processing model for content that uses plugins"@en .
+
+html:Clause-5_6_8 a cov:Clause ;
+    cov:parentClause html:Clause-5_6 ;
+    cov:clauseNumber "5.6.8" ;
+    cov:clauseTitle "Page load processing model for inline content that doesn't have a DOM"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.8 Page load processing model for inline content that doesn't have a DOM"@en .
+
+html:Clause-5_6_9 a cov:Clause ;
+    cov:parentClause html:Clause-5_6 ;
+    cov:clauseNumber "5.6.9" ;
+    cov:clauseTitle "Navigating to a fragment identifier"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.9 Navigating to a fragment identifier"@en .
+
+html:Clause-5_6_10 a cov:Clause ;
+    cov:parentClause html:Clause-5_6 ;
+    cov:clauseNumber "5.6.10" ;
+    cov:clauseTitle "History traversal"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.10 History traversal"@en .
+
+html:Clause-5_6_11 a cov:Clause ;
+    cov:parentClause html:Clause-5_6 ;
+    cov:clauseNumber "5.6.11" ;
+    cov:clauseTitle "Unloading documents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.11 Unloading documents"@en .
+
+html:Clause-5_6_12 a cov:Clause ;
+    cov:parentClause html:Clause-5_6 ;
+    cov:clauseNumber "5.6.12" ;
+    cov:clauseTitle "Aborting a document load"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6.12 Aborting a document load"@en .
+
+html:Clause-5_7 a cov:Clause ;
+    cov:parentClause html:Clause-5 ;
+    cov:clauseNumber "5.7" ;
+    cov:clauseTitle "Offline Web applications"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    rdfs:label "5.7 Offline Web applications"@en .
+
+html:Clause-5_7_2 a cov:Clause ;
+    cov:parentClause html:Clause-5_7 ;
+    cov:clauseNumber "5.7.2" ;
+    cov:clauseTitle "Application caches"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.7.2 Application caches"@en .
+
+html:Clause-5_7_3 a cov:Clause ;
+    cov:parentClause html:Clause-5_7 ;
+    cov:clauseNumber "5.7.3" ;
+    cov:clauseTitle "The cache manifest syntax"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.7.3 The cache manifest syntax"@en .
+
+html:Clause-5_7_4 a cov:Clause ;
+    cov:parentClause html:Clause-5_7 ;
+    cov:clauseNumber "5.7.4" ;
+    cov:clauseTitle "Downloading or updating an application cache"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.7.4 Downloading or updating an application cache"@en .
+
+html:Clause-5_7_5 a cov:Clause ;
+    cov:parentClause html:Clause-5_7 ;
+    cov:clauseNumber "5.7.5" ;
+    cov:clauseTitle "The application cache selection algorithm"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.7.5 The application cache selection algorithm"@en .
+
+html:Clause-5_7_6 a cov:Clause ;
+    cov:parentClause html:Clause-5_7 ;
+    cov:clauseNumber "5.7.6" ;
+    cov:clauseTitle "Changes to the networking model"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.7.6 Changes to the networking model"@en .
+
+html:Clause-5_7_7 a cov:Clause ;
+    cov:parentClause html:Clause-5_7 ;
+    cov:clauseNumber "5.7.7" ;
+    cov:clauseTitle "Expiring application caches"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.7.7 Expiring application caches"@en .
+
+html:Clause-5_7_8 a cov:Clause ;
+    cov:parentClause html:Clause-5_7 ;
+    cov:clauseNumber "5.7.8" ;
+    cov:clauseTitle "Disk space"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.7.8 Disk space"@en .
+
+html:Clause-5_7_9 a cov:Clause ;
+    cov:parentClause html:Clause-5_7 ;
+    cov:clauseNumber "5.7.9" ;
+    cov:clauseTitle "Application cache API"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.7.9 Application cache API"@en .
+
+html:Clause-5_7_10 a cov:Clause ;
+    cov:parentClause html:Clause-5_7 ;
+    cov:clauseNumber "5.7.10" ;
+    cov:clauseTitle "Browser state"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "5.7.10 Browser state"@en .
+
+html:Clause-7 a cov:Clause ;
+    cov:clauseNumber "7" ;
+    cov:clauseTitle "User interaction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    rdfs:label "7 User interaction"@en .
+
+html:Clause-7_1 a cov:Clause ;
+    cov:parentClause html:Clause-7 ;
+    cov:clauseNumber "7.1" ;
+    cov:clauseTitle "The hidden attribute"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1 The hidden attribute"@en .
+
+html:Clause-7_2 a cov:Clause ;
+    cov:parentClause html:Clause-7 ;
+    cov:clauseNumber "7.2" ;
+    cov:clauseTitle "Inert subtrees"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2 Inert subtrees"@en .
+
+html:Clause-7_3 a cov:Clause ;
+    cov:parentClause html:Clause-7 ;
+    cov:clauseNumber "7.3" ;
+    cov:clauseTitle "Activation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7.3 Activation"@en .
+
+html:Clause-7_4 a cov:Clause ;
+    cov:parentClause html:Clause-7 ;
+    cov:clauseNumber "7.4" ;
+    cov:clauseTitle "Focus"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7.4 Focus"@en .
+
+html:Clause-7_4_1 a cov:Clause ;
+    cov:parentClause html:Clause-7_4 ;
+    cov:clauseNumber "7.4.1" ;
+    cov:clauseTitle "Sequential focus navigation and the tabindex attribute"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7.4.1 Sequential focus navigation and the tabindex attribute"@en .
+
+html:Clause-7_4_2 a cov:Clause ;
+    cov:parentClause html:Clause-7_4 ;
+    cov:clauseNumber "7.4.2" ;
+    cov:clauseTitle "Focus management"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7.4.2 Focus management"@en .
+
+html:Clause-7_4_3 a cov:Clause ;
+    cov:parentClause html:Clause-7_4 ;
+    cov:clauseNumber "7.4.3" ;
+    cov:clauseTitle "Document-level focus APIs"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7.4.3 Document-level focus APIs"@en .
+
+html:Clause-7_4_4 a cov:Clause ;
+    cov:parentClause html:Clause-7_4 ;
+    cov:clauseNumber "7.4.4" ;
+    cov:clauseTitle "Element-level focus APIs"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7.4.4 Element-level focus APIs"@en .
+
+html:Clause-7_5 a cov:Clause ;
+    cov:parentClause html:Clause-7 ;
+    cov:clauseNumber "7.5" ;
+    cov:clauseTitle "Assigning keyboard shortcuts"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7.5 Assigning keyboard shortcuts"@en .
+
+html:Clause-7_6 a cov:Clause ;
+    cov:parentClause html:Clause-7 ;
+    cov:clauseNumber "7.6" ;
+    cov:clauseTitle "Editing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    rdfs:label "7.6 Editing"@en .
+
+html:Clause-7_6_1 a cov:Clause ;
+    cov:parentClause html:Clause-7_6 ;
+    cov:clauseNumber "7.6.1" ;
+    cov:clauseTitle "Making document regions editable: The contenteditable content attribute"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7.6.1 Making document regions editable: The contenteditable content attribute"@en .
+
+html:Clause-7_6_2 a cov:Clause ;
+    cov:parentClause html:Clause-7_6 ;
+    cov:clauseNumber "7.6.2" ;
+    cov:clauseTitle "Making entire documents editable: The designMode IDL attribute"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7.6.2 Making entire documents editable: The designMode IDL attribute"@en .
+
+html:Clause-7_6_3 a cov:Clause ;
+    cov:parentClause html:Clause-7_6 ;
+    cov:clauseNumber "7.6.3" ;
+    cov:clauseTitle "Best practices for in-page editors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7.6.3 Best practices for in-page editors"@en .
+
+html:Clause-7_6_4 a cov:Clause ;
+    cov:parentClause html:Clause-7_6 ;
+    cov:clauseNumber "7.6.4" ;
+    cov:clauseTitle "Editing APIs"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7.6.4 Editing APIs"@en .
+
+html:Clause-7_6_5 a cov:Clause ;
+    cov:parentClause html:Clause-7_6 ;
+    cov:clauseNumber "7.6.5" ;
+    cov:clauseTitle "Spelling and grammar checking"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "7.6.5 Spelling and grammar checking"@en .
+
+html:Clause-10 a cov:Clause ;
+    cov:clauseNumber "10" ;
+    cov:clauseTitle "Rendering"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    rdfs:label "10 Rendering"@en .
+
+html:Clause-10_1 a cov:Clause ;
+    cov:parentClause html:Clause-10 ;
+    cov:clauseNumber "10.1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "10.1 Introduction"@en .
+
+html:Clause-10_2 a cov:Clause ;
+    cov:parentClause html:Clause-10 ;
+    cov:clauseNumber "10.2" ;
+    cov:clauseTitle "The CSS user agent style sheet and presentational hints"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "10.2 The CSS user agent style sheet and presentational hints"@en .
+
+html:Clause-10_3 a cov:Clause ;
+    cov:parentClause html:Clause-10 ;
+    cov:clauseNumber "10.3" ;
+    cov:clauseTitle "Non-replaced elements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "10.3 Non-replaced elements"@en .
+
+html:Clause-10_4 a cov:Clause ;
+    cov:parentClause html:Clause-10 ;
+    cov:clauseNumber "10.4" ;
+    cov:clauseTitle "Replaced elements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "10.4 Replaced elements"@en .
+
+html:Clause-10_5 a cov:Clause ;
+    cov:parentClause html:Clause-10 ;
+    cov:clauseNumber "10.5" ;
+    cov:clauseTitle "Bindings"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "10.5 Bindings"@en .
+
+html:Clause-10_6 a cov:Clause ;
+    cov:parentClause html:Clause-10 ;
+    cov:clauseNumber "10.6" ;
+    cov:clauseTitle "Frames and framesets"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "10.6 Frames and framesets"@en .
+
+html:Clause-10_7 a cov:Clause ;
+    cov:parentClause html:Clause-10 ;
+    cov:clauseNumber "10.7" ;
+    cov:clauseTitle "Interactive media"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "10.7 Interactive media"@en .
+
+html:Clause-10_8 a cov:Clause ;
+    cov:parentClause html:Clause-10 ;
+    cov:clauseNumber "10.8" ;
+    cov:clauseTitle "Print media"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "10.8 Print media"@en .
+
+html:Clause-10_9 a cov:Clause ;
+    cov:parentClause html:Clause-10 ;
+    cov:clauseNumber "10.9" ;
+    cov:clauseTitle "Unstyled XML documents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "10.9 Unstyled XML documents"@en .
+
+html:Clause-11 a cov:Clause ;
+    cov:clauseNumber "11" ;
+    cov:clauseTitle "Obsolete features"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    rdfs:label "11 Obsolete features"@en .
+
+html:Clause-11_1 a cov:Clause ;
+    cov:parentClause html:Clause-11 ;
+    cov:clauseNumber "11.1" ;
+    cov:clauseTitle "Obsolete but conforming features"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "11.1 Obsolete but conforming features"@en .
+
+html:Clause-11_2 a cov:Clause ;
+    cov:parentClause html:Clause-11 ;
+    cov:clauseNumber "11.2" ;
+    cov:clauseTitle "Non-conforming features"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "11.2 Non-conforming features"@en .
+
+html:Clause-11_3 a cov:Clause ;
+    cov:parentClause html:Clause-11 ;
+    cov:clauseNumber "11.3" ;
+    cov:clauseTitle "Requirements for implementations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    rdfs:label "11.3 Requirements for implementations"@en .
+
+html:Clause-11_3_1 a cov:Clause ;
+    cov:parentClause html:Clause-11_3 ;
+    cov:clauseNumber "11.3.1" ;
+    cov:clauseTitle "The applet element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "11.3.1 The applet element"@en .
+
+html:Clause-11_3_2 a cov:Clause ;
+    cov:parentClause html:Clause-11_3 ;
+    cov:clauseNumber "11.3.2" ;
+    cov:clauseTitle "The marquee element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "11.3.2 The marquee element"@en .
+
+html:Clause-11_3_3 a cov:Clause ;
+    cov:parentClause html:Clause-11_3 ;
+    cov:clauseNumber "11.3.3" ;
+    cov:clauseTitle "Frames"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "11.3.3 Frames"@en .
+
+html:Clause-11_3_4 a cov:Clause ;
+    cov:parentClause html:Clause-11_3 ;
+    cov:clauseNumber "11.3.4" ;
+    cov:clauseTitle "Other elements, attributes and APIs"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "11.3.4 Other elements, attributes and APIs"@en .
+
+html:Clause-12_2 a cov:Clause ;
+    cov:parentClause html:Clause-12 ;
+    cov:clauseNumber "12.2" ;
+    cov:clauseTitle "multipart/x-mixed-replace"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "12.2 multipart/x-mixed-replace"@en .
+
+html:Clause-12_4 a cov:Clause ;
+    cov:parentClause html:Clause-12 ;
+    cov:clauseNumber "12.4" ;
+    cov:clauseTitle "application/x-www-form-urlencoded"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "12.4 application/x-www-form-urlencoded"@en .
+
+html:Clause-12_5 a cov:Clause ;
+    cov:parentClause html:Clause-12 ;
+    cov:clauseNumber "12.5" ;
+    cov:clauseTitle "text/cache-manifest"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "12.5 text/cache-manifest"@en .
+
+html:Clause-12_6 a cov:Clause ;
+    cov:parentClause html:Clause-12 ;
+    cov:clauseNumber "12.6" ;
+    cov:clauseTitle "web+ scheme prefix"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "12.6 web+ scheme prefix"@en .

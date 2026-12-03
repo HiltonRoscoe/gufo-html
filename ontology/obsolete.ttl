@@ -1,0 +1,319 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows for this module, before the axioms.
+# The obsolete element types are constructs of this recommendation.
+# CSS. T4. https://hiltonroscoe.com/ns/gufo/css# is not imported. Advice to
+# use CSS instead of a presentational element is not a CSS class.
+# Web IDL. T4. Not imported. Section 11.3.4's partial interfaces are not
+# declared here. An acronym element is not equivalent to an abbr element.
+#
+# gUFO, particular then stereotype:
+#   Obsolete element — object, then SubKind of element.
+#   Each obsolete element type — object, then SubKind, and an instance of ElementType.
+
+<https://hiltonroscoe.com/ns/gufo/html#obsolete> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/html#elements> ;
+    dc:title "gUFO-HTML obsolete features"@en ;
+    rdfs:comment "Obsolete element types of HTML5, W3C Recommendation, 28 October 2014. Authors must not use them. Web IDL attributes in section 11.3.4 stay recorded. This module does not import Web IDL or CSS."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+html:hasLocalName a owl:DatatypeProperty .
+html:inNamespace a owl:ObjectProperty .
+
+html:ObsoleteElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "obsolete element"@en ;
+    skos:definition "An HTML element whose element type this recommendation lists as entirely obsolete."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind."@en .
+
+html:AppletElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "applet element type"@en ;
+    skos:definition "The obsolete element type whose local name is applet and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.3.1" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:AppletElementType html:hasLocalName "applet" ;
+    html:inNamespace html:htmlNamespace .
+
+html:AcronymElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "acronym element type"@en ;
+    skos:definition "The obsolete element type whose local name is acronym and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:AcronymElementType html:hasLocalName "acronym" ;
+    html:inNamespace html:htmlNamespace .
+
+html:BgsoundElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "bgsound element type"@en ;
+    skos:definition "The obsolete element type whose local name is bgsound and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:BgsoundElementType html:hasLocalName "bgsound" ;
+    html:inNamespace html:htmlNamespace .
+
+html:DirElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "dir element type"@en ;
+    skos:definition "The obsolete element type whose local name is dir and whose namespace is the HTML namespace. This is the obsolete directory-list element, not the dir attribute."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:DirElementType html:hasLocalName "dir" ;
+    html:inNamespace html:htmlNamespace .
+
+html:FrameElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "frame element type"@en ;
+    skos:definition "The obsolete element type whose local name is frame and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.3.3" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:FrameElementType html:hasLocalName "frame" ;
+    html:inNamespace html:htmlNamespace .
+
+html:FramesetElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "frameset element type"@en ;
+    skos:definition "The obsolete element type whose local name is frameset and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.3.3" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:FramesetElementType html:hasLocalName "frameset" ;
+    html:inNamespace html:htmlNamespace .
+
+html:NoframesElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "noframes element type"@en ;
+    skos:definition "The obsolete element type whose local name is noframes and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.3.3" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:NoframesElementType html:hasLocalName "noframes" ;
+    html:inNamespace html:htmlNamespace .
+
+html:HgroupElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "hgroup element type"@en ;
+    skos:definition "The obsolete element type whose local name is hgroup and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:HgroupElementType html:hasLocalName "hgroup" ;
+    html:inNamespace html:htmlNamespace .
+
+html:IsindexElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "isindex element type"@en ;
+    skos:definition "The obsolete element type whose local name is isindex and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:IsindexElementType html:hasLocalName "isindex" ;
+    html:inNamespace html:htmlNamespace .
+
+html:ListingElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "listing element type"@en ;
+    skos:definition "The obsolete element type whose local name is listing and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:ListingElementType html:hasLocalName "listing" ;
+    html:inNamespace html:htmlNamespace .
+
+html:NextidElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "nextid element type"@en ;
+    skos:definition "The obsolete element type whose local name is nextid and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:NextidElementType html:hasLocalName "nextid" ;
+    html:inNamespace html:htmlNamespace .
+
+html:NoembedElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "noembed element type"@en ;
+    skos:definition "The obsolete element type whose local name is noembed and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:NoembedElementType html:hasLocalName "noembed" ;
+    html:inNamespace html:htmlNamespace .
+
+html:PlaintextElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "plaintext element type"@en ;
+    skos:definition "The obsolete element type whose local name is plaintext and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:PlaintextElementType html:hasLocalName "plaintext" ;
+    html:inNamespace html:htmlNamespace .
+
+html:StrikeElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "strike element type"@en ;
+    skos:definition "The obsolete element type whose local name is strike and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:StrikeElementType html:hasLocalName "strike" ;
+    html:inNamespace html:htmlNamespace .
+
+html:XmpElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "xmp element type"@en ;
+    skos:definition "The obsolete element type whose local name is xmp and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:XmpElementType html:hasLocalName "xmp" ;
+    html:inNamespace html:htmlNamespace .
+
+html:BasefontElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "basefont element type"@en ;
+    skos:definition "The obsolete element type whose local name is basefont and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:BasefontElementType html:hasLocalName "basefont" ;
+    html:inNamespace html:htmlNamespace .
+
+html:BigElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "big element type"@en ;
+    skos:definition "The obsolete element type whose local name is big and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:BigElementType html:hasLocalName "big" ;
+    html:inNamespace html:htmlNamespace .
+
+html:BlinkElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "blink element type"@en ;
+    skos:definition "The obsolete element type whose local name is blink and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:BlinkElementType html:hasLocalName "blink" ;
+    html:inNamespace html:htmlNamespace .
+
+html:CenterElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "center element type"@en ;
+    skos:definition "The obsolete element type whose local name is center and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:CenterElementType html:hasLocalName "center" ;
+    html:inNamespace html:htmlNamespace .
+
+html:FontElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "font element type"@en ;
+    skos:definition "The obsolete element type whose local name is font and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:FontElementType html:hasLocalName "font" ;
+    html:inNamespace html:htmlNamespace .
+
+html:MarqueeElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "marquee element type"@en ;
+    skos:definition "The obsolete element type whose local name is marquee and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.3.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:MarqueeElementType html:hasLocalName "marquee" ;
+    html:inNamespace html:htmlNamespace .
+
+html:MulticolElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "multicol element type"@en ;
+    skos:definition "The obsolete element type whose local name is multicol and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:MulticolElementType html:hasLocalName "multicol" ;
+    html:inNamespace html:htmlNamespace .
+
+html:NobrElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "nobr element type"@en ;
+    skos:definition "The obsolete element type whose local name is nobr and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:NobrElementType html:hasLocalName "nobr" ;
+    html:inNamespace html:htmlNamespace .
+
+html:SpacerElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "spacer element type"@en ;
+    skos:definition "The obsolete element type whose local name is spacer and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:SpacerElementType html:hasLocalName "spacer" ;
+    html:inNamespace html:htmlNamespace .
+
+html:TtElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:ObsoleteElement ;
+    rdfs:label "tt element type"@en ;
+    skos:definition "The obsolete element type whose local name is tt and whose namespace is the HTML namespace."@en ;
+    cov:clauseNumber "11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. Authors must not use this element type."@en .
+
+html:TtElementType html:hasLocalName "tt" ;
+    html:inNamespace html:htmlNamespace .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( html:HtmlElementType html:HeadElementType html:TitleElementType html:BaseElementType html:LinkElementType html:MetaElementType html:StyleElementType html:BodyElementType html:ArticleElementType html:SectionElementType html:NavElementType html:AsideElementType html:H1ElementType html:H2ElementType html:H3ElementType html:H4ElementType html:H5ElementType html:H6ElementType html:HeaderElementType html:FooterElementType html:AddressElementType html:PElementType html:HrElementType html:PreElementType html:BlockquoteElementType html:OlElementType html:UlElementType html:LiElementType html:DlElementType html:DtElementType html:DdElementType html:FigureElementType html:FigcaptionElementType html:DivElementType html:MainElementType html:AElementType html:EmElementType html:StrongElementType html:SmallElementType html:SElementType html:CiteElementType html:QElementType html:DfnElementType html:AbbrElementType html:DataElementType html:TimeElementType html:CodeElementType html:VarElementType html:SampElementType html:KbdElementType html:SubElementType html:SupElementType html:IElementType html:BElementType html:UElementType html:MarkElementType html:RubyElementType html:RbElementType html:RtElementType html:RtcElementType html:RpElementType html:BdiElementType html:BdoElementType html:SpanElementType html:BrElementType html:WbrElementType html:InsElementType html:DelElementType html:ImgElementType html:IframeElementType html:EmbedElementType html:ObjectElementType html:ParamElementType html:VideoElementType html:AudioElementType html:SourceElementType html:TrackElementType html:MapElementType html:AreaElementType html:TableElementType html:CaptionElementType html:ColgroupElementType html:ColElementType html:TbodyElementType html:TheadElementType html:TfootElementType html:TrElementType html:TdElementType html:ThElementType html:FormElementType html:LabelElementType html:InputElementType html:ButtonElementType html:SelectElementType html:DatalistElementType html:OptgroupElementType html:OptionElementType html:TextareaElementType html:KeygenElementType html:OutputElementType html:ProgressElementType html:MeterElementType html:FieldsetElementType html:LegendElementType html:ScriptElementType html:NoscriptElementType html:TemplateElementType html:CanvasElementType html:MathElementType html:SvgElementType html:AppletElementType html:AcronymElementType html:BgsoundElementType html:DirElementType html:FrameElementType html:FramesetElementType html:NoframesElementType html:HgroupElementType html:IsindexElementType html:ListingElementType html:NextidElementType html:NoembedElementType html:PlaintextElementType html:StrikeElementType html:XmpElementType html:BasefontElementType html:BigElementType html:BlinkElementType html:CenterElementType html:FontElementType html:MarqueeElementType html:MulticolElementType html:NobrElementType html:SpacerElementType html:TtElementType ) .
+
+html:AppletElementType owl:disjointWith html:PElementType .

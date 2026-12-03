@@ -1,0 +1,254 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Questions for navigation, focus, rendering, links, obsolete elements, and IANA.
+# A negative is inconsistency or disjoint.
+<https://hiltonroscoe.com/ns/gufo/html#behavior-cq> a owl:Ontology ;
+    dc:title "gUFO-HTML behavior competency questions"@en ;
+    rdfs:comment "Positive entailments for browsing contexts, focus, link types, obsolete elements, and the remaining media types. The negatives are disjoint classes and individuals forced outside a closed set."@en .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-browsing-context-active-document> a cq:Question ;
+    cq:id "browsing-context-active-document" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        ASK { html:sampleBrowsingContext html:hasActiveDocument html:sampleHtmlDocument }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-navigation-is-event> a cq:Question ;
+    cq:id "navigation-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { html:sampleNavigation a gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-opaque-origin> a cq:Question ;
+    cq:id "opaque-origin-is-origin" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        ASK { html:sampleOpaqueOrigin a html:Origin }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-sandbox-flag> a cq:Question ;
+    cq:id "sandbox-scripts-flag" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        ASK { html:sampleSandboxFlagSet html:hasSandboxFlag html:sandboxedScriptsFlag }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-master-entry> a cq:Question ;
+    cq:id "master-entry-is-cache-entry" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        ASK { html:sampleMasterEntry a html:CacheEntry }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-focused-paragraph> a cq:Question ;
+    cq:id "focused-paragraph" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        ASK { html:sampleParagraph a html:Focused }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-contenteditable-true-state> a cq:Question ;
+    cq:id "contenteditable-true-selects-true-state" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        ASK { html:contentEditableTrueKeyword html:keywordSelectsState html:contentEditableTrueState }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-design-mode> a cq:Question ;
+    cq:id "sample-document-design-mode" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        ASK { html:sampleHtmlDocument html:hasDesignMode html:designModeOff }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-being-rendered> a cq:Question ;
+    cq:id "being-rendered-is-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { html:BeingRendered rdfs:subClassOf html:Element }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-alternate-link-type> a cq:Question ;
+    cq:id "alternate-is-link-type" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        ASK { html:linkTypeAlternate a html:LinkType }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-sample-hyperlink> a cq:Question ;
+    cq:id "sample-hyperlink" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        ASK { html:sampleHyperlink a html:Hyperlink }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-applet-local-name> a cq:Question ;
+    cq:id "applet-local-name" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        ASK { html:AppletElementType html:hasLocalName "applet" }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-applet-is-obsolete> a cq:Question ;
+    cq:id "applet-is-obsolete-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        ASK { html:sampleApplet a html:ObsoleteElement }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-form-urlencoded> a cq:Question ;
+    cq:id "form-urlencoded-media-type" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        PREFIX xmlmedia: <https://hiltonroscoe.com/ns/gufo/xmlmedia#>
+        ASK { html:applicationXWwwFormUrlencoded xmlmedia:subtypeName "x-www-form-urlencoded" }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-web-plus> a cq:Question ;
+    cq:id "web-plus-scheme" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        ASK { html:webPlusExample a html:WebPlusScheme }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-nested-disjoint-auxiliary> a cq:Question ;
+    cq:id "nested-disjoint-auxiliary" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left html:NestedBrowsingContext ;
+    cq:right html:AuxiliaryBrowsingContext .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-opaque-disjoint-tuple> a cq:Question ;
+    cq:id "opaque-origin-disjoint-tuple" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left html:OpaqueOrigin ;
+    cq:right html:TupleOrigin .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-applet-disjoint-paragraph> a cq:Question ;
+    cq:id "applet-disjoint-paragraph" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left html:AppletElementType ;
+    cq:right html:PElementType .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-context-is-not-document> a cq:Question ;
+    cq:id "browsing-context-cannot-be-document" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/html#context-document-probe> a owl:Ontology .
+        html:sampleBrowsingContext a html:HtmlDocument .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-navigation-is-not-document> a cq:Question ;
+    cq:id "navigation-cannot-be-document" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/html#navigation-document-probe> a owl:Ontology .
+        html:sampleNavigation a html:HtmlDocument .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-sandbox-closed> a cq:Question ;
+    cq:id "sandbox-flag-closed" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/html#sandbox-flag-probe> a owl:Ontology .
+        html:sandboxedCustom a html:SandboxFlag ;
+            owl:differentFrom html:sandboxedNavigationFlag , html:sandboxedAuxiliaryNavigationFlag , html:sandboxedTopLevelNavigationFlag , html:sandboxedPluginsFlag , html:sandboxedOriginFlag , html:sandboxedFormsFlag , html:sandboxedPointerLockFlag , html:sandboxedScriptsFlag , html:sandboxedAutomaticFeaturesFlag , html:sandboxedFullscreenFlag .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-link-type-not-flag> a cq:Question ;
+    cq:id "link-type-cannot-be-sandbox-flag" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/html#link-flag-probe> a owl:Ontology .
+        html:linkTypeAlternate a html:SandboxFlag .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-paragraph-cannot-be-applet> a cq:Question ;
+    cq:id "paragraph-cannot-be-applet" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/html#paragraph-applet-probe> a owl:Ontology .
+        html:sampleParagraph a html:AppletElementType .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-attribute-cannot-be-focused> a cq:Question ;
+    cq:id "attribute-cannot-be-focused" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/html#focus-attribute-probe> a owl:Ontology .
+        html:sampleAttribute a html:Focused .
+        """ .

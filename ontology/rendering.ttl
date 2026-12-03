@@ -1,0 +1,34 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows for this module, before the axioms.
+# CSS. T4. No ontology on main. https://hiltonroscoe.com/ns/gufo/css# is not
+# imported. The user-agent style sheet, presentational hints, and the
+# expected presentation of elements are not classes here.
+# SVG. T2. Not an import. Layout boxes are not an SVG class of this module.
+#
+# gUFO, particular then stereotype:
+#   Being rendered — object, then Role of element.
+
+<https://hiltonroscoe.com/ns/gufo/html#rendering> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/html#documents> ;
+    dc:title "gUFO-HTML rendering"@en ;
+    rdfs:comment "The being-rendered role of HTML5, W3C Recommendation, 28 October 2014. CSS presentation rules stay recorded. This module does not import CSS."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+html:BeingRendered a owl:Class , gufo:Role ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "being rendered"@en ;
+    skos:definition "An element that has layout boxes in the presentation language, or an equivalent in another styling language. Being off-screen does not by itself remove this role. The hidden attribute normally removes it, and a style sheet may override that."@en ;
+    cov:clauseNumber "10.1" ;
+    rdfs:comment "Object, then Role. The CSS user-agent style sheet is not this class. https://hiltonroscoe.com/ns/gufo/css# is not imported."@en .

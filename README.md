@@ -12,7 +12,7 @@ Also pinned, and not axiomatized: Polyglot Markup, Candidate Recommendation, 17 
 
 The gate re-extracts each `.html`, `.htm`, `.xhtml`, `.xml`, and `.txt` file in `references/` and compares it with `ontology/extracted-manifest.txt` and `ontology/provisions.tsv`. `gufo-harness-html` is already a test dependency. A PDF edition adds `com.hiltonroscoe.gufo:gufo-harness-pdf` and is not part of that comparison.
 
-Reference rows are in `docs/clause-map.md` and are copied into the spine comment before any domain axiom. Citation individuals are in `ontology/references.ttl`. The spine does not import that module. The spine declares no domain class. `ontology/documents.ttl` declares the language, the authoring document, the element, and the parse event. `ontology/elements.ttl` declares the element types, content categories, and global attributes. `ontology/alignment.ttl` is the only module that states `markup:alignsWith`.
+Reference rows are in `docs/clause-map.md` and are copied into the spine comment before any domain axiom. Citation individuals are in `ontology/references.ttl`. The spine does not import that module. The spine declares no domain class. `ontology/documents.ttl` declares the language, the authoring document, the element, and the parse event. `ontology/elements.ttl` declares the element types, content categories, and global attributes. `ontology/navigation.ttl`, `ontology/interaction.ttl`, `ontology/rendering.ttl`, `ontology/links.ttl`, `ontology/obsolete.ttl`, and `ontology/iana-registrations.ttl` declare the later class-shaped sections. Ordered procedures in those sections stay recorded. Web IDL and ECMAScript are not imported. `ontology/alignment.ttl` is the only module that states `markup:alignsWith`.
 
 ## Gate
 
@@ -36,6 +36,18 @@ ontology/documents.ttl         Document, element, syntax, and parse classes
 ontology/documents-abox.ttl    One sample document and the two media types
 ontology/elements.ttl          Element types, content categories, and global attributes
 ontology/elements-abox.ttl     One paragraph, one line break, and one id attribute
+ontology/navigation.ttl        Browsing contexts, origins, sandbox flags, navigation, caches
+ontology/navigation-abox.ttl   One browsing context, one navigation, and one cache
+ontology/interaction.ttl       Focus, contenteditable, designMode, and spellcheck defaults
+ontology/interaction-abox.ttl  One focused paragraph and the sample document's designMode
+ontology/rendering.ttl         The being-rendered role
+ontology/rendering-abox.ttl    The sample paragraph in that role
+ontology/links.ttl             Hyperlinks and rel keywords
+ontology/links-abox.ttl        One hyperlink and one rel attribute
+ontology/obsolete.ttl          Obsolete element types
+ontology/obsolete-abox.ttl     One applet element
+ontology/iana-registrations.ttl  Remaining media types and the web+ scheme class
+ontology/iana-registrations-abox.ttl  Those media-type individuals and one web+ scheme
 ontology/alignment.ttl         Alignment to XML and SGML. Not an import
 ontology/clauses.ttl           leaf manifest for the clauses this revision closes
 ontology/coverage.ttl          one Coverage- entry per leaf
