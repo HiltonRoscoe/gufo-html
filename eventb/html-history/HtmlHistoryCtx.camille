@@ -1,0 +1,29 @@
+context HtmlHistoryCtx /* Carriers for the session history order of clause 5.5.1 and history traversal of clause 5.6.10. An entry is not the document. */
+
+sets
+  History /* Individuals of html:SessionHistory. The set does not redeclare the class, and it is not a document. */
+  Entry /* Individuals of html:SessionHistoryEntry. An entry is not the history and not the document. */
+  Offset /* A position in the session history list. An open carrier. */
+  Phase /* historyCurrent while a position remains, historyTraversed when the walk leaves it. */
+
+constants
+  historyCurrent
+  historyTraversed
+  initialHistory
+  initialEntry
+  initialOffset
+  inHistory
+  entryAt /* The session history entry at a position. */
+  nextEntry /* The next position in session history order. */
+
+axioms
+  @phases partition(Phase,{historyCurrent},{historyTraversed})
+  @history_member initialHistory∈History
+  @entry_member initialEntry∈Entry
+  @offset_member initialOffset∈Offset
+  @in_history inHistory∈History×Offset→BOOL
+  @entry_at entryAt∈History×Offset→Entry
+  /* The session order the class html:SessionHistory does not state. The domain is a product. */
+  @next_entry nextEntry∈History×Offset→Offset
+
+end

@@ -1,0 +1,43 @@
+machine HtmlFocusM /* Abstract machine for clauses 7.4.1 and 7.4.2. move is one step of sequential focus navigation. There is no event class for focus. */
+
+sees HtmlFocusCtx
+
+variables
+  phase /* focusResting, then focusMoved. */
+  element /* The element the walk has reached. Machine state for the role html:Focused. */
+  sequence /* The sequential focus navigation order. */
+  offset /* The current position in that order. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_element element∈Element
+  @typing_sequence sequence∈FocusSequence
+  @typing_offset offset∈Offset
+
+events
+  event INITIALISATION /* Start at the first position. */
+  then
+  @init_phase phase ≔ focusResting
+  @init_element element ≔ initialElement
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  end
+
+  event move /* Move to the element at this position. The phase stays focusResting. */
+  where
+  @grd_phase phase=focusResting
+  @grd_order inOrder(sequence ↦ offset)=TRUE
+  then
+  @act_element element ≔ focusedAt(sequence ↦ offset)
+  @act_offset offset ≔ nextFocus(sequence ↦ offset)
+  end
+
+  event finish /* The position has left the sequential focus navigation order. */
+  where
+  @grd_phase phase=focusResting
+  @grd_order inOrder(sequence ↦ offset)=FALSE
+  then
+  @act_phase phase ≔ focusMoved
+  end
+
+end

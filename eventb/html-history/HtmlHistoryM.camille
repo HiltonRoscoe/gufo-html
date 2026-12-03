@@ -1,0 +1,43 @@
+machine HtmlHistoryM /* Abstract machine for clauses 5.5.1 and 5.6.10. traverse walks the session order. The event is html:HtmlNavigation. The after-state is not the followed state of hyperlink following. */
+
+sees HtmlHistoryCtx
+
+variables
+  phase /* historyCurrent, then historyTraversed. */
+  history /* The session history being traversed. */
+  entry /* The current session history entry. */
+  offset /* The current position in session order. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_history history∈History
+  @typing_entry entry∈Entry
+  @typing_offset offset∈Offset
+
+events
+  event INITIALISATION /* Start at the first session-history position. */
+  then
+  @init_phase phase ≔ historyCurrent
+  @init_history history ≔ initialHistory
+  @init_entry entry ≔ initialEntry
+  @init_offset offset ≔ initialOffset
+  end
+
+  event traverse /* Take the entry at this position and move to the next session-history position. */
+  where
+  @grd_phase phase=historyCurrent
+  @grd_history inHistory(history ↦ offset)=TRUE
+  then
+  @act_entry entry ≔ entryAt(history ↦ offset)
+  @act_offset offset ≔ nextEntry(history ↦ offset)
+  end
+
+  event arrive /* The position has left the session history. */
+  where
+  @grd_phase phase=historyCurrent
+  @grd_history inHistory(history ↦ offset)=FALSE
+  then
+  @act_phase phase ≔ historyTraversed
+  end
+
+end

@@ -21,7 +21,7 @@
                 <https://hiltonroscoe.com/ns/gufo/markup#> ,
                 <https://hiltonroscoe.com/ns/gufo/html#documents> ;
     dc:title "gUFO-HTML rendering"@en ;
-    rdfs:comment "The being-rendered role of HTML5, W3C Recommendation, 28 October 2014. CSS presentation rules stay recorded. This module does not import CSS."@en .
+    rdfs:comment "The being-rendered role of HTML5, W3C Recommendation, 28 October 2014. The being-rendered walk is a Camille machine under eventb/. CSS presentation rules stay recorded. This module does not import CSS."@en .
 
 skos:definition a owl:AnnotationProperty .
 cov:clauseNumber a owl:AnnotationProperty .

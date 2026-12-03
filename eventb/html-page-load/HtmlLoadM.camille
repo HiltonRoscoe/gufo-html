@@ -1,0 +1,50 @@
+machine HtmlLoadM /* Abstract machine for clause 5.6.1. advance walks one navigation step. present is the after-state. It is not the followed state of hyperlink following. */
+
+sees HtmlLoadCtx
+
+variables
+  phase /* loadRunning, then loadPresented. */
+  browsing /* The browsing context being navigated. */
+  document /* The document that context presents. */
+  sequence /* The navigation step sequence. */
+  step /* The current step. */
+  offset /* The current position in that sequence. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_browsing browsing∈Context
+  @typing_document document∈Document
+  @typing_sequence sequence∈LoadSequence
+  @typing_step step∈Step
+  @typing_offset offset∈Offset
+
+events
+  event INITIALISATION /* Start before the first navigation step. */
+  then
+  @init_phase phase ≔ loadRunning
+  @init_browsing browsing ≔ initialContext
+  @init_document document ≔ initialDocument
+  @init_sequence sequence ≔ initialSequence
+  @init_step step ≔ releaseStorage
+  @init_offset offset ≔ slotRelease
+  end
+
+  event advance /* Take the navigation step at this position and move to the next step. */
+  where
+  @grd_phase phase=loadRunning
+  @grd_load inLoad(sequence ↦ offset)=TRUE
+  then
+  @act_step step ≔ stepAt(sequence ↦ offset)
+  @act_offset offset ≔ nextLoad(sequence ↦ offset)
+  end
+
+  event present /* The step sequence has been walked. The browsing context presents the loaded document. */
+  where
+  @grd_phase phase=loadRunning
+  @grd_load inLoad(sequence ↦ offset)=FALSE
+  then
+  @act_phase phase ≔ loadPresented
+  @act_document document ≔ loadedDocument
+  end
+
+end

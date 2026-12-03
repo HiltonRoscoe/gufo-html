@@ -34,7 +34,7 @@
                 <https://hiltonroscoe.com/ns/gufo/markup#> ,
                 <https://hiltonroscoe.com/ns/gufo/html#documents> ;
     dc:title "gUFO-HTML navigation"@en ;
-    rdfs:comment "Browsing contexts, origins, sandbox flags, session history, the navigation event, and application caches of HTML5, W3C Recommendation, 28 October 2014. Ordered navigation and cache procedures stay recorded. This module does not import DOM, Web IDL, ECMAScript, or a URL ontology."@en .
+    rdfs:comment "Browsing contexts, origins, sandbox flags, session history, the navigation event, and application caches of HTML5, W3C Recommendation, 28 October 2014. Page load, history traversal, and cache selection are Camille machines under eventb/. URL parsing and HTTP fetch stay recorded. This module does not import DOM, Web IDL, ECMAScript, or a URL ontology."@en .
 
 skos:definition a owl:AnnotationProperty .
 cov:clauseNumber a owl:AnnotationProperty .

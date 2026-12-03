@@ -26,9 +26,11 @@
         being-rendered role, rel keywords, obsolete element types, and the
         remaining IANA registrations. Parsing, tree construction, tokenizer
         succession, hyperlink following, media loading, form submission, and
-        the form entry list are Camille machines under eventb/. Navigation
-        steps other than following, focus movement, and rendering stay
-        recorded. Web IDL and ECMAScript are not imported.
+        the form entry list are Camille machines under eventb/. Page load,
+        history traversal, cache selection, focus movement, and the
+        being-rendered walk are Camille machines under eventb/. Activation,
+        inert nodes, editing commands, and the CSS user-agent style sheet
+        stay recorded. Web IDL and ECMAScript are not imported.
         The reference rows below are copied
         from docs/clause-map.md and are fixed before any axiom of a construct.
         Publication, formal language, constraint, violation, amends, and alignsWith

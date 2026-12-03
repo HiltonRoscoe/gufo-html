@@ -1,0 +1,52 @@
+machine HtmlHistoryM_flag /* Superposition. historyTraversedFlag records that history traversal has left the list. */
+
+refines HtmlHistoryM
+
+sees HtmlHistoryCtx
+
+variables
+  phase /* historyCurrent, then historyTraversed. */
+  history /* The session history being traversed. */
+  entry /* The current session history entry. */
+  offset /* The current position in session order. */
+  historyTraversedFlag /* Machine view of the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_history history∈History
+  @typing_entry entry∈Entry
+  @typing_offset offset∈Offset
+  @typing_flag historyTraversedFlag∈BOOL
+  @glue phase=historyTraversed ⇔ historyTraversedFlag=TRUE /* Gluing invariant. historyTraversed is exactly a finished traversal. */
+
+events
+  event INITIALISATION /* The flag is false while the walk continues. */
+  then
+  @init_phase phase ≔ historyCurrent
+  @init_history history ≔ initialHistory
+  @init_entry entry ≔ initialEntry
+  @init_offset offset ≔ initialOffset
+  @init_flag historyTraversedFlag ≔ FALSE
+  end
+
+  event traverse /* Take the entry at this position and move to the next session-history position. The flag stays false. */
+  refines traverse
+  where
+  @grd_phase phase=historyCurrent
+  @grd_history inHistory(history ↦ offset)=TRUE
+  then
+  @act_entry entry ≔ entryAt(history ↦ offset)
+  @act_offset offset ≔ nextEntry(history ↦ offset)
+  end
+
+  event arrive /* The position has left the session history. The flag records the after-state. */
+  refines arrive
+  where
+  @grd_phase phase=historyCurrent
+  @grd_history inHistory(history ↦ offset)=FALSE
+  then
+  @act_phase phase ≔ historyTraversed
+  @act_flag historyTraversedFlag ≔ TRUE
+  end
+
+end

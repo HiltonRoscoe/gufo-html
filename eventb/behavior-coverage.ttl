@@ -658,3 +658,466 @@ html:EventB-entry-glue a ebcov:EventBCoverage ;
     ebcov:rodinElement "glue" ;
     ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals listed exactly when the flag is true. The flag is machine state."@en ;
     rdfs:label "entry-list gluing invariant"@en .
+
+# --- focus movement (clauses 7.4.1 and 7.4.2) ----------------------
+
+html:EventB-focus-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.4.1" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#Focused> ;
+    ebcov:rodinComponent "HtmlFocusCtx.buc" ;
+    ebcov:rodinElement "focusedAt" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#Focused; class: Transition; claim: sequential focus navigation order. focusedAt maps a sequence and an offset to the element. nextFocus maps them to the next offset. The domain is a product. html:Focused stays a role and is not a functional property of the document."@en ;
+    rdfs:label "sequential focus order"@en .
+
+html:EventB-focus a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.4.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#Focused> ;
+    ebcov:rodinComponent "HtmlFocusM.bum" ;
+    ebcov:rodinElement "move" ;
+    ebcov:guard "phase=focusResting" ;
+    ebcov:guard "inOrder(sequence ↦ offset)=TRUE" ;
+    ebcov:action "element ≔ focusedAt(sequence ↦ offset)" ;
+    ebcov:action "offset ≔ nextFocus(sequence ↦ offset)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#Focused; class: Transition; claim: focusResting while the offset is in the order, after the element at that offset and the next offset. The focusing steps make that element the one the walk has reached. The phase stays focusResting so the order can continue."@en ;
+    rdfs:label "focus movement"@en .
+
+html:EventB-focus-finish a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.4.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#Focused> ;
+    ebcov:rodinComponent "HtmlFocusM.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:guard "phase=focusResting" ;
+    ebcov:guard "inOrder(sequence ↦ offset)=FALSE" ;
+    ebcov:action "phase ≔ focusMoved" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#Focused; class: Transition; claim: focusResting when the offset has left the order, after focusMoved."@en ;
+    rdfs:label "focus movement finish"@en .
+
+html:EventB-focus-step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.4.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#Focused> ;
+    ebcov:rodinComponent "HtmlFocusM_flag.bum" ;
+    ebcov:rodinElement "move" ;
+    ebcov:refines "move" ;
+    ebcov:guard "phase=focusResting" ;
+    ebcov:guard "inOrder(sequence ↦ offset)=TRUE" ;
+    ebcov:action "element ≔ focusedAt(sequence ↦ offset)" ;
+    ebcov:action "offset ≔ nextFocus(sequence ↦ offset)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#Focused; class: Transition; claim: focusResting while the offset is in the order, after the element at that offset and the next offset. The concrete step leaves the flag false."@en ;
+    rdfs:label "focus movement refinement"@en .
+
+html:EventB-focus-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.4.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#Focused> ;
+    ebcov:rodinComponent "HtmlFocusM_flag.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:refines "finish" ;
+    ebcov:guard "phase=focusResting" ;
+    ebcov:guard "inOrder(sequence ↦ offset)=FALSE" ;
+    ebcov:action "phase ≔ focusMoved" ;
+    ebcov:action "focusMovedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#Focused; class: Transition; claim: focusResting when the offset has left the order, after focusMoved. The concrete event sets the flag as the phase changes."@en ;
+    rdfs:label "focus movement finish refinement"@en .
+
+html:EventB-focus-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.4.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HtmlFocusM_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals focusMoved exactly when the flag is true. The flag is machine state."@en ;
+    rdfs:label "focus gluing invariant"@en .
+
+html:EventB-focus-idl a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: not-imported Web IDL. The document-level and element-level focus APIs are Web IDL members. No Web IDL ontology is imported. The focusing steps are HtmlFocusM."@en ;
+    rdfs:label "focus APIs not imported"@en .
+
+html:EventB-focus-inert a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.4.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: not-imported https://hiltonroscoe.com/ns/gufo/dom#. An inert subtree includes nodes, and this closure has no node class. The focusable condition is part of focusedAt."@en ;
+    rdfs:label "inert node not imported"@en .
+
+html:EventB-focus-activation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: not-imported Web IDL. Activation is the click operation. No Web IDL ontology is imported."@en ;
+    rdfs:label "activation not imported"@en .
+
+html:EventB-focus-editing a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: not-imported HTML Editing APIs. Active range, editing host, and the editing commands are defined in that other specification. This ontology does not import it."@en ;
+    rdfs:label "editing commands not imported"@en .
+
+# --- rendering (clauses 10.1 and 10.2) -------------------------------
+
+html:EventB-render-role a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.1" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#BeingRendered> ;
+    ebcov:rodinComponent "HtmlRenderCtx.buc" ;
+    ebcov:rodinElement "paints" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#BeingRendered; class: Transition; claim: the being-rendered decision. paints maps an element and an offset to a Boolean. renderedAt maps a sequence and an offset to the element. The CSS user-agent style sheet is not this function."@en ;
+    rdfs:label "being-rendered decision"@en .
+
+html:EventB-render a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#BeingRendered> ;
+    ebcov:rodinComponent "HtmlRenderM.bum" ;
+    ebcov:rodinElement "show" ;
+    ebcov:guard "phase=renderPending" ;
+    ebcov:guard "inRender(sequence ↦ offset)=TRUE" ;
+    ebcov:guard "paints(element ↦ offset)=TRUE" ;
+    ebcov:action "element ≔ renderedAt(sequence ↦ offset)" ;
+    ebcov:action "offset ≔ nextRender(sequence ↦ offset)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#BeingRendered; class: Transition; claim: renderPending while the offset is in the walk and paints is true, after the element at that offset and the next offset."@en ;
+    rdfs:label "assign being rendered"@en .
+
+html:EventB-render-skip a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#BeingRendered> ;
+    ebcov:rodinComponent "HtmlRenderM.bum" ;
+    ebcov:rodinElement "skip" ;
+    ebcov:guard "phase=renderPending" ;
+    ebcov:guard "inRender(sequence ↦ offset)=TRUE" ;
+    ebcov:guard "paints(element ↦ offset)=FALSE" ;
+    ebcov:action "offset ≔ nextRender(sequence ↦ offset)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#BeingRendered; class: Transition; claim: renderPending while the offset is in the walk and paints is false, after the next offset. The element variable stays as it was."@en ;
+    rdfs:label "skip unrendered position"@en .
+
+html:EventB-render-finish a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#BeingRendered> ;
+    ebcov:rodinComponent "HtmlRenderM.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:guard "phase=renderPending" ;
+    ebcov:guard "inRender(sequence ↦ offset)=FALSE" ;
+    ebcov:action "phase ≔ renderAssigned" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#BeingRendered; class: Transition; claim: renderPending when the offset has left the walk, after renderAssigned."@en ;
+    rdfs:label "rendering walk finish"@en .
+
+html:EventB-render-step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#BeingRendered> ;
+    ebcov:rodinComponent "HtmlRenderM_flag.bum" ;
+    ebcov:rodinElement "show" ;
+    ebcov:refines "show" ;
+    ebcov:guard "phase=renderPending" ;
+    ebcov:guard "inRender(sequence ↦ offset)=TRUE" ;
+    ebcov:guard "paints(element ↦ offset)=TRUE" ;
+    ebcov:action "element ≔ renderedAt(sequence ↦ offset)" ;
+    ebcov:action "offset ≔ nextRender(sequence ↦ offset)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#BeingRendered; class: Transition; claim: renderPending while the offset is in the walk and paints is true, after the element at that offset and the next offset. The concrete step leaves the flag false."@en ;
+    rdfs:label "assign being rendered refinement"@en .
+
+html:EventB-render-pass a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#BeingRendered> ;
+    ebcov:rodinComponent "HtmlRenderM_flag.bum" ;
+    ebcov:rodinElement "skip" ;
+    ebcov:refines "skip" ;
+    ebcov:guard "phase=renderPending" ;
+    ebcov:guard "inRender(sequence ↦ offset)=TRUE" ;
+    ebcov:guard "paints(element ↦ offset)=FALSE" ;
+    ebcov:action "offset ≔ nextRender(sequence ↦ offset)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#BeingRendered; class: Transition; claim: renderPending while the offset is in the walk and paints is false, after the next offset. The concrete step leaves the flag false."@en ;
+    rdfs:label "skip unrendered position refinement"@en .
+
+html:EventB-render-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#BeingRendered> ;
+    ebcov:rodinComponent "HtmlRenderM_flag.bum" ;
+    ebcov:rodinElement "finish" ;
+    ebcov:refines "finish" ;
+    ebcov:guard "phase=renderPending" ;
+    ebcov:guard "inRender(sequence ↦ offset)=FALSE" ;
+    ebcov:action "phase ≔ renderAssigned" ;
+    ebcov:action "renderAssignedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#BeingRendered; class: Transition; claim: renderPending when the offset has left the walk, after renderAssigned. The concrete event sets the flag as the phase changes."@en ;
+    rdfs:label "rendering walk finish refinement"@en .
+
+html:EventB-render-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HtmlRenderM_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals renderAssigned exactly when the flag is true. The flag is machine state."@en ;
+    rdfs:label "rendering gluing invariant"@en .
+
+html:EventB-render-css a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: not-imported https://hiltonroscoe.com/ns/gufo/css#. The user-agent style sheet and presentational hints are CSS cascade contributions. No CSS ontology is imported. The being-rendered walk is HtmlRenderM."@en ;
+    rdfs:label "CSS style sheet not imported"@en .
+
+# --- session history (clauses 5.5.1 and 5.6.10) --------------------
+
+html:EventB-history-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.5.1" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#SessionHistory> ;
+    ebcov:rodinComponent "HtmlHistoryCtx.buc" ;
+    ebcov:rodinElement "entryAt" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: https://hiltonroscoe.com/ns/gufo/html#SessionHistory; class: Transition; claim: session history order. entryAt maps a history and an offset to the entry. nextEntry maps them to the next offset. html:SessionHistory does not state this order. An entry is not the document."@en ;
+    rdfs:label "session history order"@en .
+
+html:EventB-history a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.10" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#SessionHistoryEntry> ;
+    ebcov:rodinComponent "HtmlHistoryM.bum" ;
+    ebcov:rodinElement "traverse" ;
+    ebcov:guard "phase=historyCurrent" ;
+    ebcov:guard "inHistory(history ↦ offset)=TRUE" ;
+    ebcov:action "entry ≔ entryAt(history ↦ offset)" ;
+    ebcov:action "offset ≔ nextEntry(history ↦ offset)" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: https://hiltonroscoe.com/ns/gufo/html#SessionHistory; class: Transition; claim: historyCurrent while the offset is in the list, after the entry at that offset and the next offset. The phase stays historyCurrent."@en ;
+    rdfs:label "history traversal"@en .
+
+html:EventB-history-arrive a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.10" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#BrowsingContext> ;
+    ebcov:rodinComponent "HtmlHistoryM.bum" ;
+    ebcov:rodinElement "arrive" ;
+    ebcov:guard "phase=historyCurrent" ;
+    ebcov:guard "inHistory(history ↦ offset)=FALSE" ;
+    ebcov:action "phase ≔ historyTraversed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: https://hiltonroscoe.com/ns/gufo/html#SessionHistory; class: Transition; claim: historyCurrent when the offset has left the list, after historyTraversed."@en ;
+    rdfs:label "history traversal finish"@en .
+
+html:EventB-history-step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#SessionHistoryEntry> ;
+    ebcov:rodinComponent "HtmlHistoryM_flag.bum" ;
+    ebcov:rodinElement "traverse" ;
+    ebcov:refines "traverse" ;
+    ebcov:guard "phase=historyCurrent" ;
+    ebcov:guard "inHistory(history ↦ offset)=TRUE" ;
+    ebcov:action "entry ≔ entryAt(history ↦ offset)" ;
+    ebcov:action "offset ≔ nextEntry(history ↦ offset)" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: https://hiltonroscoe.com/ns/gufo/html#SessionHistory; class: Transition; claim: historyCurrent while the offset is in the list, after the entry at that offset and the next offset. The concrete step leaves the flag false."@en ;
+    rdfs:label "history traversal refinement"@en .
+
+html:EventB-history-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.10" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#BrowsingContext> ;
+    ebcov:rodinComponent "HtmlHistoryM_flag.bum" ;
+    ebcov:rodinElement "arrive" ;
+    ebcov:refines "arrive" ;
+    ebcov:guard "phase=historyCurrent" ;
+    ebcov:guard "inHistory(history ↦ offset)=FALSE" ;
+    ebcov:action "phase ≔ historyTraversed" ;
+    ebcov:action "historyTraversedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: https://hiltonroscoe.com/ns/gufo/html#SessionHistory; class: Transition; claim: historyCurrent when the offset has left the list, after historyTraversed. The concrete event sets the flag as the phase changes."@en ;
+    rdfs:label "history traversal finish refinement"@en .
+
+html:EventB-history-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.10" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HtmlHistoryM_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: none; class: Transition; claim: phase equals historyTraversed exactly when the flag is true. The flag is machine state."@en ;
+    rdfs:label "history gluing invariant"@en .
+
+html:EventB-history-idl a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: none; class: Transition; claim: not-imported Web IDL. The History interface is a Web IDL interface. No Web IDL ontology is imported. The session order is HtmlHistoryM."@en ;
+    rdfs:label "History interface not imported"@en .
+
+html:EventB-history-location a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.5.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: none; class: Transition; claim: not-imported Web IDL. The Location interface is a Web IDL interface. No Web IDL ontology is imported."@en ;
+    rdfs:label "Location interface not imported"@en .
+
+# --- page load (clause 5.6.1) ---------------------------------------
+
+html:EventB-load-steps a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#BrowsingContext> ;
+    ebcov:rodinComponent "HtmlLoadCtx.buc" ;
+    ebcov:rodinElement "releaseStorage_at" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: https://hiltonroscoe.com/ns/gufo/html#BrowsingContext; class: Transition; claim: the order of the navigation steps. stepAt maps the sequence and an offset to the step. nextLoad maps them to the next offset. The named chain is release storage, the allowed check, the preexisting check, the fragment check, canceling attempts, prompting to unload, aborting the document, fetching the resource, and updating session history."@en ;
+    rdfs:label "navigation step order"@en .
+
+html:EventB-load a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#BrowsingContext> ;
+    ebcov:rodinComponent "HtmlLoadM.bum" ;
+    ebcov:rodinElement "advance" ;
+    ebcov:guard "phase=loadRunning" ;
+    ebcov:guard "inLoad(sequence ↦ offset)=TRUE" ;
+    ebcov:action "step ≔ stepAt(sequence ↦ offset)" ;
+    ebcov:action "offset ≔ nextLoad(sequence ↦ offset)" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: https://hiltonroscoe.com/ns/gufo/html#BrowsingContext; class: Transition; claim: loadRunning while the offset is in the step sequence, after the step at that offset and the next offset. The phase stays loadRunning."@en ;
+    rdfs:label "navigation step"@en .
+
+html:EventB-load-present a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#HtmlDocument> ;
+    ebcov:rodinComponent "HtmlLoadM.bum" ;
+    ebcov:rodinElement "present" ;
+    ebcov:guard "phase=loadRunning" ;
+    ebcov:guard "inLoad(sequence ↦ offset)=FALSE" ;
+    ebcov:action "phase ≔ loadPresented" ;
+    ebcov:action "document ≔ loadedDocument" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: https://hiltonroscoe.com/ns/gufo/html#BrowsingContext; class: Transition; claim: loadRunning when the offset has left the step sequence, after loadPresented and the loaded document. html:yieldsActiveDocument stays the functional link in OWL."@en ;
+    rdfs:label "navigation presents a document"@en .
+
+html:EventB-load-step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#BrowsingContext> ;
+    ebcov:rodinComponent "HtmlLoadM_flag.bum" ;
+    ebcov:rodinElement "advance" ;
+    ebcov:refines "advance" ;
+    ebcov:guard "phase=loadRunning" ;
+    ebcov:guard "inLoad(sequence ↦ offset)=TRUE" ;
+    ebcov:action "step ≔ stepAt(sequence ↦ offset)" ;
+    ebcov:action "offset ≔ nextLoad(sequence ↦ offset)" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: https://hiltonroscoe.com/ns/gufo/html#BrowsingContext; class: Transition; claim: loadRunning while the offset is in the step sequence, after the step at that offset and the next offset. The concrete step leaves the flag false."@en ;
+    rdfs:label "navigation step refinement"@en .
+
+html:EventB-load-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#HtmlDocument> ;
+    ebcov:rodinComponent "HtmlLoadM_flag.bum" ;
+    ebcov:rodinElement "present" ;
+    ebcov:refines "present" ;
+    ebcov:guard "phase=loadRunning" ;
+    ebcov:guard "inLoad(sequence ↦ offset)=FALSE" ;
+    ebcov:action "phase ≔ loadPresented" ;
+    ebcov:action "document ≔ loadedDocument" ;
+    ebcov:action "loadPresentedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: https://hiltonroscoe.com/ns/gufo/html#BrowsingContext; class: Transition; claim: loadRunning when the offset has left the step sequence, after loadPresented and the loaded document. The concrete event sets the flag as the phase changes."@en ;
+    rdfs:label "navigation present refinement"@en .
+
+html:EventB-load-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HtmlLoadM_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: none; class: Transition; claim: phase equals loadPresented exactly when the flag is true. The flag is machine state."@en ;
+    rdfs:label "navigation gluing invariant"@en .
+
+html:EventB-load-url a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: none; class: Transition; claim: not-imported https://hiltonroscoe.com/ns/gufo/url#. The fragment check applies the URL parser. No URL ontology is imported. The step position is still in HtmlLoadM."@en ;
+    rdfs:label "navigation URL parse not imported"@en .
+
+html:EventB-load-fetch a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: none; class: Transition; claim: not-imported https://hiltonroscoe.com/ns/gufo/http#. Fetching the resource is HTTP. No HTTP ontology is imported. The step position is still in HtmlLoadM."@en ;
+    rdfs:label "navigation fetch not imported"@en .
+
+# --- application cache (clauses 5.7.4 and 5.7.5) -------------------
+
+html:EventB-cache-list a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.7.4" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#ApplicationCache> ;
+    ebcov:rodinComponent "HtmlCacheCtx.buc" ;
+    ebcov:rodinElement "entryAt" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#ApplicationCache; class: Transition; claim: the cache entry list. entryAt maps a cache and an offset to the entry. nextCache maps them to the next offset. The entry categories stay overlapping."@en ;
+    rdfs:label "cache entry list"@en .
+
+html:EventB-cache a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.7.4" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#ApplicationCache> ;
+    ebcov:rodinComponent "HtmlCacheM.bum" ;
+    ebcov:rodinElement "take" ;
+    ebcov:guard "phase=cacheChecking" ;
+    ebcov:guard "inCache(cache ↦ offset)=TRUE" ;
+    ebcov:action "entry ≔ entryAt(cache ↦ offset)" ;
+    ebcov:action "offset ≔ nextCache(cache ↦ offset)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#ApplicationCache; class: Transition; claim: cacheChecking while the offset is in the list, after the entry at that offset and the next offset. The phase stays cacheChecking."@en ;
+    rdfs:label "cache download step"@en .
+
+html:EventB-cache-select a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.7.5" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#ApplicationCache> ;
+    ebcov:rodinComponent "HtmlCacheM.bum" ;
+    ebcov:rodinElement "select" ;
+    ebcov:guard "phase=cacheChecking" ;
+    ebcov:guard "inCache(cache ↦ offset)=FALSE" ;
+    ebcov:action "phase ≔ cacheUpdated" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#ApplicationCache; class: Transition; claim: cacheChecking when the offset has left the list, after cacheUpdated."@en ;
+    rdfs:label "cache selection finish"@en .
+
+html:EventB-cache-step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.7.4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#ApplicationCache> ;
+    ebcov:rodinComponent "HtmlCacheM_flag.bum" ;
+    ebcov:rodinElement "take" ;
+    ebcov:refines "take" ;
+    ebcov:guard "phase=cacheChecking" ;
+    ebcov:guard "inCache(cache ↦ offset)=TRUE" ;
+    ebcov:action "entry ≔ entryAt(cache ↦ offset)" ;
+    ebcov:action "offset ≔ nextCache(cache ↦ offset)" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#ApplicationCache; class: Transition; claim: cacheChecking while the offset is in the list, after the entry at that offset and the next offset. The concrete step leaves the flag false."@en ;
+    rdfs:label "cache download step refinement"@en .
+
+html:EventB-cache-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.7.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#ApplicationCache> ;
+    ebcov:rodinComponent "HtmlCacheM_flag.bum" ;
+    ebcov:rodinElement "select" ;
+    ebcov:refines "select" ;
+    ebcov:guard "phase=cacheChecking" ;
+    ebcov:guard "inCache(cache ↦ offset)=FALSE" ;
+    ebcov:action "phase ≔ cacheUpdated" ;
+    ebcov:action "cacheUpdatedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#ApplicationCache; class: Transition; claim: cacheChecking when the offset has left the list, after cacheUpdated. The concrete event sets the flag as the phase changes."@en ;
+    rdfs:label "cache selection finish refinement"@en .
+
+html:EventB-cache-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.7.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HtmlCacheM_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals cacheUpdated exactly when the flag is true. The flag is machine state."@en ;
+    rdfs:label "cache gluing invariant"@en .
+
+html:EventB-cache-url a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.7.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: not-imported https://hiltonroscoe.com/ns/gufo/url#. Selecting a cache compares manifest URLs. No URL ontology is imported. The entry walk is HtmlCacheM."@en ;
+    rdfs:label "cache manifest URL not imported"@en .
+
+html:EventB-cache-fetch a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.7.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: not-imported https://hiltonroscoe.com/ns/gufo/http#. Downloading a cache resource is HTTP. No HTTP ontology is imported. The entry walk is HtmlCacheM."@en ;
+    rdfs:label "cache download fetch not imported"@en .
+
+html:EventB-cache-idl a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.7.9" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: not-imported Web IDL. The application cache API is a Web IDL interface. No Web IDL ontology is imported. The cache class is html:ApplicationCache."@en ;
+    rdfs:label "application cache API not imported"@en .

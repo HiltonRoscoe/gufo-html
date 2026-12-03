@@ -1,0 +1,29 @@
+context HtmlCacheCtx /* Carriers for the application cache download and selection of clauses 5.7.4 and 5.7.5. Entry categories stay overlapping, as the ontology states. */
+
+sets
+  Cache /* Individuals of html:ApplicationCache. The set does not redeclare the class. */
+  Entry /* Individuals of html:CacheEntry. An entry is not the cache and not a document. The entry categories are not disjoint, so this set is not partitioned into them. */
+  Offset /* A position in the cache's entry list. An open carrier. */
+  Phase /* cacheChecking while a position remains, cacheUpdated when the walk leaves it. */
+
+constants
+  cacheChecking
+  cacheUpdated
+  initialCache
+  initialEntry
+  initialOffset
+  inCache
+  entryAt /* The cache entry at a position. */
+  nextCache /* The next position in the cache entry list. */
+
+axioms
+  @phases partition(Phase,{cacheChecking},{cacheUpdated})
+  @cache_member initialCache∈Cache
+  @entry_member initialEntry∈Entry
+  @offset_member initialOffset∈Offset
+  @in_cache inCache∈Cache×Offset→BOOL
+  @entry_at entryAt∈Cache×Offset→Entry
+  /* The cache entry list. The domain is a product. A resource may fall into more than one entry category. */
+  @next_cache nextCache∈Cache×Offset→Offset
+
+end
