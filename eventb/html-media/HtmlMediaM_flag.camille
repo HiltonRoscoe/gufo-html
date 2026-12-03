@@ -1,0 +1,39 @@
+machine HtmlMediaM_flag /* Superposition. loadedFlag records that the media resource has loaded. */
+
+refines HtmlMediaM
+
+sees HtmlMediaCtx
+
+variables
+  phase /* Retained from HtmlMediaM. */
+  offset /* Retained from HtmlMediaM. */
+  loadedFlag /* Machine view of the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_offset offset∈Offset
+  @typing_flag loadedFlag∈BOOL
+  @glue phase=loaded ⇔ loadedFlag=TRUE /* Gluing invariant. loaded is exactly a completed load. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ empty
+  @init_offset offset ≔ mediaStart
+  @init_flag loadedFlag ≔ FALSE
+  end
+
+  event load /* Same guards as the abstract event. Sets the flag as the phase and the offset change. */
+  refines load
+  any element
+  where
+  @grd_phase phase=empty
+  @grd_offset offset=mediaStart
+  @grd_element element∈MediaElement
+  then
+  @act_phase phase ≔ loaded
+  @act_offset offset ≔ mediaAdvanced
+  @act_flag loadedFlag ≔ TRUE
+  end
+
+end

@@ -1,0 +1,18 @@
+context HtmlSubmitCtx /* Carriers for clause 4.10.22.3. The form set is html:FormElementType. The entry-list offset is machine state. */
+
+sets
+  Form /* Individuals of html:FormElementType. Not a second form class. */
+  Phase /* unsent or submitted. */
+  Offset /* entryStart or entryAdvanced. */
+
+constants
+  unsent
+  submitted
+  entryStart
+  entryAdvanced
+
+axioms
+  @phases partition(Phase,{unsent},{submitted}) /* The phases are distinct and exhaust Phase. */
+  @offsets partition(Offset,{entryStart},{entryAdvanced}) /* The offsets are distinct and exhaust Offset. */
+
+end

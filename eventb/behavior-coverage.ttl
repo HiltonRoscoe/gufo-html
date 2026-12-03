@@ -1,0 +1,351 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+
+# Sentences of HTML5 considered for Rodin.
+# Not part of the reasoned ontology. No ontology module imports this
+# document or the vocabulary. Rows name OWL IRIs. They do not owl:imports
+# the language module.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/html#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "HTML Event-B coverage"@en ;
+    rdfs:comment "Sentences of HTML5, 28 October 2014, considered for Rodin. Developments are the directories under eventb/. Camille text is the source."@en .
+
+# --- parse (clause 8.2) --------------------------------------------------
+
+html:EventB-parse-document a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.2" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#HtmlDocument> ;
+    ebcov:rodinComponent "HtmlParseCtx.buc" ;
+    ebcov:rodinElement "Document" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlParse; carrier: https://hiltonroscoe.com/ns/gufo/html#HtmlDocument; class: Classification; claim: carrier set. The set names document individuals. It does not redeclare the class."@en ;
+    rdfs:label "parse document carrier"@en .
+
+html:EventB-parse-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "HtmlParseCtx.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlParse; carrier: none; class: Transition; claim: phase partition scanning yielded. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "parse phases"@en .
+
+html:EventB-parse-offsets a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "HtmlParseCtx.buc" ;
+    ebcov:rodinElement "offsets" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlParse; carrier: none; class: Transition; claim: offset partition inputStart inputAdvanced. The offset is machine state. It is not an integer and not a DOM position."@en ;
+    rdfs:label "parse offsets"@en .
+
+html:EventB-parse a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#HtmlDocument> ;
+    ebcov:rodinComponent "HtmlParseM.bum" ;
+    ebcov:rodinElement "parse" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "offset=inputStart" ;
+    ebcov:guard "document∈Document" ;
+    ebcov:action "phase ≔ yielded" ;
+    ebcov:action "offset ≔ inputAdvanced" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlParse; carrier: https://hiltonroscoe.com/ns/gufo/html#HtmlDocument; class: Transition; claim: scanning at inputStart, after yielded at inputAdvanced. Section 8.2 applies the tokenizer and then tree construction, and the parse yields one document. The phase is not the document. html:yieldsDocument stays the functional link in OWL."@en ;
+    rdfs:label "parse event"@en .
+
+html:EventB-parse-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#HtmlDocument> ;
+    ebcov:rodinComponent "HtmlParseM_flag.bum" ;
+    ebcov:rodinElement "parse" ;
+    ebcov:refines "parse" ;
+    ebcov:guard "phase=scanning" ;
+    ebcov:guard "offset=inputStart" ;
+    ebcov:guard "document∈Document" ;
+    ebcov:action "phase ≔ yielded" ;
+    ebcov:action "offset ≔ inputAdvanced" ;
+    ebcov:action "yieldedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlParse; carrier: https://hiltonroscoe.com/ns/gufo/html#HtmlDocument; class: Transition; claim: scanning at inputStart, after yielded at inputAdvanced. The concrete event sets the flag as the phase and the offset change. The flag is not a second document class."@en ;
+    rdfs:label "parse refinement"@en .
+
+html:EventB-parse-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HtmlParseM_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlParse; carrier: none; class: Transition; claim: phase equals yielded exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "parse gluing invariant"@en .
+
+html:EventB-parse-yield a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#yieldsDocument> ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlParse; carrier: https://hiltonroscoe.com/ns/gufo/html#HtmlDocument; class: Classification; claim: one parse yields one document. The functional link stays in OWL. The before and after of the parse are the machine."@en ;
+    rdfs:label "parse yields one document"@en .
+
+html:EventB-tokenizer-states a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlParse; carrier: none; class: Transition; claim: tokenizer state successor. A successor on the offset is not Event-B text in this fragment: a function domain must be a product, and there is no integer. The two-point offset in HtmlParseM is the step this fragment can state. The tokenizer states between those points are not a machine."@en ;
+    rdfs:label "tokenizer states recorded"@en .
+
+# --- tree construction (clause 8.2.5) ------------------------------------
+
+html:EventB-tree-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.2.5" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#Element> ;
+    ebcov:rodinComponent "HtmlTreeCtx.buc" ;
+    ebcov:rodinElement "Element" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlParse; carrier: https://hiltonroscoe.com/ns/gufo/html#Element; class: Classification; claim: carrier set. The set names element individuals. It is not a DOM node."@en ;
+    rdfs:label "tree element carrier"@en .
+
+html:EventB-tree-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.2.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "HtmlTreeCtx.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlParse; carrier: none; class: Transition; claim: phase partition open inserted. The constants are machine state. inserted is not among the parse machine's after-values."@en ;
+    rdfs:label "tree phases"@en .
+
+html:EventB-tree a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.2.5" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#Element> ;
+    ebcov:rodinComponent "HtmlTreeM.bum" ;
+    ebcov:rodinElement "insert" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "offset=childStart" ;
+    ebcov:guard "child∈Element" ;
+    ebcov:action "phase ≔ inserted" ;
+    ebcov:action "offset ≔ childPlaced" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlParse; carrier: https://hiltonroscoe.com/ns/gufo/html#Element; class: Transition; claim: open at childStart, after inserted at childPlaced. Tree construction places one element. The stack of open elements is the offset. The element is not a DOM node, and https://hiltonroscoe.com/ns/gufo/dom# is not imported."@en ;
+    rdfs:label "insert element"@en .
+
+html:EventB-tree-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.2.5" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#Element> ;
+    ebcov:rodinComponent "HtmlTreeM_flag.bum" ;
+    ebcov:rodinElement "insert" ;
+    ebcov:refines "insert" ;
+    ebcov:guard "phase=open" ;
+    ebcov:guard "offset=childStart" ;
+    ebcov:guard "child∈Element" ;
+    ebcov:action "phase ≔ inserted" ;
+    ebcov:action "offset ≔ childPlaced" ;
+    ebcov:action "insertedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlParse; carrier: https://hiltonroscoe.com/ns/gufo/html#Element; class: Transition; claim: open at childStart, after inserted at childPlaced. The concrete event sets the flag as the phase and the offset change."@en ;
+    rdfs:label "insert refinement"@en .
+
+html:EventB-tree-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.2.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HtmlTreeM_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlParse; carrier: none; class: Transition; claim: phase equals inserted exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "insert gluing invariant"@en .
+
+html:EventB-tree-dom a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.2.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlParse; carrier: none; class: Transition; claim: not-imported https://hiltonroscoe.com/ns/gufo/dom#. The stack entry the edition treats as a DOM node is not a class in the closure of ontology/documents.ttl. The inserted child in HtmlTreeM is html:Element."@en ;
+    rdfs:label "DOM node not imported"@en .
+
+html:EventB-content-model a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#ContentModel> ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlParse; carrier: https://hiltonroscoe.com/ns/gufo/html#ContentModel; class: Shape; claim: child categories co-exist. The content model names the rule and does not list ordered children. The insertion that replaces an open slot with a placed child is HtmlTreeM, not a shape axiom."@en ;
+    rdfs:label "content model stays in OWL"@en .
+
+html:EventB-content-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlParse; carrier: https://hiltonroscoe.com/ns/gufo/html#ContentModel; class: Transition; claim: per-element child sequence. A sequence of children is not Event-B text in this fragment: there is no sequence type and a function domain must be a product. The one insertion HtmlTreeM states is the event and the after-state this fragment can name."@en ;
+    rdfs:label "content-model order recorded"@en .
+
+# --- hyperlink following (clause 4.8.2) ----------------------------------
+
+html:EventB-follow-context a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8.2" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#BrowsingContext> ;
+    ebcov:rodinComponent "HtmlFollowCtx.buc" ;
+    ebcov:rodinElement "Context" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: https://hiltonroscoe.com/ns/gufo/html#BrowsingContext; class: Classification; claim: carrier set. The set names browsing-context individuals. The navigation event stays disjoint from the document."@en ;
+    rdfs:label "follow context carrier"@en .
+
+html:EventB-follow-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "HtmlFollowCtx.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: none; class: Transition; claim: phase partition pending followed. The constants are machine state. Clause 4.8.2 addresses no class. The occurrence is the navigation event, whose declaring document is ontology/navigation.ttl."@en ;
+    rdfs:label "follow phases"@en .
+
+html:EventB-follow a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8.2" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#BrowsingContext> ;
+    ebcov:rodinComponent "HtmlFollowM.bum" ;
+    ebcov:rodinElement "follow" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "offset=linkStart" ;
+    ebcov:guard "browsing∈Context" ;
+    ebcov:guard "link∈Link" ;
+    ebcov:action "phase ≔ followed" ;
+    ebcov:action "offset ≔ linkAdvanced" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: https://hiltonroscoe.com/ns/gufo/html#BrowsingContext; class: Transition; claim: pending at linkStart, after followed at linkAdvanced. Following ends when the browsing context has navigated. html:Hyperlink is declared in ontology/links.ttl, which navigation.ttl does not import, so the link is the machine set Link."@en ;
+    rdfs:label "follow event"@en .
+
+html:EventB-follow-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#BrowsingContext> ;
+    ebcov:rodinComponent "HtmlFollowM_flag.bum" ;
+    ebcov:rodinElement "follow" ;
+    ebcov:refines "follow" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "offset=linkStart" ;
+    ebcov:guard "browsing∈Context" ;
+    ebcov:guard "link∈Link" ;
+    ebcov:action "phase ≔ followed" ;
+    ebcov:action "offset ≔ linkAdvanced" ;
+    ebcov:action "followedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: https://hiltonroscoe.com/ns/gufo/html#BrowsingContext; class: Transition; claim: pending at linkStart, after followed at linkAdvanced. The concrete event sets the flag as the phase and the offset change. The flag is not the document."@en ;
+    rdfs:label "follow refinement"@en .
+
+html:EventB-follow-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HtmlFollowM_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: none; class: Transition; claim: phase equals followed exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "follow gluing invariant"@en .
+
+html:EventB-follow-url a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.8.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/html#HtmlNavigation; carrier: none; class: Transition; claim: not-imported https://hiltonroscoe.com/ns/gufo/url#. Resolving the hyperlink's URL would name a URL individual. No URL ontology is imported. The follow machine advances the step offset without that class."@en ;
+    rdfs:label "URL resolution not imported"@en .
+
+# --- media loading (clause 4.7.10.5) -------------------------------------
+
+html:EventB-media-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7.10.5" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "HtmlMediaCtx.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition empty loaded. Clause 4.7.10.5 has no class. The video element type and the audio element type stay distinct. The network state is machine state."@en ;
+    rdfs:label "media phases"@en .
+
+html:EventB-media a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7.10.5" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "HtmlMediaM.bum" ;
+    ebcov:rodinElement "load" ;
+    ebcov:guard "phase=empty" ;
+    ebcov:guard "offset=mediaStart" ;
+    ebcov:guard "element∈MediaElement" ;
+    ebcov:action "phase ≔ loaded" ;
+    ebcov:action "offset ≔ mediaAdvanced" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: empty at mediaStart, after loaded at mediaAdvanced. A successful load replaces the empty network state. The media element set is machine state so the video and audio types are not merged."@en ;
+    rdfs:label "media load"@en .
+
+html:EventB-media-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7.10.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HtmlMediaM_flag.bum" ;
+    ebcov:rodinElement "load" ;
+    ebcov:refines "load" ;
+    ebcov:guard "phase=empty" ;
+    ebcov:guard "offset=mediaStart" ;
+    ebcov:guard "element∈MediaElement" ;
+    ebcov:action "phase ≔ loaded" ;
+    ebcov:action "offset ≔ mediaAdvanced" ;
+    ebcov:action "loadedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: empty at mediaStart, after loaded at mediaAdvanced. The concrete event sets the flag as the phase and the offset change."@en ;
+    rdfs:label "media load refinement"@en .
+
+html:EventB-media-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7.10.5" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HtmlMediaM_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals loaded exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "media gluing invariant"@en .
+
+html:EventB-media-failure a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.7.10.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: not-imported https://hiltonroscoe.com/ns/gufo/http#. A failed fetch ends in a different network state, and the response that selects it is HTTP. No HTTP ontology is imported. The successful load is HtmlMediaM."@en ;
+    rdfs:label "media fetch failure not imported"@en .
+
+# --- form submission (clause 4.10.22.3) ----------------------------------
+
+html:EventB-submit-form a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.10.22.3" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#FormElementType> ;
+    ebcov:rodinComponent "HtmlSubmitCtx.buc" ;
+    ebcov:rodinElement "Form" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#FormElementType; class: Classification; claim: carrier set. The set names form elements. It does not redeclare the element type. Clause 4.10.22.3 has no event class."@en ;
+    rdfs:label "submit form carrier"@en .
+
+html:EventB-submit-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.10.22.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "HtmlSubmitCtx.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition unsent submitted. The constants are machine state. submitted is not among the media machine's after-values."@en ;
+    rdfs:label "submit phases"@en .
+
+html:EventB-submit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.10.22.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#FormElementType> ;
+    ebcov:rodinComponent "HtmlSubmitM.bum" ;
+    ebcov:rodinElement "submit" ;
+    ebcov:guard "phase=unsent" ;
+    ebcov:guard "offset=entryStart" ;
+    ebcov:guard "form∈Form" ;
+    ebcov:action "phase ≔ submitted" ;
+    ebcov:action "offset ≔ entryAdvanced" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#FormElementType; class: Transition; claim: unsent at entryStart, after submitted at entryAdvanced. Form submission replaces the unsent phase once the entry list has been walked. There is no event class for this clause."@en ;
+    rdfs:label "form submission"@en .
+
+html:EventB-submit-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.10.22.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#FormElementType> ;
+    ebcov:rodinComponent "HtmlSubmitM_flag.bum" ;
+    ebcov:rodinElement "submit" ;
+    ebcov:refines "submit" ;
+    ebcov:guard "phase=unsent" ;
+    ebcov:guard "offset=entryStart" ;
+    ebcov:guard "form∈Form" ;
+    ebcov:action "phase ≔ submitted" ;
+    ebcov:action "offset ≔ entryAdvanced" ;
+    ebcov:action "submittedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#FormElementType; class: Transition; claim: unsent at entryStart, after submitted at entryAdvanced. The concrete event sets the flag as the phase and the offset change."@en ;
+    rdfs:label "form submission refinement"@en .
+
+html:EventB-submit-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.10.22.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HtmlSubmitM_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals submitted exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "submit gluing invariant"@en .
+
+html:EventB-submit-entries a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.10.22.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/html#FormElementType> ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/html#FormElementType; class: Transition; claim: entry-list sequence. A sequence of successful controls is not Event-B text in this fragment: there is no sequence type and a function domain must be a product. HtmlSubmitM advances one offset from entryStart to entryAdvanced. That is the event and the after-state this fragment can name."@en ;
+    rdfs:label "entry list order recorded"@en .

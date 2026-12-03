@@ -1,0 +1,18 @@
+context HtmlMediaCtx /* Carriers for clause 4.7.10.5. Video and audio stay distinct classes. The network state and the resource offset are machine state. */
+
+sets
+  MediaElement /* Machine state for a media element. Not a merge of the video and audio types. */
+  Phase /* empty or loaded. */
+  Offset /* mediaStart or mediaAdvanced. */
+
+constants
+  empty
+  loaded
+  mediaStart
+  mediaAdvanced
+
+axioms
+  @phases partition(Phase,{empty},{loaded}) /* The phases are distinct and exhaust Phase. */
+  @offsets partition(Offset,{mediaStart},{mediaAdvanced}) /* The offsets are distinct and exhaust Offset. */
+
+end

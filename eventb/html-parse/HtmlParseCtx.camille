@@ -1,0 +1,18 @@
+context HtmlParseCtx /* Carriers for clause 8.2. Phase and offset are machine state. The document set does not redeclare html:HtmlDocument. */
+
+sets
+  Document /* Individuals of html:HtmlDocument. Not a second document class. */
+  Phase /* scanning or yielded. */
+  Offset /* inputStart or inputAdvanced. Not an integer and not a DOM position. */
+
+constants
+  scanning
+  yielded
+  inputStart
+  inputAdvanced
+
+axioms
+  @phases partition(Phase,{scanning},{yielded}) /* The phases are distinct and exhaust Phase. */
+  @offsets partition(Offset,{inputStart},{inputAdvanced}) /* The offsets are distinct and exhaust Offset. */
+
+end

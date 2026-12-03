@@ -1,0 +1,39 @@
+machine HtmlTreeM_flag /* Superposition. insertedFlag records that an element has been inserted. */
+
+refines HtmlTreeM
+
+sees HtmlTreeCtx
+
+variables
+  phase /* Retained from HtmlTreeM. */
+  offset /* Retained from HtmlTreeM. */
+  insertedFlag /* Machine view of the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_offset offset∈Offset
+  @typing_flag insertedFlag∈BOOL
+  @glue phase=inserted ⇔ insertedFlag=TRUE /* Gluing invariant. inserted is exactly one completed insertion. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ open
+  @init_offset offset ≔ childStart
+  @init_flag insertedFlag ≔ FALSE
+  end
+
+  event insert /* Same guards as the abstract event. Sets the flag as the phase and the offset change. */
+  refines insert
+  any child
+  where
+  @grd_phase phase=open
+  @grd_offset offset=childStart
+  @grd_child child∈Element
+  then
+  @act_phase phase ≔ inserted
+  @act_offset offset ≔ childPlaced
+  @act_flag insertedFlag ≔ TRUE
+  end
+
+end

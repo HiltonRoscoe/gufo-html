@@ -143,9 +143,9 @@ ISO 8601 is non-normative in this recommendation. No local text. It stays a cita
 | P4 | `ontology/links.ttl` | The hyperlink role, the rel attribute, and the rel keywords, including an open set of other link types. Following a hyperlink, downloading a resource, rel tokenization, and the noreferrer, prefetch, and stylesheet effects stay recorded. |
 | P4 | `ontology/obsolete.ttl` | The obsolete element types. They are disjoint from the conforming element types. Restricted attribute values and the Web IDL additions in section 11.3.4 stay recorded. |
 | P4 | `ontology/iana-registrations.ttl` | `multipart/x-mixed-replace`, `application/x-www-form-urlencoded`, and `text/cache-manifest` are `xmlmedia:MediaType`. `web+` is a scheme-name class and not a closed list. |
-| Later | Ordered procedures | Parsing, tree construction, hyperlink following, media loading, form submission, navigation steps, focus movement, and rendering algorithms stay recorded for a later Event-B pass. They are not classes, and a before/after step is not a class. |
+| Later | Ordered procedures | Parsing, tree construction, hyperlink following, media loading, and form submission are Camille machines under `eventb/`. Each one names an event and an after-state, and each one carries a two-point offset. Navigation steps other than following, focus movement, and rendering algorithms stay recorded. They are not classes. |
 | Later | Section 6, web application APIs | Web IDL and ECMAScript have no ontology. Those leaves, when opened, are recorded and the rationale names that missing owner. This revision does not import either ontology. |
-| Later | Section 8.2, the tokenizer | The tree-construction steps stay recorded. OWL 2 DL does not state those steps. |
+| Later | Section 8.2, the tokenizer | The parse machine and the tree-construction machine state the before and after this fragment can name. A successor through the tokenizer states is not Event-B text here, so those states stay recorded. |
 | Later | Section 8.2.7, infoset coercion | The T2 infoset row. The coercion is not an information item. |
 | Not a phase | Polyglot and the differences draft | Pinned and recorded. Not axiomatized. |
 

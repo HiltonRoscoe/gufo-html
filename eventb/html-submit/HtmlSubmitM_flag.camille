@@ -1,0 +1,39 @@
+machine HtmlSubmitM_flag /* Superposition. submittedFlag records that the form has been submitted. */
+
+refines HtmlSubmitM
+
+sees HtmlSubmitCtx
+
+variables
+  phase /* Retained from HtmlSubmitM. */
+  offset /* Retained from HtmlSubmitM. */
+  submittedFlag /* Machine view of the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_offset offset∈Offset
+  @typing_flag submittedFlag∈BOOL
+  @glue phase=submitted ⇔ submittedFlag=TRUE /* Gluing invariant. submitted is exactly a completed submission. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ unsent
+  @init_offset offset ≔ entryStart
+  @init_flag submittedFlag ≔ FALSE
+  end
+
+  event submit /* Same guards as the abstract event. Sets the flag as the phase and the offset change. */
+  refines submit
+  any form
+  where
+  @grd_phase phase=unsent
+  @grd_offset offset=entryStart
+  @grd_form form∈Form
+  then
+  @act_phase phase ≔ submitted
+  @act_offset offset ≔ entryAdvanced
+  @act_flag submittedFlag ≔ TRUE
+  end
+
+end

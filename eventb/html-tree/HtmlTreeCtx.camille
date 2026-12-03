@@ -1,0 +1,18 @@
+context HtmlTreeCtx /* Carriers for clause 8.2.5. The child set is html:Element. The open-element stack is an offset, not a DOM node. */
+
+sets
+  Element /* Individuals of html:Element. Not a DOM node. */
+  Phase /* open or inserted. */
+  Offset /* childStart or childPlaced. */
+
+constants
+  open
+  inserted
+  childStart
+  childPlaced
+
+axioms
+  @phases partition(Phase,{open},{inserted}) /* The phases are distinct and exhaust Phase. */
+  @offsets partition(Offset,{childStart},{childPlaced}) /* The offsets are distinct and exhaust Offset. */
+
+end

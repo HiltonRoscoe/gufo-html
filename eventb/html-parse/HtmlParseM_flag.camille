@@ -1,0 +1,39 @@
+machine HtmlParseM_flag /* Superposition. yieldedFlag records that the parse has yielded a document. */
+
+refines HtmlParseM
+
+sees HtmlParseCtx
+
+variables
+  phase /* Retained from HtmlParseM. */
+  offset /* Retained from HtmlParseM. */
+  yieldedFlag /* Machine view of the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_offset offset∈Offset
+  @typing_flag yieldedFlag∈BOOL
+  @glue phase=yielded ⇔ yieldedFlag=TRUE /* Gluing invariant. yielded is exactly a completed parse. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ scanning
+  @init_offset offset ≔ inputStart
+  @init_flag yieldedFlag ≔ FALSE
+  end
+
+  event parse /* Same guards as the abstract event. Sets the flag as the phase and the offset change. */
+  refines parse
+  any document
+  where
+  @grd_phase phase=scanning
+  @grd_offset offset=inputStart
+  @grd_document document∈Document
+  then
+  @act_phase phase ≔ yielded
+  @act_offset offset ≔ inputAdvanced
+  @act_flag yieldedFlag ≔ TRUE
+  end
+
+end

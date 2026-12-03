@@ -1,0 +1,31 @@
+machine HtmlSubmitM /* Abstract machine for clause 4.10.22.3. Before submission the form is unsent at entryStart. After it the form has been submitted and the entry offset has advanced. */
+
+sees HtmlSubmitCtx
+
+variables
+  phase /* Current phase. Machine state, not a gUFO class. */
+  offset /* Offset in the form entry list. Machine state, not the ordered list. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_offset offset∈Offset
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ unsent
+  @init_offset offset ≔ entryStart
+  end
+
+  event submit /* The form has been submitted. */
+  any form
+  where
+  @grd_phase phase=unsent
+  @grd_offset offset=entryStart
+  @grd_form form∈Form
+  then
+  @act_phase phase ≔ submitted
+  @act_offset offset ≔ entryAdvanced
+  end
+
+end
