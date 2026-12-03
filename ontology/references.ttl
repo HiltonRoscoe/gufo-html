@@ -1,0 +1,400 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation-record module. Imports the citation vocabulary.
+# A reasoned spine does not import this vocabulary.
+# Bookkeeping stays out of the spine.
+# No classes of a cited document are declared in this namespace.
+# This module does not owl:imports a cited ontology.
+
+<https://hiltonroscoe.com/ns/gufo/html#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-HTML citation records"@en ;
+    rdfs:comment "Edition strings for the rows in docs/clause-map.md. The properties are declared here so the file is OWL 2 DL without a fetched import. The import names the shared vocabulary."@en .
+
+cit:citedEdition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:modeledEdition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:modeledBy a owl:ObjectProperty .
+<https://hiltonroscoe.com/ns/gufo/html#> a owl:NamedIndividual ;
+    cit:modeledEdition "HTML5, W3C Recommendation, 28 October 2014" .
+<https://hiltonroscoe.com/ns/gufo/xml#> a owl:NamedIndividual ;
+    cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+<https://hiltonroscoe.com/ns/gufo/xmlns#> a owl:NamedIndividual ;
+    cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" .
+<https://hiltonroscoe.com/ns/gufo/xmlbase#> a owl:NamedIndividual ;
+    cit:modeledEdition "XML Base (Second Edition), 28 January 2009" .
+<https://hiltonroscoe.com/ns/gufo/sgml#> a owl:NamedIndividual ;
+    cit:modeledEdition "ISO 8879:1986, with Cor.1:1996 and Cor.2:1999" .
+<https://hiltonroscoe.com/ns/gufo/infoset#> a owl:NamedIndividual ;
+    cit:modeledEdition "XML Information Set (Second Edition), 4 February 2004" .
+<https://hiltonroscoe.com/ns/gufo/uri#> a owl:NamedIndividual ;
+    cit:modeledEdition "RFC 3986, STD 66, January 2005" .
+<https://hiltonroscoe.com/ns/gufo/iri#> a owl:NamedIndividual ;
+    cit:modeledEdition "RFC 3987, January 2005" .
+<https://hiltonroscoe.com/ns/gufo/svg2#> a owl:NamedIndividual ;
+    cit:modeledEdition "Scalable Vector Graphics (SVG) 2, Candidate Recommendation Snapshot, 6 October 2026" .
+<https://hiltonroscoe.com/ns/gufo/mathml#> a owl:NamedIndividual ;
+    cit:modeledEdition "MathML Core, Candidate Recommendation Snapshot, 24 June 2025" .
+<https://hiltonroscoe.com/ns/gufo/xslt30#> a owl:NamedIndividual ;
+    cit:modeledEdition "XSL Transformations (XSLT) Version 3.0, W3C Recommendation 8 June 2017" .
+<https://hiltonroscoe.com/ns/gufo/abnf#> a owl:NamedIndividual ;
+    cit:modeledEdition "RFC 5234, STD 68, January 2008" .
+<https://hiltonroscoe.com/ns/gufo/bcp47#> a owl:NamedIndividual ;
+    cit:modeledEdition "RFC 5646 (September 2009) and RFC 4647 (September 2006)" .
+<https://hiltonroscoe.com/ns/gufo/charmod#> a owl:NamedIndividual ;
+    cit:modeledEdition "Character Model for the World Wide Web 1.0: Fundamentals, W3C Recommendation 15 February 2005" .
+html:refABNF a markup:ReferencedPublication ;
+    rdfs:label "[ABNF]"@en ;
+    cit:citedEdition "ABNF, IETF STD 68, undated std68.txt" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/abnf#> ;
+    rdfs:comment "T2. The undated STD link is not RFC 5234, January 2008. Not an import."@en .
+html:refABOUT a markup:ReferencedPublication ;
+    rdfs:label "[ABOUT]"@en ;
+    cit:citedEdition "The 'about' URI scheme" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refARIA a markup:ReferencedPublication ;
+    rdfs:label "[ARIA]"@en ;
+    cit:citedEdition "Accessible Rich Internet Applications (WAI-ARIA)" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refARIAIMPL a markup:ReferencedPublication ;
+    rdfs:label "[ARIAIMPL]"@en ;
+    cit:citedEdition "WAI-ARIA 1.0 User Agent Implementation Guide" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refBCP47 a markup:ReferencedPublication ;
+    rdfs:label "[BCP47]"@en ;
+    cit:citedEdition "Tags for Identifying Languages; Matching of Language Tags, undated bcp47.txt" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/bcp47#> ;
+    rdfs:comment "T2. Not an import. No second language-tag class."@en .
+html:refBIDI a markup:ReferencedPublication ;
+    rdfs:label "[BIDI]"@en ;
+    cit:citedEdition "UAX #9: Unicode Bidirectional Algorithm" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refCANVAS2D a markup:ReferencedPublication ;
+    rdfs:label "[CANVAS2D]"@en ;
+    cit:citedEdition "HTML Canvas 2D Context, or HTML Canvas 2D Context, Level 2 Nightly" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refCLDR a markup:ReferencedPublication ;
+    rdfs:label "[CLDR]"@en ;
+    cit:citedEdition "Unicode Common Locale Data Repository" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refCOOKIES a markup:ReferencedPublication ;
+    rdfs:label "[COOKIES]"@en ;
+    cit:citedEdition "HTTP State Management Mechanism" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refCORS a markup:ReferencedPublication ;
+    rdfs:label "[CORS]"@en ;
+    cit:citedEdition "Cross-Origin Resource Sharing" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refCSS a markup:ReferencedPublication ;
+    rdfs:label "[CSS]"@en ;
+    cit:citedEdition "Cascading Style Sheets Level 2 Revision 1, undated http://www.w3.org/TR/CSS2/" ;
+    rdfs:comment "T4. No ontology on main. Not an import."@en .
+html:refCSSATTR a markup:ReferencedPublication ;
+    rdfs:label "[CSSATTR]"@en ;
+    cit:citedEdition "CSS Styling Attribute Syntax" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refCSSCOLOR a markup:ReferencedPublication ;
+    rdfs:label "[CSSCOLOR]"@en ;
+    cit:citedEdition "CSS Color Module Level 3" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refCSSIMAGES a markup:ReferencedPublication ;
+    rdfs:label "[CSSIMAGES]"@en ;
+    cit:citedEdition "CSS Image Values and Replaced Content Module Level 3, or CSS Image Values and Replaced Content Module" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refCSSOM a markup:ReferencedPublication ;
+    rdfs:label "[CSSOM]"@en ;
+    cit:citedEdition "Document Object Model (DOM) Level 2 Style, or Cascading Style Sheets Object Model (CSSOM)" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refCSSOMVIEW a markup:ReferencedPublication ;
+    rdfs:label "[CSSOMVIEW]"@en ;
+    cit:citedEdition "Document Object Model (DOM) Level 2 Style, or CSSOM View Module" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refDOM a markup:ReferencedPublication ;
+    rdfs:label "[DOM]"@en ;
+    cit:citedEdition "DOM, undated latest-version link http://www.w3.org/TR/dom/" ;
+    rdfs:comment "T4. https://hiltonroscoe.com/ns/gufo/dom# has no ontology on main. Not an import. Classes of that document are not declared here."@en .
+html:refDOMEVENTS a markup:ReferencedPublication ;
+    rdfs:label "[DOMEVENTS]"@en ;
+    cit:citedEdition "DOM Level 2 Events, undated, or DOM Level 3 Events, an editor's draft" ;
+    rdfs:comment "T4. The entry names an alternative. No ontology on main. Not an import."@en .
+html:refDOMPARSING a markup:ReferencedPublication ;
+    rdfs:label "[DOMPARSING]"@en ;
+    cit:citedEdition "DOM Parsing and Serialization" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refECMA262 a markup:ReferencedPublication ;
+    rdfs:label "[ECMA262]"@en ;
+    cit:citedEdition "ECMAScript Language Specification, ES5.1 snapshot named by the bibliographic URL" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refENCODING a markup:ReferencedPublication ;
+    rdfs:label "[ENCODING]"@en ;
+    cit:citedEdition "Encoding, undated http://www.w3.org/TR/encoding/" ;
+    rdfs:comment "T4. No ontology. Section 2.2.2 uses this specification's decoder terms. Those terms are not declared here."@en .
+html:refEVENTSOURCE a markup:ReferencedPublication ;
+    rdfs:label "[EVENTSOURCE]"@en ;
+    cit:citedEdition "Server-Sent Events" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refFILEAPI a markup:ReferencedPublication ;
+    rdfs:label "[FILEAPI]"@en ;
+    cit:citedEdition "File API" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refHTTP a markup:ReferencedPublication ;
+    rdfs:label "[HTTP]"@en ;
+    cit:citedEdition "HTTP/1.1, the set RFC 7230 through RFC 7235" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refIANAPERMHEADERS a markup:ReferencedPublication ;
+    rdfs:label "[IANAPERMHEADERS]"@en ;
+    cit:citedEdition "Permanent Message Header Field Names" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refJPEG a markup:ReferencedPublication ;
+    rdfs:label "[JPEG]"@en ;
+    cit:citedEdition "JPEG File Interchange Format" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refMATHML a markup:ReferencedPublication ;
+    rdfs:label "[MATHML]"@en ;
+    cit:citedEdition "Mathematical Markup Language (MathML), undated http://www.w3.org/TR/MathML/" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/mathml#> ;
+    rdfs:comment "T2. The ontology models MathML Core, 24 June 2025, not this undated entry. Not an import."@en .
+html:refMEDIAFRAG a markup:ReferencedPublication ;
+    rdfs:label "[MEDIAFRAG]"@en ;
+    cit:citedEdition "Media Fragments URI 1.0" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refMIMESNIFF a markup:ReferencedPublication ;
+    rdfs:label "[MIMESNIFF]"@en ;
+    cit:citedEdition "Media Type Sniffing" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refMNG a markup:ReferencedPublication ;
+    rdfs:label "[MNG]"@en ;
+    cit:citedEdition "MNG (Multiple-image Network Graphics) Format" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refMPEG2 a markup:ReferencedPublication ;
+    rdfs:label "[MPEG2]"@en ;
+    cit:citedEdition "ISO/IEC 13818-1: Information technology — Generic coding of moving pictures and associated audio information: Systems" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refMPEG4 a markup:ReferencedPublication ;
+    rdfs:label "[MPEG4]"@en ;
+    cit:citedEdition "ISO/IEC 14496-12: ISO base media file format" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refMQ a markup:ReferencedPublication ;
+    rdfs:label "[MQ]"@en ;
+    cit:citedEdition "Media Queries" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refOGGSKELETONHEADERS a markup:ReferencedPublication ;
+    rdfs:label "[OGGSKELETONHEADERS]"@en ;
+    cit:citedEdition "SkeletonHeaders" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refOPENSEARCH a markup:ReferencedPublication ;
+    rdfs:label "[OPENSEARCH]"@en ;
+    cit:citedEdition "Autodiscovery in HTML/XHTML" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refORIGIN a markup:ReferencedPublication ;
+    rdfs:label "[ORIGIN]"@en ;
+    cit:citedEdition "The Web Origin Concept" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refPNG a markup:ReferencedPublication ;
+    rdfs:label "[PNG]"@en ;
+    cit:citedEdition "Portable Network Graphics (PNG) Specification, undated http://www.w3.org/TR/PNG/" ;
+    rdfs:comment "T4. No ontology on main. The undated link is not a later PNG edition. Not an import."@en .
+html:refPSL a markup:ReferencedPublication ;
+    rdfs:label "[PSL]"@en ;
+    cit:citedEdition "Public Suffix List" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refPROGRESSEVENTS a markup:ReferencedPublication ;
+    rdfs:label "[PROGRESS-EVENTS]"@en ;
+    cit:citedEdition "Progress Events" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refRFC1034 a markup:ReferencedPublication ;
+    rdfs:label "[RFC1034]"@en ;
+    cit:citedEdition "Domain Names - Concepts and Facilities" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refRFC1123 a markup:ReferencedPublication ;
+    rdfs:label "[RFC1123]"@en ;
+    cit:citedEdition "Requirements for Internet Hosts -- Application and Support" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refRFC2046 a markup:ReferencedPublication ;
+    rdfs:label "[RFC2046]"@en ;
+    cit:citedEdition "Multipurpose Internet Mail Extensions (MIME) Part Two: Media Types" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refRFC2119 a markup:ReferencedPublication ;
+    rdfs:label "[RFC2119]"@en ;
+    cit:citedEdition "Key words for use in RFCs to Indicate Requirement Levels" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refRFC2318 a markup:ReferencedPublication ;
+    rdfs:label "[RFC2318]"@en ;
+    cit:citedEdition "The text/css Media Type" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refRFC2388 a markup:ReferencedPublication ;
+    rdfs:label "[RFC2388]"@en ;
+    cit:citedEdition "Returning Values from Forms: multipart/form-data" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refRFC2397 a markup:ReferencedPublication ;
+    rdfs:label "[RFC2397]"@en ;
+    cit:citedEdition "The \"data\" URL scheme" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refRFC3279 a markup:ReferencedPublication ;
+    rdfs:label "[RFC3279]"@en ;
+    cit:citedEdition "Algorithms and Identifiers for the Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refRFC3447 a markup:ReferencedPublication ;
+    rdfs:label "[RFC3447]"@en ;
+    cit:citedEdition "Public-Key Cryptography Standards (PKCS) #1: RSA Cryptography Specifications" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refRFC3676 a markup:ReferencedPublication ;
+    rdfs:label "[RFC3676]"@en ;
+    cit:citedEdition "The Text/Plain Format and DelSp Parameters" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refRFC3629 a markup:ReferencedPublication ;
+    rdfs:label "[RFC3629]"@en ;
+    cit:citedEdition "RFC 3629" ;
+    rdfs:comment "T4. The edition matches https://hiltonroscoe.com/ns/gufo/utf8#. The decoder term belongs to the Encoding specification. Naming this RFC is not that decoder. Not an import."@en .
+html:refRFC3986 a markup:ReferencedPublication ;
+    rdfs:label "[RFC3986]"@en ;
+    cit:citedEdition "RFC 3986, named with RFC 3987 and a separate URL specification as alternatives" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uri#> ;
+    rdfs:comment "T2. The cited edition is that alternative set. Not an import. Not a subclass. An HTML URL is not an RFC 3986 URI."@en .
+html:refRFC3987 a markup:ReferencedPublication ;
+    rdfs:label "[RFC3987]"@en ;
+    cit:citedEdition "RFC 3987, named with RFC 3986 and a separate URL specification as alternatives" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/iri#> ;
+    rdfs:comment "T2. The cited edition is that alternative set. Not an import. Not a subclass."@en .
+html:refRFC4395 a markup:ReferencedPublication ;
+    rdfs:label "[RFC4395]"@en ;
+    cit:citedEdition "Guidelines and Registration Procedures for New URI Schemes" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refRFC4648 a markup:ReferencedPublication ;
+    rdfs:label "[RFC4648]"@en ;
+    cit:citedEdition "The Base16, Base32, and Base64 Data Encodings" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refRFC5280 a markup:ReferencedPublication ;
+    rdfs:label "[RFC5280]"@en ;
+    cit:citedEdition "Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refRFC5322 a markup:ReferencedPublication ;
+    rdfs:label "[RFC5322]"@en ;
+    cit:citedEdition "Internet Message Format" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refRFC5890 a markup:ReferencedPublication ;
+    rdfs:label "[RFC5890]"@en ;
+    cit:citedEdition "Internationalizing Domain Names in Applications (IDNA)" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refRFC6266 a markup:ReferencedPublication ;
+    rdfs:label "[RFC6266]"@en ;
+    cit:citedEdition "Use of the Content-Disposition Header Field in the Hypertext Transfer Protocol (HTTP)" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refRFC6381 a markup:ReferencedPublication ;
+    rdfs:label "[RFC6381]"@en ;
+    cit:citedEdition "The 'Codecs' and 'Profiles' Parameters for \"Bucket\" Media Types" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refRFC7303 a markup:ReferencedPublication ;
+    rdfs:label "[RFC7303]"@en ;
+    cit:citedEdition "RFC 7303" ;
+    rdfs:comment "T5, same construct. Editions match https://hiltonroscoe.com/ns/gufo/xmlmedia#, which models RFC 7303, July 2014. No new media-type class. The module that names a media type imports that ontology. This record does not."@en .
+html:refSELECTORS a markup:ReferencedPublication ;
+    rdfs:label "[SELECTORS]"@en ;
+    cit:citedEdition "Selectors, undated http://www.w3.org/TR/selectors/" ;
+    rdfs:comment "T4. No ontology on main. Not an import."@en .
+html:refSRGB a markup:ReferencedPublication ;
+    rdfs:label "[SRGB]"@en ;
+    cit:citedEdition "IEC 61966-2-1: Multimedia systems and equipment — Colour measurement and management — Part 2-1: Colour management — Default RGB colour space — sRGB" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refSVG a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "[SVG]"@en ;
+    cit:citedEdition "Scalable Vector Graphics (SVG) 1.1 (Second Edition), undated latest-version link http://www.w3.org/TR/SVG/" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/svg2#> ;
+    rdfs:comment "T2. The ontology models SVG 2, not SVG 1.1. Not an import."@en .
+html:refTYPEDARRAY a markup:ReferencedPublication ;
+    rdfs:label "[TYPEDARRAY]"@en ;
+    cit:citedEdition "Typed Array Specification" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refUNICODE a markup:ReferencedPublication ;
+    rdfs:label "[UNICODE]"@en ;
+    cit:citedEdition "The Unicode Standard, undated http://www.unicode.org/versions/" ;
+    rdfs:comment "T4. An undated versions address is not a dated edition. No ontology. Not an import."@en .
+html:refURL a markup:ReferencedPublication ;
+    rdfs:label "[URL]"@en ;
+    cit:citedEdition "URL, undated http://www.w3.org/TR/url/, and the undated WHATWG URL address" ;
+    rdfs:comment "T4. No ontology on main. Not an import. No URL-parser class is declared here."@en .
+html:refWEBIDL a markup:ReferencedPublication ;
+    rdfs:label "[WEBIDL]"@en ;
+    cit:citedEdition "Web IDL, undated http://www.w3.org/TR/WebIDL/" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refWEBMSG a markup:ReferencedPublication ;
+    rdfs:label "[WEBMSG]"@en ;
+    cit:citedEdition "Web Messaging" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refWEBMCG a markup:ReferencedPublication ;
+    rdfs:label "[WEBMCG]"@en ;
+    cit:citedEdition "WebM Container Guidelines" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refWEBSTORAGE a markup:ReferencedPublication ;
+    rdfs:label "[WEBSTORAGE]"@en ;
+    cit:citedEdition "Web Storage" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refWSP a markup:ReferencedPublication ;
+    rdfs:label "[WSP]"@en ;
+    cit:citedEdition "The WebSocket protocol" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refX690 a markup:ReferencedPublication ;
+    rdfs:label "[X690]"@en ;
+    cit:citedEdition "Recommendation X.690 — Information Technology — ASN.1 Encoding Rules — Specification of Basic Encoding Rules (BER), Canonical Encoding Rules (CER), and Distinguished Encoding Rules (DER)" ;
+    rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
+html:refXML a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "[XML]"@en ;
+    cit:citedEdition "Extensible Markup Language, undated latest-version link http://www.w3.org/TR/xml/" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "T2. Latest version is not a match. Not an import. Not a subclass. The HTML syntax is not XML well-formedness."@en .
+html:refXMLBASE a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "[XMLBASE]"@en ;
+    cit:citedEdition "XML Base, undated latest-version link http://www.w3.org/TR/xmlbase/" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlbase#> ;
+    rdfs:comment "T2. Not an import."@en .
+html:refXMLNS a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "[XMLNS]"@en ;
+    cit:citedEdition "Namespaces in XML, undated latest-version link http://www.w3.org/TR/xml-names/" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "T2. Not an import. Not a subclass. The HTML syntax is not namespace-well-formed XML."@en .
+html:refXPATH10 a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "[XPATH10]"@en ;
+    cit:citedEdition "XML Path Language (XPath) Version 1.0, 16 November 1999" ;
+    rdfs:comment "T4. The edition matches https://hiltonroscoe.com/ns/gufo/xpath10#. Naming XPath is not an XPath expression. Not an import. Not a subclass."@en .
+html:whatwgLivingStandard a markup:ReferencedPublication ;
+    rdfs:label "WHATWG HTML Living Standard"@en ;
+    cit:citedEdition "WHATWG HTML Living Standard, undated; no dated catalog member" ;
+    rdfs:comment "T4. The catalog names this as the edition in force and has not added a dated member URL. No latest copy is pinned. Not an import."@en .
+html:polyglotMarkup a markup:ReferencedPublication ;
+    rdfs:label "Polyglot Markup"@en ;
+    cit:citedEdition "Polyglot Markup, W3C Candidate Recommendation, 17 July 2014" ;
+    rdfs:comment "T4. Candidate Recommendation, not tracks. Pinned as references/CR-html-polyglot-20140717.html. Not axiomatized."@en .
+html:sgml a markup:InternationalStandard , markup:ReferencedPublication ;
+    rdfs:label "SGML"@en ;
+    cit:citedEdition "SGML, named without a dated ISO 8879 bibliographic entry" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/sgml#> ;
+    rdfs:comment "T2. The text says neither authoring format is an SGML application. Not an import. Not a subclass."@en .
+html:infoset a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML Information Set"@en ;
+    cit:citedEdition "XML Information Set, named in section 8.2.7 without a date" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/infoset#> ;
+    rdfs:comment "T2. Not an import. An information item is not an HTML element. Not a named shared model."@en .
+html:xslt10 a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XSLT 1.0"@en ;
+    cit:citedEdition "XSL Transformations (XSLT) Version 1.0, 16 November 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xslt30#> ;
+    rdfs:comment "T2. Non-normative. The ontology models XSLT 3.0, 8 June 2017. Not an import. An HTML template element is not an XSLT template."@en .
+html:charmod a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "Charmod"@en ;
+    cit:citedEdition "Character Model for the World Wide Web 1.0: Fundamentals, undated http://www.w3.org/TR/charmod/" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/charmod#> ;
+    rdfs:comment "T2. Non-normative. The ontology models the Recommendation of 15 February 2005. Not an import."@en .
+
+html:html5Differences a markup:ReferencedPublication ;
+    rdfs:label "HTML5 Differences from HTML4"@en ;
+    cit:citedEdition "HTML5 Differences from HTML4, Working Draft, 18 September 2014" ;
+    rdfs:comment "T4. Non-normative in the recommendation, and a catalog member. The bibliographic entry is an undated latest-version link. The pinned copy is the dated Working Draft. Not axiomatized."@en .

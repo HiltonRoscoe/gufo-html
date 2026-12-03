@@ -1,0 +1,16 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/html#clauses> a owl:Ontology ;
+    dc:title "gUFO-HTML clause manifest"@en ;
+    rdfs:comment """
+        Leaf-clause enumeration for a later phase. No leaf is closed in this phase.
+        The section tree, production identifiers, and requirement rows extracted
+        from references/ are ontology/extracted-manifest.txt and ontology/provisions.tsv.
+        A coverage leaf is added with the phase that axiomatizes it. Recording a
+        normative requirement before that axiom would close it. Terms are
+        https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology.
+    """@en .

@@ -1,0 +1,163 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/html#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-HTML spine"@en ;
+    rdfs:comment """
+        Phase 1 spine of HTML5, W3C Recommendation, 28 October 2014.
+        The pinned copy is references/REC-html5-20141028.html.
+        gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared. The reference rows below are copied
+        from docs/clause-map.md and are fixed before any axiom of a construct.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        This module does not declare alignsWith.
+        html:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+
+        Tracks edition. HTML5, W3C Recommendation, 28 October 2014.
+        Member, not tracks: Polyglot Markup, Candidate Recommendation, 17 July 2014.
+        Record the draft date. Do not axiomatize it.
+        Member, not tracks: HTML5 Differences from HTML4, Working Draft, 18 September 2014.
+        The recommendation's bibliographic entry for that note is an undated latest-version link.
+        The pinned member is the dated Working Draft. Do not axiomatize it.
+        WHATWG HTML Living Standard. The catalog names it as the edition in force and
+        does not yet give it a dated member URL. An undated latest copy is not a pin.
+        T4. No ontology. Not an import. No classes of that document are declared here.
+
+        gUFO. Import. http://purl.org/nemo/gufo#. Not a reference-table row.
+        markup. Import. https://hiltonroscoe.com/ns/gufo/markup#. Not a reference-table row.
+
+        XML. Cited edition: Extensible Markup Language, undated latest-version link
+        http://www.w3.org/TR/xml/. Modeled edition: XML 1.0 Fifth Edition, 26 November 2008,
+        at https://hiltonroscoe.com/ns/gufo/xml#. T2. Latest version is not a match.
+        T3 does not apply: the recommendation does not say Fifth Edition axioms hold
+        for every edition the undated link allows. Citation in ontology/references.ttl.
+        Not an import. Not a subclass. The HTML syntax is a separate language.
+        This owner axiom is false of the HTML document construct: an XML document
+        matches the XML document production and its well-formedness constraints.
+        Alignment, when those classes exist, uses markup:alignsWith. No alignment
+        triple is stated in this phase, because this phase declares no class.
+
+        Namespaces. Cited edition: Namespaces in XML, undated latest-version link
+        http://www.w3.org/TR/xml-names/. Modeled edition: Namespaces in XML 1.0
+        Third Edition, 8 December 2009, at https://hiltonroscoe.com/ns/gufo/xmlns#.
+        T2. Not an import. Not a subclass. The HTML syntax is not namespace-well-formed XML.
+
+        XML Base. Cited edition: XML Base, undated latest-version link
+        http://www.w3.org/TR/xmlbase/. Modeled edition: XML Base (Second Edition),
+        28 January 2009, at https://hiltonroscoe.com/ns/gufo/xmlbase#. T2. Not an import.
+
+        SGML. The text names SGML and says neither authoring format is an SGML application.
+        No dated ISO 8879 entry is in the bibliography. Modeled edition: ISO 8879:1986,
+        with Cor.1:1996 and Cor.2:1999, at https://hiltonroscoe.com/ns/gufo/sgml#.
+        T2. Not an import. Not a subclass. This owner axiom is false: an SGML document
+        is an SGML document instance. An HTML document is not.
+
+        Infoset. Section 8.2.7 names an infoset and gives no dated edition.
+        Modeled edition: XML Information Set (Second Edition), 4 February 2004,
+        at https://hiltonroscoe.com/ns/gufo/infoset#. T2. Not an import.
+        An information item is not an HTML element. This module does not declare
+        information-item classes. The infoset is not a named shared model.
+
+        URI and IRI. The URL reference names RFC 3986, RFC 3987, and a separate URL
+        specification as alternatives. That cited edition is not equal to any one
+        modeled edition. https://hiltonroscoe.com/ns/gufo/uri# models RFC 3986, STD 66,
+        January 2005. https://hiltonroscoe.com/ns/gufo/iri# models RFC 3987, January 2005.
+        T2 for each. Not an import. Not a subclass. An HTML URL is not an RFC 3986 URI.
+
+        URL specification. Cited edition: the undated W3C URL draft, together with
+        the undated WHATWG URL address named as the development to track.
+        No ontology on main. T4. Not an import. No URL-parser class is declared here.
+
+        DOM. Cited edition: DOM, undated latest-version link http://www.w3.org/TR/dom/.
+        A second entry names DOM Level 2 Events, undated, or DOM Level 3 Events,
+        an editor's draft. https://hiltonroscoe.com/ns/gufo/dom# has no ontology on main.
+        T4 for both entries. Not an import. This module does not declare the classes
+        of those documents. The HTML document construct and the HTML element construct,
+        when a later phase adds them, stay in this namespace. They are not those DOM classes.
+
+        CSS. Cited edition: Cascading Style Sheets Level 2 Revision 1, undated
+        http://www.w3.org/TR/CSS2/. No ontology on main. T4. Not an import.
+        Selectors. Cited edition: Selectors, undated http://www.w3.org/TR/selectors/.
+        No ontology on main. T4. Not an import.
+        The CSSOM and CSSOM View entries each name an alternative: DOM Level 2 Style,
+        or the corresponding CSSOM draft. Canvas 2D and CSS Images likewise name
+        an alternative pair. T4. Not an import. No classes of those documents are
+        declared here.
+
+        SVG. Cited edition: Scalable Vector Graphics (SVG) 1.1 (Second Edition),
+        undated latest-version link http://www.w3.org/TR/SVG/.
+        https://hiltonroscoe.com/ns/gufo/svg2# models SVG 2, Candidate Recommendation
+        Snapshot, 6 October 2026, and does not axiomatize SVG 1.1. T2. Not an import.
+
+        MathML. Cited edition: Mathematical Markup Language (MathML), undated
+        http://www.w3.org/TR/MathML/. https://hiltonroscoe.com/ns/gufo/mathml# models
+        MathML Core, Candidate Recommendation Snapshot, 24 June 2025. T2. Not an import.
+
+        XPath 1.0. Cited edition: XML Path Language (XPath) Version 1.0,
+        http://www.w3.org/TR/1999/REC-xpath-19991116, the Recommendation of
+        16 November 1999. https://hiltonroscoe.com/ns/gufo/xpath10# models that
+        same recommendation. The edition test passes, so T2 does not apply.
+        Sections 2.2.4 and 4.11.3.1 name XPath. Naming it is not an XPath expression.
+        T4. Not an import. Not a subclass of an XPath node class.
+
+        XSLT 1.0. Non-normative. Cited edition: XSL Transformations (XSLT) Version 1.0,
+        16 November 1999. https://hiltonroscoe.com/ns/gufo/xslt30# models XSLT 3.0,
+        8 June 2017. T2. Not an import. An HTML template element is not an XSLT template.
+
+        ABNF. Cited edition: ABNF, IETF STD 68, undated std68.txt.
+        https://hiltonroscoe.com/ns/gufo/abnf# models RFC 5234, STD 68, January 2008.
+        T2. The undated STD link is not that dated RFC. Not an import.
+
+        BCP 47. Cited edition: Tags for Identifying Languages; Matching of Language Tags,
+        undated bcp47.txt. https://hiltonroscoe.com/ns/gufo/bcp47# models RFC 5646
+        (September 2009) and RFC 4647 (September 2006). T2. Not an import.
+        No second language-tag class is declared here.
+
+        Charmod. Non-normative. Cited edition: Character Model for the World Wide Web 1.0:
+        Fundamentals, undated http://www.w3.org/TR/charmod/.
+        https://hiltonroscoe.com/ns/gufo/charmod# models the Recommendation of
+        15 February 2005. T2. Not an import.
+
+        Encoding. Cited edition: Encoding, undated http://www.w3.org/TR/encoding/.
+        No ontology. T4. Section 2.2.2 uses that specification's decoder terms.
+        This module does not declare those terms.
+
+        RFC 3629. Cited edition: RFC 3629. https://hiltonroscoe.com/ns/gufo/utf8# models
+        RFC 3629, STD 63, November 2003. The edition test passes. The decoder in
+        section 2.2.2 is the Encoding specification's term, not a class of this ontology.
+        Naming RFC 3629 is not that decoder. T4. Not an import.
+
+        RFC 7303. Cited edition: RFC 7303. https://hiltonroscoe.com/ns/gufo/xmlmedia#
+        models RFC 7303, XML Media Types, July 2014. The edition test passes.
+        No owner axiom is false of a media type, and this specification does not
+        need a new media-type class. T5, same construct. A later module that names
+        text/html or application/xhtml+xml owl:imports that ontology and uses
+        xmlmedia:MediaType. This spine does not import it, and it does not declare
+        a media-type class.
+
+        Web IDL, ECMAScript 5.1, the HTTP/1.1 RFC set 7230 through 7235, and the
+        Unicode Standard at an undated versions address. No ontology on main. T4.
+        Not an import. No classes of those documents are declared here.
+        The remaining normative references are the same row. They are listed in
+        docs/clause-map.md and in ontology/references.ttl.
+        XDM, the function library, serialization, and the grove are not incorporated.
+        This spine does not import those IRIs.
+
+        Do not add a gufo:Kind of gufo:Object to give the spine a class.
+        Follow gufo-harness/docs/gufo-use-rules.md for the gUFO stereotype of each class.
+        Do not paste specification text.
+    """@en .
+
+html:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

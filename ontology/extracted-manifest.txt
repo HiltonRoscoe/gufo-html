@@ -1,0 +1,898 @@
+FILE references/CR-html-polyglot-20140717.html
+SECTIONS
+title		Polyglot Markup: A robust profile of the HTML5 vocabulary
+w3c-candidate-recommendation-17-july-2014	title	 W3C  Candidate Recommendation  17 July 2014 
+h2_abstract	title	Abstract
+h2_sotd	title	Status of This Document
+h2_toc	title	Table of Contents
+h2_conformance	title	 1.  Conformance
+h2_introduction	title	 2.  Introduction
+h3_scope	h2_introduction	 2.1  Scope
+h3_robust	h2_introduction	 2.2  Robustness
+h2_syntax	title	 3.  Syntax
+h3_principles	h2_syntax	 3.1  Principles
+h2_writing	title	 4.  Writing HTML documents
+h3_PI-and-xml	h2_writing	 4.1  Processing instructions and the XML declaration
+h3_character-encoding	h2_writing	 4.2  Specifying a document’s character encoding
+h3_doctype	h2_writing	 4.3  The DOCTYPE
+h3_namespaces	h2_writing	 4.4  Namespaces
+h4_element-level-namespaces	h3_namespaces	 4.4.1  Element-level namespaces
+h4_attribute-level-namespaces	h3_namespaces	 4.4.2  Attribute-level namespaces
+h3_elements	h2_writing	 4.5  Element syntax
+h4_required-elements	h3_elements	 4.5.1  Required elements and tags
+h5_minimal-polyglot-html-document	h4_required-elements	 4.5.1.1  A minimal HTML document
+h5_required-tags-exampls	h4_required-elements	 4.5.1.2  Required element examples
+h4_excluded-elements	h3_elements	 4.5.2  Excluded elements
+h4_case-sensitivity	h3_elements	 4.5.3  Case-sensitivity
+h5_element-names	h4_case-sensitivity	 4.5.3.1  Element names
+h5_attribute-names	h4_case-sensitivity	 4.5.3.2  Attribute names
+h5_attribute-values	h4_case-sensitivity	 4.5.3.3  Attribute values
+h3_contents-of-elements	h2_writing	 4.6  Element content
+h4_empty-elements	h3_contents-of-elements	 4.6.1  Void elements
+h4_raw-text-elements	h3_contents-of-elements	 4.6.2  Raw text elements ( script  and  style )
+h5_safe-text-content	h4_raw-text-elements	 4.6.2.1  Options for delivering safe text content
+h5_safe-CDATA-content	h4_raw-text-elements	 4.6.2.2  Safe CDATA content
+h6_CDATA-rules-raw-text	h5_safe-CDATA-content	 4.6.2.2.1  Safe rules for CDATA use
+h6_CDATA-comment-syntax-in-script	h5_safe-CDATA-content	 4.6.2.2.2  Comment syntax in  script 
+h4_escaped-raw-text-elements	h3_contents-of-elements	 4.6.3  Escapable raw text elements
+h4_foreign-elements	h3_contents-of-elements	 4.6.4  Foreign elements
+h4_normal-elements	h3_contents-of-elements	 4.6.5  Special elements
+h3_text	h2_writing	 4.7  Text
+h4_newlines-in-textarea-and-pre	h3_text	 4.7.1  Newlines in  textarea  and  pre  elements
+h3_attributes	h2_writing	 4.8  Attributes
+h4_disallowed-attributes	h3_attributes	 4.8.1  Disallowed attributes
+h4_language-attributes	h3_attributes	 4.8.2  Language attributes
+h4_attributes-with-special-considerations	h3_attributes	 4.8.3  Attributes with special considerations
+h5_id-attribute	h4_attributes-with-special-considerations	 4.8.3.1  The  id  attribute
+h3_named-entity-references	h2_writing	 4.9  Named entity references
+h3_comments	h2_writing	 4.10  Comments
+h3_scripting-and-styling-polyglot-markup	h2_writing	 4.11  Scripting and styling  polyglot markup 
+h4_javascript-and-document.write	h3_scripting-and-styling-polyglot-markup	 4.11.1  JavaScript:  innerHTML  vs  document.write()  
+h4_css-and-namespaced-attributes	h3_scripting-and-styling-polyglot-markup	 4.11.2  CSS: Attribute selectors that require a namespace prefix
+h2_example-document	title	 5.  Example document
+h2_acknowledgements	title	 A.  Acknowledgements
+h2_references	title	 B.  References
+h3_normative-references	h2_references	 B.1  Normative references
+h3_informative-references	h2_references	 B.2  Informative references
+PRODUCTIONS
+PROVISIONS
+h2_conformance	MUST	The key words MUST , MUST NOT , REQUIRED , SHOULD , SHOULD NOT , RECOMMENDED , MAY , and OPTIONAL in this specification are to be interpreted as described in [ RFC2119 ].
+h3_character-encoding	SHOULD	Documents served with an XML content type therefore do not need to use any of the HTML encoding declaration methods, although if the document might be interpreted as text/html it SHOULD do so.
+h3_doctype	SHOULD	Because XHTML requires a lower-case html element, Polyglot documents SHOULD use lower-case html for the element named in the DOCTYPE declaration.
+h4_empty-elements	MUST	All elements listed as void in the HTML specification or in an extension spec, MUST in polyglot markup have the syntactic form of an XML empty-element tag ( <foo/> ).
+h4_empty-elements	MUST NOT	Other elements MUST NOT use the XML empty-element tag syntax.
+h4_raw-text-elements	MUST	In polyglot markup , the contents of all elements listed as raw text elements in the HTML specification or in an extension spec, MUST conform to the extra requirements defined in this section.
+h4_language-attributes	SHOULD	The root element SHOULD always specify the language, or else HTML’s fallback language effect may step in and cause the language to vary depending on whether the document is consumed as XML (where the fallback language is not required to work) or consumed via file URI (where fallback language via external HTTP Content-Language would not work).
+h3_named-entity-references	SHOULD	Note that polyglot markup may use decimal values for escape characters (such as &#160; in the previous example); however, the Character Model for the World Wide Web recommends that content SHOULD use the hexadecimal form of character escapes rather than the decimal form when both are available.
+FILE references/REC-html5-20141028.html
+SECTIONS
+big-title		HTML5
+w3c-recommendation-28-october-2014	big-title	W3C Recommendation 28 October 2014
+abstract	big-title	Abstract
+status-of-this-document	big-title	Status of This document
+contents	big-title	Table of Contents
+introduction	big-title	 1  Introduction
+background	introduction	 1.1  Background
+audience	introduction	 1.2  Audience
+scope	introduction	 1.3  Scope
+history-0	introduction	 1.4  History
+design-notes	introduction	 1.5  Design notes
+serializability-of-script-execution	design-notes	 1.5.1  Serializability of script execution
+compliance-with-other-specifications	design-notes	 1.5.2  Compliance with other specifications
+extensibility	design-notes	 1.5.3  Extensibility
+html-vs-xhtml	introduction	 1.6  HTML vs XHTML
+structure-of-this-specification	introduction	 1.7  Structure of this specification
+how-to-read-this-specification	structure-of-this-specification	 1.7.1  How to read this specification
+typographic-conventions	structure-of-this-specification	 1.7.2  Typographic conventions
+fingerprint	introduction	 1.8  Privacy concerns
+a-quick-introduction-to-html	introduction	 1.9  A quick introduction to HTML
+writing-secure-applications-with-html	a-quick-introduction-to-html	 1.9.1  Writing secure applications with HTML
+common-pitfalls-to-avoid-when-using-the-scripting-apis	a-quick-introduction-to-html	 1.9.2  Common pitfalls to avoid when using the scripting APIs
+how-to-catch-mistakes-when-writing-html:-validators-and-conformance-checkers	a-quick-introduction-to-html	 1.9.3  How to catch mistakes when writing HTML: validators and conformance checkers
+conformance-requirements-for-authors	introduction	 1.10  Conformance requirements for authors
+presentational-markup	conformance-requirements-for-authors	 1.10.1  Presentational markup
+syntax-errors	conformance-requirements-for-authors	 1.10.2  Syntax errors
+restrictions-on-content-models-and-on-attribute-values	conformance-requirements-for-authors	 1.10.3  Restrictions on content models and on attribute values
+suggested-reading	introduction	 1.11  Suggested reading
+infrastructure	big-title	 2  Common infrastructure
+terminology	infrastructure	 2.1  Terminology
+resources	terminology	 2.1.1  Resources
+xml	terminology	 2.1.2  XML
+dom-trees	terminology	 2.1.3  DOM trees
+scripting-0	terminology	 2.1.4  Scripting
+plugins	terminology	 2.1.5  Plugins
+encoding-terminology	terminology	 2.1.6  Character encodings
+conformance-requirements	infrastructure	 2.2  Conformance requirements
+conformance-classes	conformance-requirements	 2.2.1  Conformance classes
+dependencies	conformance-requirements	 2.2.2  Dependencies
+extensibility-0	conformance-requirements	 2.2.3  Extensibility
+interactions-with-xpath-and-xslt	conformance-requirements	 2.2.4  Interactions with XPath and XSLT
+case-sensitivity-and-string-comparison	infrastructure	 2.3  Case-sensitivity and string comparison
+common-microsyntaxes	infrastructure	 2.4  Common microsyntaxes
+common-parser-idioms	common-microsyntaxes	 2.4.1  Common parser idioms
+boolean-attributes	common-microsyntaxes	 2.4.2  Boolean attributes
+keywords-and-enumerated-attributes	common-microsyntaxes	 2.4.3  Keywords and enumerated attributes
+numbers	common-microsyntaxes	 2.4.4  Numbers
+signed-integers	numbers	 2.4.4.1  Signed integers
+non-negative-integers	numbers	 2.4.4.2  Non-negative integers
+floating-point-numbers	numbers	 2.4.4.3  Floating-point numbers
+percentages-and-dimensions	numbers	 2.4.4.4  Percentages and lengths
+lists-of-integers	numbers	 2.4.4.5  Lists of integers
+lists-of-dimensions	numbers	 2.4.4.6  Lists of dimensions
+dates-and-times	common-microsyntaxes	 2.4.5  Dates and times
+months	dates-and-times	 2.4.5.1  Months
+dates	dates-and-times	 2.4.5.2  Dates
+yearless-dates	dates-and-times	 2.4.5.3  Yearless dates
+times	dates-and-times	 2.4.5.4  Times
+floating-dates-and-times	dates-and-times	 2.4.5.5  Floating dates and times
+time-zones	dates-and-times	 2.4.5.6  Time zones
+global-dates-and-times	dates-and-times	 2.4.5.7  Global dates and times
+weeks	dates-and-times	 2.4.5.8  Weeks
+durations	dates-and-times	 2.4.5.9  Durations
+vaguer-moments-in-time	dates-and-times	 2.4.5.10  Vaguer moments in time
+colors	common-microsyntaxes	 2.4.6  Colors
+space-separated-tokens	common-microsyntaxes	 2.4.7  Space-separated tokens
+comma-separated-tokens	common-microsyntaxes	 2.4.8  Comma-separated tokens
+syntax-references	common-microsyntaxes	 2.4.9  References
+mq	common-microsyntaxes	 2.4.10  Media queries
+urls	infrastructure	 2.5  URLs
+terminology-0	urls	 2.5.1  Terminology
+resolving-urls	urls	 2.5.2  Resolving URLs
+dynamic-changes-to-base-urls	urls	 2.5.3  Dynamic changes to base URLs
+fetching-resources	infrastructure	 2.6  Fetching resources
+terminology-1	fetching-resources	 2.6.1  Terminology
+processing-model	fetching-resources	 2.6.2  Processing model
+encrypted-http-and-related-security-concerns	fetching-resources	 2.6.3  Encrypted HTTP and related security concerns
+content-type-sniffing	fetching-resources	 2.6.4  Determining the type of a resource
+extracting-character-encodings-from-meta-elements	fetching-resources	 2.6.5  Extracting character encodings from   meta   elements
+cors-settings-attributes	fetching-resources	 2.6.6  CORS settings attributes
+cors-enabled-fetch	fetching-resources	 2.6.7  CORS-enabled fetch
+common-dom-interfaces	infrastructure	 2.7  Common DOM interfaces
+reflecting-content-attributes-in-idl-attributes	common-dom-interfaces	 2.7.1  Reflecting content attributes in IDL attributes
+collections	common-dom-interfaces	 2.7.2  Collections
+htmlallcollection	collections	 2.7.2.1  HTMLAllCollection
+htmlformcontrolscollection	collections	 2.7.2.2  HTMLFormControlsCollection
+htmloptionscollection	collections	 2.7.2.3  HTMLOptionsCollection
+domstringmap	common-dom-interfaces	 2.7.3  DOMStringMap
+transferable-objects	common-dom-interfaces	 2.7.4  Transferable objects
+safe-passing-of-structured-data	common-dom-interfaces	 2.7.5  Safe passing of structured data
+callbacks	common-dom-interfaces	 2.7.6  Callbacks
+garbage-collection	common-dom-interfaces	 2.7.7  Garbage collection
+namespaces	infrastructure	 2.8  Namespaces
+dom	big-title	 3  Semantics, structure, and APIs of HTML documents
+documents	dom	 3.1  Documents
+the-document-object	documents	 3.1.1  The   Document   object
+resource-metadata-management	documents	 3.1.2   Resource metadata management 
+dom-tree-accessors	documents	 3.1.3   DOM tree accessors 
+elements	dom	 3.2  Elements
+semantics-0	elements	 3.2.1  Semantics
+elements-in-the-dom	elements	 3.2.2  Elements in the DOM
+element-definitions	elements	 3.2.3  Element definitions
+attributes	element-definitions	 3.2.3.1  Attributes
+content-models	elements	 3.2.4   Content models 
+kinds-of-content	content-models	 3.2.4.1  Kinds of content
+metadata-content	kinds-of-content	 3.2.4.1.1  Metadata content
+flow-content	kinds-of-content	 3.2.4.1.2  Flow content
+sectioning-content	kinds-of-content	 3.2.4.1.3  Sectioning content
+heading-content	kinds-of-content	 3.2.4.1.4  Heading content
+phrasing-content	kinds-of-content	 3.2.4.1.5  Phrasing content
+embedded-content	kinds-of-content	 3.2.4.1.6  Embedded content
+interactive-content	kinds-of-content	 3.2.4.1.7  Interactive content
+palpable-content	kinds-of-content	 3.2.4.1.8  Palpable content
+script-supporting-elements	kinds-of-content	 3.2.4.1.9  Script-supporting elements
+transparent-content-models	content-models	 3.2.4.2  Transparent content models
+paragraphs	content-models	 3.2.4.3  Paragraphs
+global-attributes	elements	 3.2.5   Global attributes 
+the-id-attribute	global-attributes	 3.2.5.1  The   id   attribute
+the-title-attribute	global-attributes	 3.2.5.2  The   title   attribute
+the-lang-and-xml:lang-attributes	global-attributes	 3.2.5.3  The   lang   and   xml:lang   attributes
+the-translate-attribute	global-attributes	 3.2.5.4  The   translate   attribute
+the-xml:base-attribute-(xml-only)	global-attributes	 3.2.5.5  The   xml:base   attribute (XML only)
+the-dir-attribute	global-attributes	 3.2.5.6  The   dir   attribute
+classes	global-attributes	 3.2.5.7  The   class   attribute
+the-style-attribute	global-attributes	 3.2.5.8  The   style   attribute
+embedding-custom-non-visible-data-with-the-data-*-attributes	global-attributes	 3.2.5.9   Embedding custom non-visible data  with the   data-*   attributes
+requirements-relating-to-the-bidirectional-algorithm	elements	 3.2.6  Requirements relating to the bidirectional algorithm
+authoring-conformance-criteria-for-bidirectional-algorithm-formatting-characters	requirements-relating-to-the-bidirectional-algorithm	 3.2.6.1  Authoring conformance criteria for bidirectional-algorithm formatting characters
+user-agent-conformance-criteria	requirements-relating-to-the-bidirectional-algorithm	 3.2.6.2  User agent conformance criteria
+wai-aria	elements	 3.2.7   WAI-ARIA 
+aria-role-attribute	wai-aria	 3.2.7.1  ARIA Role Attribute
+state-and-property-attributes	wai-aria	 3.2.7.2  State and Property Attributes
+sec-strong-native-semantics	wai-aria	 3.2.7.3  Strong Native Semantics
+sec-implicit-aria-semantics	wai-aria	 3.2.7.4  Implicit ARIA Semantics
+allowed-aria-roles,-states-and-properties	wai-aria	 3.2.7.5  Allowed ARIA roles, states and properties
+semantics	big-title	 4  The elements of HTML
+the-root-element	semantics	 4.1  The root element
+the-html-element	the-root-element	 4.1.1  The   html   element
+document-metadata	semantics	 4.2  Document metadata
+the-head-element	document-metadata	 4.2.1  The   head   element
+the-title-element	document-metadata	 4.2.2  The   title   element
+the-base-element	document-metadata	 4.2.3  The   base   element
+the-link-element	document-metadata	 4.2.4  The   link   element
+the-meta-element	document-metadata	 4.2.5  The   meta   element
+standard-metadata-names	the-meta-element	 4.2.5.1  Standard metadata names
+other-metadata-names	the-meta-element	 4.2.5.2  Other metadata names
+pragma-directives	the-meta-element	 4.2.5.3  Pragma directives
+other-pragma-directives	the-meta-element	 4.2.5.4  Other pragma directives
+charset	the-meta-element	 4.2.5.5  Specifying the document's character encoding
+the-style-element	document-metadata	 4.2.6  The   style   element
+styling	document-metadata	 4.2.7   Styling 
+sections	semantics	 4.3  Sections
+the-body-element	sections	 4.3.1  The   body   element
+the-article-element	sections	 4.3.2  The   article   element
+the-section-element	sections	 4.3.3  The   section   element
+the-nav-element	sections	 4.3.4  The   nav   element
+the-aside-element	sections	 4.3.5  The   aside   element
+the-h1,-h2,-h3,-h4,-h5,-and-h6-elements	sections	 4.3.6  The   h1  ,   h2  ,   h3  ,   h4  ,   h5  , and     h6   elements
+the-header-element	sections	 4.3.7  The   header   element
+the-footer-element	sections	 4.3.8  The   footer   element
+the-address-element	sections	 4.3.9  The   address   element
+headings-and-sections	sections	 4.3.10   Headings and sections 
+outlines	headings-and-sections	 4.3.10.1  Creating an outline
+sample-outlines	headings-and-sections	 4.3.10.2  Sample outlines
+usage-summary-0	sections	 4.3.11  Usage summary
+article-or-section?	usage-summary-0	 4.3.11.1  Article or section?
+grouping-content	semantics	 4.4  Grouping content
+the-p-element	grouping-content	 4.4.1  The   p   element
+the-hr-element	grouping-content	 4.4.2  The   hr   element
+the-pre-element	grouping-content	 4.4.3  The   pre   element
+the-blockquote-element	grouping-content	 4.4.4  The   blockquote   element
+the-ol-element	grouping-content	 4.4.5  The   ol   element
+the-ul-element	grouping-content	 4.4.6  The   ul   element
+the-li-element	grouping-content	 4.4.7  The   li   element
+the-dl-element	grouping-content	 4.4.8  The   dl   element
+the-dt-element	grouping-content	 4.4.9  The   dt   element
+the-dd-element	grouping-content	 4.4.10  The   dd   element
+the-figure-element	grouping-content	 4.4.11  The   figure   element
+the-figcaption-element	grouping-content	 4.4.12  The   figcaption   element
+the-div-element	grouping-content	 4.4.13  The   div   element
+the-main-element	grouping-content	 4.4.14  The   main   element
+text-level-semantics	semantics	 4.5  Text-level semantics
+the-a-element	text-level-semantics	 4.5.1  The   a   element
+the-em-element	text-level-semantics	 4.5.2  The   em   element
+the-strong-element	text-level-semantics	 4.5.3  The   strong   element
+the-small-element	text-level-semantics	 4.5.4  The   small   element
+the-s-element	text-level-semantics	 4.5.5  The   s   element
+the-cite-element	text-level-semantics	 4.5.6  The   cite   element
+the-q-element	text-level-semantics	 4.5.7  The   q   element
+the-dfn-element	text-level-semantics	 4.5.8  The   dfn   element
+the-abbr-element	text-level-semantics	 4.5.9  The   abbr   element
+the-data-element	text-level-semantics	 4.5.10  The   data   element
+the-time-element	text-level-semantics	 4.5.11  The   time   element
+the-code-element	text-level-semantics	 4.5.12  The   code   element
+the-var-element	text-level-semantics	 4.5.13  The   var   element
+the-samp-element	text-level-semantics	 4.5.14  The   samp   element
+the-kbd-element	text-level-semantics	 4.5.15  The   kbd   element
+the-sub-and-sup-elements	text-level-semantics	 4.5.16  The   sub   and   sup   elements
+the-i-element	text-level-semantics	 4.5.17  The   i   element
+the-b-element	text-level-semantics	 4.5.18  The   b   element
+the-u-element	text-level-semantics	 4.5.19  The   u   element
+the-mark-element	text-level-semantics	 4.5.20  The   mark   element
+the-ruby-element	text-level-semantics	 4.5.21  The   ruby   element
+the-rb-element	text-level-semantics	 4.5.22  The   rb   element
+the-rt-element	text-level-semantics	 4.5.23  The   rt   element
+the-rtc-element	text-level-semantics	 4.5.24  The   rtc   element
+the-rp-element	text-level-semantics	 4.5.25  The   rp   element
+the-bdi-element	text-level-semantics	 4.5.26  The   bdi   element
+the-bdo-element	text-level-semantics	 4.5.27  The   bdo   element
+the-span-element	text-level-semantics	 4.5.28  The   span   element
+the-br-element	text-level-semantics	 4.5.29  The   br   element
+the-wbr-element	text-level-semantics	 4.5.30  The   wbr   element
+usage-summary	text-level-semantics	 4.5.31  Usage summary
+edits	semantics	 4.6  Edits
+the-ins-element	edits	 4.6.1  The   ins   element
+the-del-element	edits	 4.6.2  The   del   element
+attributes-common-to-ins-and-del-elements	edits	 4.6.3  Attributes common to   ins   and   del   elements
+edits-and-paragraphs	edits	 4.6.4  Edits and paragraphs
+edits-and-lists	edits	 4.6.5  Edits and lists
+edits-and-tables	edits	 4.6.6  Edits and tables
+embedded-content-0	semantics	 4.7  Embedded content
+the-img-element	embedded-content-0	 4.7.1  The   img   element
+alt	the-img-element	 4.7.1.1  Requirements for providing text to act as an alternative for images
+examples-of-scenarios-where-users-benefit-from-text-alternatives-for-images	alt	 4.7.1.1.1  Examples of scenarios where users benefit from text alternatives for images
+general-guidelines	alt	 4.7.1.1.2  General guidelines
+a-link-or-button-containing-nothing-but-an-image	alt	 4.7.1.1.3  A link or button containing nothing but an image
+graphical-representations:-charts,-diagrams,-graphs,-maps,-illustrations	alt	 4.7.1.1.4  Graphical Representations: Charts, diagrams, graphs, maps, illustrations
+images-of-text	alt	 4.7.1.1.5  Images of text
+images-that-include-text	alt	 4.7.1.1.6  Images that include text
+images-that-enhance-the-themes-or-subject-matter-of-the-page-content	alt	 4.7.1.1.7  Images that enhance the themes or subject matter of the page content
+a-graphical-representation-of-some-of-the-surrounding-text	alt	 4.7.1.1.8  A graphical representation of some of the surrounding text
+a-purely-decorative-image-that-doesn	alt	 4.7.1.1.9  A purely decorative image that doesn't add any information
+inline	alt	 4.7.1.1.10  Inline images
+a-group-of-images-that-form-a-single-larger-picture-with-no-links	alt	 4.7.1.1.11  A group of images that form a single larger picture with no links
+image-maps-0	alt	 4.7.1.1.12  Image maps
+a-group-of-images-that-form-a-single-larger-picture-with-links	alt	 4.7.1.1.13  A group of images that form a single larger picture with links
+images-of-pictures	alt	 4.7.1.1.14  Images of Pictures
+webcam-images	alt	 4.7.1.1.15  Webcam images
+when-a-text-alternative-is-not-available-at-the-time-of-publication	alt	 4.7.1.1.16  When a text alternative is not available at the time of publication
+an-image-not-intended-for-the-user	alt	 4.7.1.1.17  An image not intended for the user
+icon-images	alt	 4.7.1.1.18  Icon Images
+logos,-insignia,-flags,-or-emblems	alt	 4.7.1.1.19  Logos, insignia, flags, or emblems
+captcha-images	alt	 4.7.1.1.20  CAPTCHA Images
+guidance-for-markup-generators	alt	 4.7.1.1.21  Guidance for markup generators
+guidance-for-conformance-checkers	alt	 4.7.1.1.22  Guidance for conformance checkers
+the-iframe-element	embedded-content-0	 4.7.2  The   iframe   element
+the-embed-element	embedded-content-0	 4.7.3  The   embed   element
+the-object-element	embedded-content-0	 4.7.4  The   object   element
+the-param-element	embedded-content-0	 4.7.5  The   param   element
+the-video-element	embedded-content-0	 4.7.6  The   video   element
+dom-video-poster	the-video-element	Video and audio codecs for  video  elements
+the-audio-element	embedded-content-0	 4.7.7  The   audio   element
+dom-audio	the-audio-element	Audio codecs for  audio  elements
+the-source-element	embedded-content-0	 4.7.8  The   source   element
+the-track-element	embedded-content-0	 4.7.9  The   track   element
+media-elements	embedded-content-0	 4.7.10  Media elements
+error-codes	media-elements	 4.7.10.1  Error codes
+location-of-the-media-resource	media-elements	 4.7.10.2  Location of the media resource
+mime-types	media-elements	 4.7.10.3  MIME types
+network-states	media-elements	 4.7.10.4  Network states
+loading-the-media-resource	media-elements	 4.7.10.5  Loading the media resource
+offsets-into-the-media-resource	media-elements	 4.7.10.6  Offsets into the media resource
+ready-states	media-elements	 4.7.10.7  Ready states
+playing-the-media-resource	media-elements	 4.7.10.8  Playing the media resource
+seeking	media-elements	 4.7.10.9  Seeking
+media-resources-with-multiple-media-tracks	media-elements	 4.7.10.10  Media resources with multiple media tracks
+audiotracklist-and-videotracklist-objects	media-resources-with-multiple-media-tracks	 4.7.10.10.1    AudioTrackList   and   VideoTrackList   objects
+selecting-specific-audio-and-video-tracks-declaratively	media-resources-with-multiple-media-tracks	 4.7.10.10.2  Selecting specific audio and video tracks declaratively
+synchronising-multiple-media-elements	media-elements	 4.7.10.11  Synchronising multiple media elements
+introduction-0	synchronising-multiple-media-elements	 4.7.10.11.1  Introduction
+media-controllers	synchronising-multiple-media-elements	 4.7.10.11.2  Media controllers
+assigning-a-media-controller-declaratively	synchronising-multiple-media-elements	 4.7.10.11.3  Assigning a media controller declaratively
+dom-media-mediagroup	synchronising-multiple-media-elements	Ducking
+timed-text-tracks	media-elements	 4.7.10.12  Timed text tracks
+text-track-model	timed-text-tracks	 4.7.10.12.1  Text track model
+sourcing-in-band-text-tracks	timed-text-tracks	 4.7.10.12.2  Sourcing in-band text tracks
+sourcing-out-of-band-text-tracks	timed-text-tracks	 4.7.10.12.3  Sourcing out-of-band text tracks
+guidelines-for-exposing-cues-in-various-formats-as-text-track-cues	timed-text-tracks	 4.7.10.12.4   Guidelines for exposing cues  in various formats as  text track cues 
+text-track-api	timed-text-tracks	 4.7.10.12.5  Text track API
+text-tracks-describing-chapters	timed-text-tracks	 4.7.10.12.6  Text tracks describing chapters
+cue-events	timed-text-tracks	 4.7.10.12.7  Event definitions
+user-interface	media-elements	 4.7.10.13  User interface
+time-ranges	media-elements	 4.7.10.14  Time ranges
+event-definitions	media-elements	 4.7.10.15  Event definitions
+mediaevents	media-elements	 4.7.10.16  Event summary
+security-and-privacy-considerations	media-elements	 4.7.10.17  Security and privacy considerations
+best-practices-for-authors-using-media-elements	media-elements	 4.7.10.18  Best practices for authors using media elements
+best-practices-for-implementors-of-media-elements	media-elements	 4.7.10.19  Best practices for implementors of media elements
+the-map-element	embedded-content-0	 4.7.11  The   map   element
+the-area-element	embedded-content-0	 4.7.12  The   area   element
+image-maps	embedded-content-0	 4.7.13  Image maps
+authoring	image-maps	 4.7.13.1  Authoring
+processing-model-0	image-maps	 4.7.13.2  Processing model
+mathml	embedded-content-0	 4.7.14  MathML
+svg	embedded-content-0	 4.7.15  SVG
+dimension-attributes	embedded-content-0	 4.7.16   Dimension attributes 
+links	semantics	 4.8  Links
+links-created-by-a-and-area-elements	links	 4.8.1  Links created by   a   and   area   elements
+following-hyperlinks-0	links	 4.8.2  Following hyperlinks
+downloading-resources	links	 4.8.3  Downloading resources
+linkTypes	links	 4.8.4  Link types
+rel-alternate	linkTypes	 4.8.4.1  Link type "  alternate  "
+link-type-author	linkTypes	 4.8.4.2  Link type "  author  "
+link-type-bookmark	linkTypes	 4.8.4.3  Link type "  bookmark  "
+c	linkTypes	Link type "  contact  "
+link-type-external	linkTypes	Link type "  external  "
+link-type-help	linkTypes	 4.8.4.4  Link type "  help  "
+rel-icon	linkTypes	 4.8.4.5  Link type "  icon  "
+link-type-license	linkTypes	 4.8.4.6  Link type "  license  "
+link-type-nofollow	linkTypes	 4.8.4.7  Link type "  nofollow  "
+link-type-noreferrer	linkTypes	 4.8.4.8  Link type "  noreferrer  "
+link-type-prefetch	linkTypes	 4.8.4.9  Link type "  prefetch  "
+link-type-search	linkTypes	 4.8.4.10  Link type "  search  "
+link-type-sidebar	linkTypes	Link type "  sidebar  "
+link-type-stylesheet	linkTypes	 4.8.4.11  Link type "  stylesheet  "
+link-type-tag	linkTypes	 4.8.4.12  Link type "  tag  "
+sequential-link-types	linkTypes	 4.8.4.13  Sequential link types
+link-type-next	sequential-link-types	 4.8.4.13.1  Link type "  next  "
+link-type-prev	sequential-link-types	 4.8.4.13.2  Link type "  prev  "
+other-link-types	linkTypes	 4.8.4.14  Other link types
+tabular-data	semantics	 4.9  Tabular data
+the-table-element	tabular-data	 4.9.1  The   table   element
+table-descriptions-techniques	the-table-element	 4.9.1.1  Techniques for describing tables
+table-layout-techniques	the-table-element	 4.9.1.2  Techniques for table design
+the-caption-element	tabular-data	 4.9.2  The   caption   element
+the-colgroup-element	tabular-data	 4.9.3  The   colgroup   element
+the-col-element	tabular-data	 4.9.4  The   col   element
+the-tbody-element	tabular-data	 4.9.5  The   tbody   element
+the-thead-element	tabular-data	 4.9.6  The   thead   element
+the-tfoot-element	tabular-data	 4.9.7  The   tfoot   element
+the-tr-element	tabular-data	 4.9.8  The   tr   element
+the-td-element	tabular-data	 4.9.9  The   td   element
+the-th-element	tabular-data	 4.9.10  The   th   element
+attributes-common-to-td-and-th-elements	tabular-data	 4.9.11  Attributes common to   td   and   th   elements
+processing-model-1	tabular-data	 4.9.12  Processing model
+forming-a-table	processing-model-1	 4.9.12.1  Forming a table
+header-and-data-cell-semantics	processing-model-1	 4.9.12.2  Forming relationships between data cells and header cells
+forms	semantics	 4.10  Forms
+introduction-1	forms	 4.10.1  Introduction
+writing-a-form	introduction-1	 4.10.1.1  Writing a form's user interface
+implementing-the-server-side-processing-for-a-form	introduction-1	 4.10.1.2  Implementing the server-side processing for a form
+configuring-a-form-to-communicate-with-a-server	introduction-1	 4.10.1.3  Configuring a form to communicate with a server
+client-side-form-validation	introduction-1	 4.10.1.4  Client-side form validation
+input-author-notes	introduction-1	 4.10.1.5  Date, time, and number formats
+categories	forms	 4.10.2  Categories
+the-form-element	forms	 4.10.3  The   form   element
+the-label-element	forms	 4.10.4  The   label   element
+the-input-element	forms	 4.10.5  The   input   element
+states-of-the-type-attribute	the-input-element	 4.10.5.1  States of the   type   attribute
+hidden-state-(type=hidden)	states-of-the-type-attribute	 4.10.5.1.1   Hidden  state ( type=hidden )
+text-(type=text)-state-and-search-state-(type=search)	states-of-the-type-attribute	 4.10.5.1.2   Text  ( type=text ) state and  Search  state ( type=search )
+telephone-state-(type=tel)	states-of-the-type-attribute	 4.10.5.1.3   Telephone  state ( type=tel )
+url-state-(type=url)	states-of-the-type-attribute	 4.10.5.1.4   URL  state ( type=url )
+e-mail-state-(type=email)	states-of-the-type-attribute	 4.10.5.1.5   E-mail  state ( type=email )
+password-state-(type=password)	states-of-the-type-attribute	 4.10.5.1.6   Password  state ( type=password )
+date-state-(type=date)	states-of-the-type-attribute	 4.10.5.1.7   Date  state ( type=date )
+time-state-(type=time)	states-of-the-type-attribute	 4.10.5.1.8   Time  state ( type=time )
+number-state-(type=number)	states-of-the-type-attribute	 4.10.5.1.9   Number  state ( type=number )
+range-state-(type=range)	states-of-the-type-attribute	 4.10.5.1.10   Range  state ( type=range )
+color-state-(type=color)	states-of-the-type-attribute	 4.10.5.1.11   Color  state ( type=color )
+checkbox-state-(type=checkbox)	states-of-the-type-attribute	 4.10.5.1.12   Checkbox  state ( type=checkbox )
+radio-button-state-(type=radio)	states-of-the-type-attribute	 4.10.5.1.13   Radio Button  state ( type=radio )
+file-upload-state-(type=file)	states-of-the-type-attribute	 4.10.5.1.14   File Upload  state ( type=file )
+submit-button-state-(type=submit)	states-of-the-type-attribute	 4.10.5.1.15   Submit Button  state ( type=submit )
+image-button-state-(type=image)	states-of-the-type-attribute	 4.10.5.1.16   Image Button  state ( type=image )
+reset-button-state-(type=reset)	states-of-the-type-attribute	 4.10.5.1.17   Reset Button  state ( type=reset )
+button-state-(type=button)	states-of-the-type-attribute	 4.10.5.1.18   Button  state ( type=button )
+input-impl-notes	the-input-element	 4.10.5.2  Implemention notes regarding localization of form controls
+common-input-element-attributes	the-input-element	 4.10.5.3  Common   input   element attributes
+the-maxlength-and-minlength-attributes	common-input-element-attributes	 4.10.5.3.1  The   maxlength   and   minlength   attributes
+the-size-attribute	common-input-element-attributes	 4.10.5.3.2  The   size   attribute
+the-readonly-attribute	common-input-element-attributes	 4.10.5.3.3  The   readonly   attribute
+the-required-attribute	common-input-element-attributes	 4.10.5.3.4  The   required   attribute
+the-multiple-attribute	common-input-element-attributes	 4.10.5.3.5  The   multiple   attribute
+the-pattern-attribute	common-input-element-attributes	 4.10.5.3.6  The   pattern   attribute
+the-min-and-max-attributes	common-input-element-attributes	 4.10.5.3.7  The   min   and   max   attributes
+the-step-attribute	common-input-element-attributes	 4.10.5.3.8  The   step   attribute
+the-list-attribute	common-input-element-attributes	 4.10.5.3.9  The   list   attribute
+the-placeholder-attribute	common-input-element-attributes	 4.10.5.3.10  The   placeholder   attribute
+common-input-element-apis	the-input-element	 4.10.5.4  Common   input   element APIs
+common-input-element-events	the-input-element	 4.10.5.5  Common event behaviors
+the-button-element	forms	 4.10.6  The   button   element
+the-select-element	forms	 4.10.7  The   select   element
+the-datalist-element	forms	 4.10.8  The   datalist   element
+the-optgroup-element	forms	 4.10.9  The   optgroup   element
+the-option-element	forms	 4.10.10  The   option   element
+the-textarea-element	forms	 4.10.11  The   textarea   element
+the-keygen-element	forms	 4.10.12  The   keygen   element
+the-output-element	forms	 4.10.13  The   output   element
+the-progress-element	forms	 4.10.14  The   progress   element
+the-meter-element	forms	 4.10.15  The   meter   element
+the-fieldset-element	forms	 4.10.16  The   fieldset   element
+the-legend-element	forms	 4.10.17  The   legend   element
+form-control-infrastructure	forms	 4.10.18  Form control infrastructure
+a-form-control	form-control-infrastructure	 4.10.18.1  A form control's value
+mutability	form-control-infrastructure	 4.10.18.2  Mutability
+association-of-controls-and-forms	form-control-infrastructure	 4.10.18.3  Association of controls and forms
+attributes-common-to-form-controls	forms	 4.10.19   Attributes common to form controls 
+naming-form-controls:-the-name-attribute	attributes-common-to-form-controls	 4.10.19.1  Naming form controls: the   name   attribute
+submitting-element-directionality:-the-dirname-attribute	attributes-common-to-form-controls	 4.10.19.2  Submitting element directionality: the   dirname   attribute
+limiting-user-input-length:-the-maxlength-attribute	attributes-common-to-form-controls	 4.10.19.3  Limiting user input length: the   maxlength   attribute
+setting-minimum-input-length-requirements:-the-minlength-attribute	attributes-common-to-form-controls	 4.10.19.4  Setting minimum input length requirements: the   minlength   attribute
+enabling-and-disabling-form-controls:-the-disabled-attribute	attributes-common-to-form-controls	 4.10.19.5  Enabling and disabling form controls: the   disabled   attribute
+form-submission	attributes-common-to-form-controls	 4.10.19.6  Form submission
+autofocusing-a-form-control:-the-autofocus-attribute	attributes-common-to-form-controls	 4.10.19.7  Autofocusing a form control: the   autofocus   attribute
+autofilling-form-controls:-the-autocomplete-attribute	attributes-common-to-form-controls	 4.10.19.8  Autofilling form controls: the   autocomplete   attribute
+textFieldSelection	forms	 4.10.20  APIs for the text field selections
+constraints	forms	 4.10.21  Constraints
+definitions	constraints	 4.10.21.1  Definitions
+constraint-validation	constraints	 4.10.21.2  Constraint validation
+the-constraint-validation-api	constraints	 4.10.21.3  The  constraint validation API 
+security-forms	constraints	 4.10.21.4  Security
+form-submission-0	forms	 4.10.22   Form submission 
+introduction-2	form-submission-0	 4.10.22.1  Introduction
+implicit-submission	form-submission-0	 4.10.22.2  Implicit submission
+form-submission-algorithm	form-submission-0	 4.10.22.3  Form submission algorithm
+constructing-form-data-set	form-submission-0	 4.10.22.4  Constructing the form data set
+selecting-a-form-submission-encoding	form-submission-0	 4.10.22.5  Selecting a form submission encoding
+url-encoded-form-data	form-submission-0	 4.10.22.6  URL-encoded form data
+multipart-form-data	form-submission-0	 4.10.22.7  Multipart form data
+plain-text-form-data	form-submission-0	 4.10.22.8  Plain text form data
+resetting-a-form	forms	 4.10.23  Resetting a form
+scripting-1	semantics	 4.11  Scripting
+the-script-element	scripting-1	 4.11.1  The   script   element
+scriptingLanguages	the-script-element	 4.11.1.1  Scripting languages
+restrictions-for-contents-of-script-elements	the-script-element	 4.11.1.2   Restrictions for contents of  script  elements 
+inline-documentation-for-external-scripts	the-script-element	 4.11.1.3   Inline documentation for external scripts 
+scriptTagXSLT	the-script-element	 4.11.1.4  Interaction of   script   elements and XSLT
+the-noscript-element	scripting-1	 4.11.2  The   noscript   element
+the-template-element	scripting-1	 4.11.3  The   template   element
+template-XSLT-XPath	the-template-element	 4.11.3.1  Interaction of   template   elements with XSLT and XPath
+the-canvas-element	scripting-1	 4.11.4  The   canvas   element
+color-spaces-and-color-correction	the-canvas-element	 4.11.4.1  Color spaces and color correction
+serializing-bitmaps-to-a-file	the-canvas-element	 4.11.4.2  Serializing bitmaps to a file
+security-with-canvas-elements	the-canvas-element	 4.11.4.3  Security with   canvas   elements
+common-idioms	semantics	 4.12  Common idioms without dedicated elements
+sub-head	common-idioms	 4.12.1  Subheadings, subtitles, alternative titles and taglines
+rel-up	common-idioms	 4.12.2  Bread crumb navigation
+tag-clouds	common-idioms	 4.12.3  Tag clouds
+conversations	common-idioms	 4.12.4  Conversations
+footnotes	common-idioms	 4.12.5  Footnotes
+disabled-elements	semantics	 4.13  Disabled elements
+selectors	semantics	 4.14  Matching HTML elements using selectors
+case-sensitivity	selectors	 4.14.1  Case-sensitivity
+pseudo-classes	selectors	 4.14.2  Pseudo-classes
+browsers	big-title	 5  Loading Web pages
+windows	browsers	 5.1  Browsing contexts
+nested-browsing-contexts	windows	 5.1.1  Nested browsing contexts
+navigating-nested-browsing-contexts-in-the-dom	nested-browsing-contexts	 5.1.1.1  Navigating nested browsing contexts in the DOM
+auxiliary-browsing-contexts	windows	 5.1.2  Auxiliary browsing contexts
+navigating-auxiliary-browsing-contexts-in-the-dom	auxiliary-browsing-contexts	 5.1.2.1  Navigating auxiliary browsing contexts in the DOM
+secondary-browsing-contexts	windows	 5.1.3  Secondary browsing contexts
+security-nav	windows	 5.1.4  Security
+groupings-of-browsing-contexts	windows	 5.1.5  Groupings of browsing contexts
+browsing-context-names	windows	 5.1.6  Browsing context names
+the-window-object	browsers	 5.2  The   Window   object
+security-window	the-window-object	 5.2.1  Security
+apis-for-creating-and-navigating-browsing-contexts-by-name	the-window-object	 5.2.2  APIs for creating and navigating browsing contexts by name
+accessing-other-browsing-contexts	the-window-object	 5.2.3  Accessing other browsing contexts
+named-access-on-the-window-object	the-window-object	 5.2.4  Named access on the   Window   object
+garbage-collection-and-browsing-contexts	the-window-object	 5.2.5  Garbage collection and browsing contexts
+closing-browsing-contexts	the-window-object	 5.2.6  Closing browsing contexts
+browser-interface-elements	the-window-object	 5.2.7  Browser interface elements
+the-windowproxy-object	the-window-object	 5.2.8  The   WindowProxy   object
+origin	browsers	 5.3  Origin
+relaxing-the-same-origin-restriction	origin	 5.3.1  Relaxing the same-origin restriction
+sandboxing	browsers	 5.4  Sandboxing
+history	browsers	 5.5  Session history and navigation
+the-session-history-of-browsing-contexts	history	 5.5.1  The session history of browsing contexts
+the-history-interface	history	 5.5.2  The   History   interface
+the-location-interface	history	 5.5.3  The   Location   interface
+security-location	the-location-interface	 5.5.3.1  Security
+history-notes	history	 5.5.4  Implementation notes for session history
+browsing-the-web	browsers	 5.6  Browsing the Web
+navigating-across-documents	browsing-the-web	 5.6.1  Navigating across documents
+read-html	browsing-the-web	 5.6.2   Page load processing model for HTML files 
+read-xml	browsing-the-web	 5.6.3   Page load processing model for XML files 
+read-text	browsing-the-web	 5.6.4   Page load processing model for text files 
+read-multipart-x-mixed-replace	browsing-the-web	 5.6.5   Page load processing model for  multipart/x-mixed-replace  resources 
+read-media	browsing-the-web	 5.6.6   Page load processing model for media 
+read-plugin	browsing-the-web	 5.6.7   Page load processing model for content that uses plugins 
+read-ua-inline	browsing-the-web	 5.6.8   Page load processing model for inline   content that doesn't have a DOM 
+scroll-to-fragid	browsing-the-web	 5.6.9   Navigating to a fragment identifier 
+history-traversal	browsing-the-web	 5.6.10  History traversal
+event-definitions-0	history-traversal	 5.6.10.1  Event definitions
+unloading-documents	browsing-the-web	 5.6.11  Unloading documents
+event-definition	unloading-documents	 5.6.11.1  Event definition
+aborting-a-document-load	browsing-the-web	 5.6.12  Aborting a document load
+offline	browsers	 5.7  Offline Web applications
+introduction-3	offline	 5.7.1  Introduction
+supporting-offline-caching-for-legacy-applications	introduction-3	 5.7.1.1  Supporting offline caching for legacy applications
+appcacheevents	introduction-3	 5.7.1.2  Event summary
+appcache	offline	 5.7.2  Application caches
+manifests	offline	 5.7.3  The cache manifest syntax
+some-sample-manifests	manifests	 5.7.3.1  Some sample manifests
+writing-cache-manifests	manifests	 5.7.3.2  Writing cache manifests
+parsing-cache-manifests	manifests	 5.7.3.3  Parsing cache manifests
+downloading-or-updating-an-application-cache	offline	 5.7.4  Downloading or updating an application cache
+the-application-cache-selection-algorithm	offline	 5.7.5  The application cache selection algorithm
+changesToNetworkingModel	offline	 5.7.6  Changes to the networking model
+expiring-application-caches	offline	 5.7.7  Expiring application caches
+disk-space	offline	 5.7.8  Disk space
+application-cache-api	offline	 5.7.9  Application cache API
+browser-state	offline	 5.7.10  Browser state
+webappapis	big-title	 6  Web application APIs
+scripting	webappapis	 6.1  Scripting
+introduction-4	scripting	 6.1.1  Introduction
+enabling-and-disabling-scripting	scripting	 6.1.2  Enabling and disabling scripting
+processing-model-2	scripting	 6.1.3  Processing model
+definitions-0	processing-model-2	 6.1.3.1  Definitions
+script-settings-for-browsing-contexts	processing-model-2	 6.1.3.2  Script settings for browsing contexts
+calling-scripts	processing-model-2	 6.1.3.3  Calling scripts
+creating-scripts	processing-model-2	 6.1.3.4  Creating scripts
+killing-scripts	processing-model-2	 6.1.3.5  Killing scripts
+runtime-script-errors	processing-model-2	 6.1.3.6  Runtime script errors
+runtime-script-errors-in-documents	runtime-script-errors	 6.1.3.6.1  Runtime script errors in documents
+the-errorevent-interface	runtime-script-errors	 6.1.3.6.2  The   ErrorEvent   interface
+event-loops	scripting	 6.1.4  Event loops
+definitions-1	event-loops	 6.1.4.1  Definitions
+processing-model-3	event-loops	 6.1.4.2  Processing model
+generic-task-sources	event-loops	 6.1.4.3  Generic task sources
+events	scripting	 6.1.5  Events
+event-handler-attributes	events	 6.1.5.1  Event handlers
+event-handlers-on-elements,-document-objects,-and-window-objects	events	 6.1.5.2  Event handlers on elements,   Document   objects, and   Window   objects
+idl-definitions	event-handlers-on-elements,-document-objects,-and-window-objects	 6.1.5.2.1  IDL definitions
+event-firing	events	 6.1.5.3  Event firing
+events-and-the-window-object	events	 6.1.5.4  Events and the   Window   object
+atob	webappapis	 6.2  Base64 utility methods
+dynamic-markup-insertion	webappapis	 6.3   Dynamic markup insertion 
+opening-the-input-stream	dynamic-markup-insertion	 6.3.1  Opening the input stream
+closing-the-input-stream	dynamic-markup-insertion	 6.3.2  Closing the input stream
+document.write()	dynamic-markup-insertion	 6.3.3    document.write()  
+document.writeln()	dynamic-markup-insertion	 6.3.4    document.writeln()  
+timers	webappapis	 6.4  Timers
+user-prompts	webappapis	 6.5  User prompts
+simple-dialogs	user-prompts	 6.5.1  Simple dialogs
+printing	user-prompts	 6.5.2  Printing
+system-state-and-capabilities	webappapis	 6.6  System state and capabilities
+the-navigator-object	system-state-and-capabilities	 6.6.1  The   Navigator   object
+client-identification	the-navigator-object	 6.6.1.1  Client identification
+language-preferences	the-navigator-object	 6.6.1.2  Language preferences
+custom-handlers	the-navigator-object	 6.6.1.3  Custom scheme and content handlers
+security-and-privacy	custom-handlers	 6.6.1.3.1  Security and privacy
+sample-handler-impl	custom-handlers	 6.6.1.3.2  Sample user interface
+manually-releasing-the-storage-mutex	the-navigator-object	 6.6.1.4  Manually releasing the storage mutex
+plugins-0	the-navigator-object	 6.6.1.5  Plugins
+the-external-interface	system-state-and-capabilities	 6.6.2  The   External   interface
+editing	big-title	 7   User interaction 
+the-hidden-attribute	editing	 7.1  The   hidden   attribute
+inert-subtrees	editing	 7.2  Inert subtrees
+activation	editing	 7.3  Activation
+focus	editing	 7.4  Focus
+sequential-focus-navigation-and-the-tabindex-attribute	focus	 7.4.1  Sequential focus navigation and the   tabindex   attribute
+focus-management	focus	 7.4.2  Focus management
+document-level-focus-apis	focus	 7.4.3  Document-level focus APIs
+element-level-focus-apis	focus	 7.4.4  Element-level focus APIs
+assigning-keyboard-shortcuts	editing	 7.5  Assigning keyboard shortcuts
+introduction-5	assigning-keyboard-shortcuts	 7.5.1  Introduction
+the-accesskey-attribute	assigning-keyboard-shortcuts	 7.5.2  The   accesskey   attribute
+processing-model-4	assigning-keyboard-shortcuts	 7.5.3  Processing model
+editing-0	editing	 7.6  Editing
+contenteditable	editing-0	 7.6.1  Making document regions editable: The   contenteditable   content attribute
+making-entire-documents-editable:-the-designmode-idl-attribute	editing-0	 7.6.2  Making entire documents editable: The   designMode   IDL attribute
+best-practices-for-in-page-editors	editing-0	 7.6.3  Best practices for in-page editors
+editing-apis	editing-0	 7.6.4  Editing APIs
+spelling-and-grammar-checking	editing-0	 7.6.5  Spelling and grammar checking
+syntax	big-title	 8   The HTML syntax 
+writing	syntax	 8.1  Writing HTML documents
+the-doctype	writing	 8.1.1  The DOCTYPE
+elements-0	writing	 8.1.2  Elements
+start-tags	elements-0	 8.1.2.1  Start tags
+end-tags	elements-0	 8.1.2.2  End tags
+attributes-0	elements-0	 8.1.2.3  Attributes
+optional-tags	elements-0	 8.1.2.4  Optional tags
+element-restrictions	elements-0	 8.1.2.5  Restrictions on content models
+cdata-rcdata-restrictions	elements-0	 8.1.2.6  Restrictions on the contents of raw text and escapable raw text elements
+text	writing	 8.1.3  Text
+newlines	text	 8.1.3.1  Newlines
+character-references	writing	 8.1.4  Character references
+cdata-sections	writing	 8.1.5  CDATA sections
+comments	writing	 8.1.6  Comments
+parsing	syntax	 8.2  Parsing HTML documents
+overview-of-the-parsing-model	parsing	 8.2.1  Overview of the parsing model
+the-input-byte-stream	parsing	 8.2.2  The  input byte stream 
+parsing-with-a-known-character-encoding	the-input-byte-stream	 8.2.2.1  Parsing with a known character encoding
+determining-the-character-encoding	the-input-byte-stream	 8.2.2.2  Determining the character encoding
+character-encodings	the-input-byte-stream	 8.2.2.3  Character encodings
+changing-the-encoding-while-parsing	the-input-byte-stream	 8.2.2.4  Changing the encoding while parsing
+preprocessing-the-input-stream	the-input-byte-stream	 8.2.2.5  Preprocessing the input stream
+parse-state	parsing	 8.2.3  Parse state
+the-insertion-mode	parse-state	 8.2.3.1  The insertion mode
+the-stack-of-open-elements	parse-state	 8.2.3.2  The stack of open elements
+the-list-of-active-formatting-elements	parse-state	 8.2.3.3  The list of active formatting elements
+the-element-pointers	parse-state	 8.2.3.4  The element pointers
+other-parsing-state-flags	parse-state	 8.2.3.5  Other parsing state flags
+tokenization	parsing	 8.2.4   Tokenization 
+data-state	tokenization	 8.2.4.1   Data state 
+character-reference-in-data-state	tokenization	 8.2.4.2   Character reference in data state 
+rcdata-state	tokenization	 8.2.4.3   RCDATA state 
+character-reference-in-rcdata-state	tokenization	 8.2.4.4   Character reference in RCDATA state 
+rawtext-state	tokenization	 8.2.4.5   RAWTEXT state 
+script-data-state	tokenization	 8.2.4.6   Script data state 
+plaintext-state	tokenization	 8.2.4.7   PLAINTEXT state 
+tag-open-state	tokenization	 8.2.4.8   Tag open state 
+end-tag-open-state	tokenization	 8.2.4.9   End tag open state 
+tag-name-state	tokenization	 8.2.4.10   Tag name state 
+rcdata-less-than-sign-state	tokenization	 8.2.4.11   RCDATA less-than sign state 
+rcdata-end-tag-open-state	tokenization	 8.2.4.12   RCDATA end tag open state 
+rcdata-end-tag-name-state	tokenization	 8.2.4.13   RCDATA end tag name state 
+rawtext-less-than-sign-state	tokenization	 8.2.4.14   RAWTEXT less-than sign state 
+rawtext-end-tag-open-state	tokenization	 8.2.4.15   RAWTEXT end tag open state 
+rawtext-end-tag-name-state	tokenization	 8.2.4.16   RAWTEXT end tag name state 
+script-data-less-than-sign-state	tokenization	 8.2.4.17   Script data less-than sign state 
+script-data-end-tag-open-state	tokenization	 8.2.4.18   Script data end tag open state 
+script-data-end-tag-name-state	tokenization	 8.2.4.19   Script data end tag name state 
+script-data-escape-start-state	tokenization	 8.2.4.20   Script data escape start state 
+script-data-escape-start-dash-state	tokenization	 8.2.4.21   Script data escape start dash state 
+script-data-escaped-state	tokenization	 8.2.4.22   Script data escaped state 
+script-data-escaped-dash-state	tokenization	 8.2.4.23   Script data escaped dash state 
+script-data-escaped-dash-dash-state	tokenization	 8.2.4.24   Script data escaped dash dash state 
+script-data-escaped-less-than-sign-state	tokenization	 8.2.4.25   Script data escaped less-than sign state 
+script-data-escaped-end-tag-open-state	tokenization	 8.2.4.26   Script data escaped end tag open state 
+script-data-escaped-end-tag-name-state	tokenization	 8.2.4.27   Script data escaped end tag name state 
+script-data-double-escape-start-state	tokenization	 8.2.4.28   Script data double escape start state 
+script-data-double-escaped-state	tokenization	 8.2.4.29   Script data double escaped state 
+script-data-double-escaped-dash-state	tokenization	 8.2.4.30   Script data double escaped dash state 
+script-data-double-escaped-dash-dash-state	tokenization	 8.2.4.31   Script data double escaped dash dash state 
+script-data-double-escaped-less-than-sign-state	tokenization	 8.2.4.32   Script data double escaped less-than sign state 
+script-data-double-escape-end-state	tokenization	 8.2.4.33   Script data double escape end state 
+before-attribute-name-state	tokenization	 8.2.4.34   Before attribute name state 
+attribute-name-state	tokenization	 8.2.4.35   Attribute name state 
+after-attribute-name-state	tokenization	 8.2.4.36   After attribute name state 
+before-attribute-value-state	tokenization	 8.2.4.37   Before attribute value state 
+attribute-value-(double-quoted)-state	tokenization	 8.2.4.38   Attribute value (double-quoted) state 
+attribute-value-(single-quoted)-state	tokenization	 8.2.4.39   Attribute value (single-quoted) state 
+attribute-value-(unquoted)-state	tokenization	 8.2.4.40   Attribute value (unquoted) state 
+character-reference-in-attribute-value-state	tokenization	 8.2.4.41   Character reference in attribute value state 
+after-attribute-value-(quoted)-state	tokenization	 8.2.4.42   After attribute value (quoted) state 
+self-closing-start-tag-state	tokenization	 8.2.4.43   Self-closing start tag state 
+bogus-comment-state	tokenization	 8.2.4.44   Bogus comment state 
+markup-declaration-open-state	tokenization	 8.2.4.45   Markup declaration open state 
+comment-start-state	tokenization	 8.2.4.46   Comment start state 
+comment-start-dash-state	tokenization	 8.2.4.47   Comment start dash state 
+comment-state	tokenization	 8.2.4.48   Comment state 
+comment-end-dash-state	tokenization	 8.2.4.49   Comment end dash state 
+comment-end-state	tokenization	 8.2.4.50   Comment end state 
+comment-end-bang-state	tokenization	 8.2.4.51   Comment end bang state 
+doctype-state	tokenization	 8.2.4.52   DOCTYPE state 
+before-doctype-name-state	tokenization	 8.2.4.53   Before DOCTYPE name state 
+doctype-name-state	tokenization	 8.2.4.54   DOCTYPE name state 
+after-doctype-name-state	tokenization	 8.2.4.55   After DOCTYPE name state 
+after-doctype-public-keyword-state	tokenization	 8.2.4.56   After DOCTYPE public keyword state 
+before-doctype-public-identifier-state	tokenization	 8.2.4.57   Before DOCTYPE public identifier state 
+doctype-public-identifier-(double-quoted)-state	tokenization	 8.2.4.58   DOCTYPE public identifier (double-quoted) state 
+doctype-public-identifier-(single-quoted)-state	tokenization	 8.2.4.59   DOCTYPE public identifier (single-quoted) state 
+after-doctype-public-identifier-state	tokenization	 8.2.4.60   After DOCTYPE public identifier state 
+between-doctype-public-and-system-identifiers-state	tokenization	 8.2.4.61   Between DOCTYPE public and system identifiers state 
+after-doctype-system-keyword-state	tokenization	 8.2.4.62   After DOCTYPE system keyword state 
+before-doctype-system-identifier-state	tokenization	 8.2.4.63   Before DOCTYPE system identifier state 
+doctype-system-identifier-(double-quoted)-state	tokenization	 8.2.4.64   DOCTYPE system identifier (double-quoted) state 
+doctype-system-identifier-(single-quoted)-state	tokenization	 8.2.4.65   DOCTYPE system identifier (single-quoted) state 
+after-doctype-system-identifier-state	tokenization	 8.2.4.66   After DOCTYPE system identifier state 
+bogus-doctype-state	tokenization	 8.2.4.67   Bogus DOCTYPE state 
+cdata-section-state	tokenization	 8.2.4.68   CDATA section state 
+tokenizing-character-references	tokenization	 8.2.4.69  Tokenizing character references
+tree-construction	parsing	 8.2.5   Tree construction 
+creating-and-inserting-nodes	tree-construction	 8.2.5.1  Creating and inserting nodes
+parsing-elements-that-contain-only-text	tree-construction	 8.2.5.2  Parsing elements that contain only text
+closing-elements-that-have-implied-end-tags	tree-construction	 8.2.5.3  Closing elements that have implied end tags
+parsing-main-inhtml	tree-construction	 8.2.5.4  The rules for parsing tokens in HTML content
+the-initial-insertion-mode	parsing-main-inhtml	 8.2.5.4.1  The " initial " insertion mode
+the-before-html-insertion-mode	parsing-main-inhtml	 8.2.5.4.2  The " before html " insertion mode
+the-before-head-insertion-mode	parsing-main-inhtml	 8.2.5.4.3  The " before head " insertion mode
+parsing-main-inhead	parsing-main-inhtml	 8.2.5.4.4  The " in head " insertion mode
+parsing-main-inheadnoscript	parsing-main-inhtml	 8.2.5.4.5  The " in head noscript " insertion mode
+the-after-head-insertion-mode	parsing-main-inhtml	 8.2.5.4.6  The " after head " insertion mode
+parsing-main-inbody	parsing-main-inhtml	 8.2.5.4.7  The " in body " insertion mode
+parsing-main-incdata	parsing-main-inhtml	 8.2.5.4.8  The " text " insertion mode
+parsing-main-intable	parsing-main-inhtml	 8.2.5.4.9  The " in table " insertion mode
+parsing-main-intabletext	parsing-main-inhtml	 8.2.5.4.10  The " in table text " insertion mode
+parsing-main-incaption	parsing-main-inhtml	 8.2.5.4.11  The " in caption " insertion mode
+parsing-main-incolgroup	parsing-main-inhtml	 8.2.5.4.12  The " in column group " insertion mode
+parsing-main-intbody	parsing-main-inhtml	 8.2.5.4.13  The " in table body " insertion mode
+parsing-main-intr	parsing-main-inhtml	 8.2.5.4.14  The " in row " insertion mode
+parsing-main-intd	parsing-main-inhtml	 8.2.5.4.15  The " in cell " insertion mode
+parsing-main-inselect	parsing-main-inhtml	 8.2.5.4.16  The " in select " insertion mode
+parsing-main-inselectintable	parsing-main-inhtml	 8.2.5.4.17  The " in select in table " insertion mode
+parsing-main-intemplate	parsing-main-inhtml	 8.2.5.4.18  The " in template " insertion mode
+parsing-main-afterbody	parsing-main-inhtml	 8.2.5.4.19  The " after body " insertion mode
+parsing-main-inframeset	parsing-main-inhtml	 8.2.5.4.20  The " in frameset " insertion mode
+parsing-main-afterframeset	parsing-main-inhtml	 8.2.5.4.21  The " after frameset " insertion mode
+the-after-after-body-insertion-mode	parsing-main-inhtml	 8.2.5.4.22  The " after after body " insertion mode
+the-after-after-frameset-insertion-mode	parsing-main-inhtml	 8.2.5.4.23  The " after after frameset " insertion mode
+parsing-main-inforeign	tree-construction	 8.2.5.5  The rules for parsing tokens  in foreign content 
+the-end	parsing	 8.2.6  The end
+coercing-an-html-dom-into-an-infoset	parsing	 8.2.7  Coercing an HTML DOM into an infoset
+an-introduction-to-error-handling-and-strange-cases-in-the-parser	parsing	 8.2.8  An introduction to error handling and strange cases in the parser
+misnested-tags:-b-i-/b-/i	an-introduction-to-error-handling-and-strange-cases-in-the-parser	 8.2.8.1  Misnested tags: <b><i></b></i>
+misnested-tags:-b-p-/b-/p	an-introduction-to-error-handling-and-strange-cases-in-the-parser	 8.2.8.2  Misnested tags: <b><p></b></p>
+unexpected-markup-in-tables	an-introduction-to-error-handling-and-strange-cases-in-the-parser	 8.2.8.3  Unexpected markup in tables
+scripts-that-modify-the-page-as-it-is-being-parsed	an-introduction-to-error-handling-and-strange-cases-in-the-parser	 8.2.8.4  Scripts that modify the page as it is being parsed
+the-execution-of-scripts-that-are-moving-across-multiple-documents	an-introduction-to-error-handling-and-strange-cases-in-the-parser	 8.2.8.5  The execution of scripts that are moving across multiple documents
+unclosed-formatting-elements	an-introduction-to-error-handling-and-strange-cases-in-the-parser	 8.2.8.6  Unclosed formatting elements
+serializing-html-fragments	syntax	 8.3  Serializing HTML fragments
+parsing-html-fragments	syntax	 8.4  Parsing HTML fragments
+named-character-references	syntax	 8.5   Named character references 
+the-xhtml-syntax	big-title	 9   The XHTML syntax 
+writing-xhtml-documents	the-xhtml-syntax	 9.1  Writing XHTML documents
+parsing-xhtml-documents	the-xhtml-syntax	 9.2  Parsing XHTML documents
+serializing-xhtml-fragments	the-xhtml-syntax	 9.3  Serializing XHTML fragments
+parsing-xhtml-fragments	the-xhtml-syntax	 9.4  Parsing XHTML fragments
+rendering	big-title	 10  Rendering
+introduction-6	rendering	 10.1  Introduction
+the-css-user-agent-style-sheet-and-presentational-hints	rendering	 10.2  The CSS user agent style sheet and presentational hints
+non-replaced-elements	rendering	 10.3  Non-replaced elements
+hidden-elements	non-replaced-elements	 10.3.1  Hidden elements
+the-page	non-replaced-elements	 10.3.2  The page
+flow-content-0	non-replaced-elements	 10.3.3  Flow content
+phrasing-content-0	non-replaced-elements	 10.3.4  Phrasing content
+bidi-rendering	non-replaced-elements	 10.3.5  Bidirectional text
+quotes	non-replaced-elements	 10.3.6  Quotes
+sections-and-headings	non-replaced-elements	 10.3.7  Sections and headings
+lists	non-replaced-elements	 10.3.8  Lists
+tables	non-replaced-elements	 10.3.9  Tables
+margin-collapsing-quirks	non-replaced-elements	 10.3.10  Margin collapsing quirks
+form-controls	non-replaced-elements	 10.3.11  Form controls
+the-hr-element-0	non-replaced-elements	 10.3.12  The   hr   element
+the-fieldset-and-legend-elements	non-replaced-elements	 10.3.13  The   fieldset   and   legend   elements
+replaced-elements	rendering	 10.4  Replaced elements
+embedded-content-1	replaced-elements	 10.4.1  Embedded content
+images	replaced-elements	 10.4.2  Images
+attributes-for-embedded-content-and-images	replaced-elements	 10.4.3  Attributes for embedded content and images
+image-maps-1	replaced-elements	 10.4.4  Image maps
+bindings	rendering	 10.5  Bindings
+introduction-7	bindings	 10.5.1  Introduction
+the-button-element-0	bindings	 10.5.2  The   button   element
+the-input-element-as-a-text-entry-widget	bindings	 10.5.3  The   input   element as a text entry widget
+the-input-element-as-domain-specific-widgets	bindings	 10.5.4  The   input   element as domain-specific widgets
+the-input-element-as-a-range-control	bindings	 10.5.5  The   input   element as a range control
+the-input-element-as-a-color-well	bindings	 10.5.6  The   input   element as a color well
+the-input-element-as-a-checkbox-and-radio-button-widgets	bindings	 10.5.7  The   input   element as a checkbox and radio button widgets
+the-input-element-as-a-file-upload-control	bindings	 10.5.8  The   input   element as a file upload control
+the-input-element-as-a-button	bindings	 10.5.9  The   input   element as a button
+the-marquee-element	bindings	 10.5.10  The   marquee   element
+the-meter-element-0	bindings	 10.5.11  The   meter   element
+the-progress-element-0	bindings	 10.5.12  The   progress   element
+the-select-element-0	bindings	 10.5.13  The   select   element
+the-textarea-element-0	bindings	 10.5.14  The   textarea   element
+the-keygen-element-0	bindings	 10.5.15  The   keygen   element
+frames-and-framesets	rendering	 10.6  Frames and framesets
+interactive-media	rendering	 10.7  Interactive media
+links,-forms,-and-navigation	interactive-media	 10.7.1  Links, forms, and navigation
+the-title-attribute-0	interactive-media	 10.7.2  The   title   attribute
+editing-hosts	interactive-media	 10.7.3  Editing hosts
+text-rendered-in-native-user-interfaces	interactive-media	 10.7.4  Text rendered in native user interfaces
+print-media	rendering	 10.8  Print media
+unstyled-xml-documents	rendering	 10.9  Unstyled XML documents
+obsolete	big-title	 11  Obsolete features
+obsolete-but-conforming-features	obsolete	 11.1  Obsolete but conforming features
+warnings-for-obsolete-but-conforming-features	obsolete-but-conforming-features	 11.1.1  Warnings for obsolete but conforming features
+non-conforming-features	obsolete	 11.2  Non-conforming features
+requirements-for-implementations	obsolete	 11.3  Requirements for implementations
+the-applet-element	requirements-for-implementations	 11.3.1  The   applet   element
+the-marquee-element-0	requirements-for-implementations	 11.3.2  The   marquee   element
+frames	requirements-for-implementations	 11.3.3  Frames
+other-elements,-attributes-and-apis	requirements-for-implementations	 11.3.4  Other elements, attributes and APIs
+iana	big-title	 12  IANA considerations
+text/html	iana	 12.1    text/html  
+multipart/x-mixed-replace	iana	 12.2    multipart/x-mixed-replace  
+application/xhtml+xml	iana	 12.3    application/xhtml+xml  
+application/x-www-form-urlencoded	iana	 12.4    application/x-www-form-urlencoded  
+text/cache-manifest	iana	 12.5    text/cache-manifest  
+web+-scheme-prefix	iana	 12.6    web+  scheme prefix 
+index	big-title	Index
+elements-1	index	Elements
+element-content-categories	index	Element content categories
+attributes-1	index	Attributes
+ix-handler-onwaiting	index	Reflecting IDL attributes
+element-interfaces	index	Element Interfaces
+all-interfaces	index	All Interfaces
+events-0	index	Events
+references	big-title	References
+acknowledgments	big-title	Acknowledgments
+PRODUCTIONS
+PROVISIONS
+conformance-requirements	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHOULD", "SHOULD NOT", "MAY", and "OPTIONAL" in the normative parts of this document are to be interpreted as described in RFC2119.
+conformance-requirements	MAY	The key word "OPTIONALLY" in the normative parts of this document is to be interpreted with the same normative meaning as "MAY" and "OPTIONAL".
+conformance-classes	SHOULD	(This is only a "SHOULD" and not a "MUST" requirement because it has been proven to be impossible.
+extensibility-0	MAY	Applicable specifications MAY define new document content (e.g.
+extensibility-0	MAY	a foobar element), MAY prohibit certain otherwise conforming content (e.g.
+extensibility-0	MAY	prohibit use of <table>s), or MAY change the semantics, DOM mappings, or other processing rules for content defined in this specification.
+extensibility-0	SHOULD	For such cases, the applicable specifications SHOULD define conformance terminology.
+loading-the-media-resource	MAY	"If and only if the media type is not given by a Content-Type field, the recipient MAY attempt to guess the media type via inspection of its content and / or the name extension(s) of the URI used to identify the resource.").
+sourcing-out-of-band-text-tracks	MAY	"If and only if the media type is not given by a Content-Type field, the recipient MAY attempt to guess the media type via inspection of its content and / or the name extension(s) of the URI used to identify the resource.").
+FILE references/WD-html5-diff-20140918.html
+SECTIONS
+html5-differences-from-html4		HTML5 Differences from HTML4
+w3c-doctype	html5-differences-from-html4	W3C Working Draft 18 September 2014
+abstract	html5-differences-from-html4	Abstract
+sotd	html5-differences-from-html4	Status of This Document
+toc	html5-differences-from-html4	Table of Contents
+introduction	html5-differences-from-html4	 1  Introduction
+scope	introduction	 1.1  Scope of This Document
+history	introduction	 1.2  History of HTML
+open-issues	introduction	 1.3  Open Issues
+backward-compatibility	introduction	 1.4  Backward Compatibility
+syntax	html5-differences-from-html4	 2  Syntax
+character-encoding	syntax	 2.1  Character Encoding
+doctype	syntax	 2.2  The Doctype
+mathml-svg	syntax	 2.3  MathML and SVG
+syntax-misc	syntax	 2.4  Miscellaneous
+language	html5-differences-from-html4	 3  Language
+new-elements	language	 3.1  New Elements
+new-attributes	language	 3.2  New Attributes
+changed-elements	language	 3.3  Changed Elements
+changed-attributes	language	 3.4  Changed Attributes
+obsolete-elements	language	 3.5  Obsolete Elements
+obsolete-attributes	language	 3.6  Obsolete Attributes
+content-model	html5-differences-from-html4	 4  Content Model
+apis	html5-differences-from-html4	 5  APIs
+new-apis	apis	 5.1  New APIs
+changed-apis	apis	 5.2  Changed APIs
+document-extensions	apis	 5.3  Extensions to      Document 
+htmlelement-extensions	apis	 5.4  Extensions to  HTMLElement 
+other-extensions	apis	 5.5  Extensions to Other Interfaces
+obsolete-apis	apis	 5.6  Obsolete APIs
+acknowledgments	html5-differences-from-html4	Acknowledgments
+references	html5-differences-from-html4	References
+PRODUCTIONS
+PROVISIONS
