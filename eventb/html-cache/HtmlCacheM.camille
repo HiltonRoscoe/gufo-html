@@ -1,0 +1,43 @@
+machine HtmlCacheM /* Abstract machine for clauses 5.7.4 and 5.7.5. take walks one cache entry. select is the after-state of cache selection. There is no event class for the cache procedure. */
+
+sees HtmlCacheCtx
+
+variables
+  phase /* cacheChecking, then cacheUpdated. */
+  cache /* The application cache being updated. */
+  entry /* The cache entry at the current position. */
+  offset /* The current position. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_cache cache∈Cache
+  @typing_entry entry∈Entry
+  @typing_offset offset∈Offset
+
+events
+  event INITIALISATION /* Start at the first cache entry. */
+  then
+  @init_phase phase ≔ cacheChecking
+  @init_cache cache ≔ initialCache
+  @init_entry entry ≔ initialEntry
+  @init_offset offset ≔ initialOffset
+  end
+
+  event take /* Take the cache entry at this position and move to the next position. */
+  where
+  @grd_phase phase=cacheChecking
+  @grd_cache inCache(cache ↦ offset)=TRUE
+  then
+  @act_entry entry ≔ entryAt(cache ↦ offset)
+  @act_offset offset ≔ nextCache(cache ↦ offset)
+  end
+
+  event select /* The entry list has been walked. The cache selection has updated the cache. */
+  where
+  @grd_phase phase=cacheChecking
+  @grd_cache inCache(cache ↦ offset)=FALSE
+  then
+  @act_phase phase ≔ cacheUpdated
+  end
+
+end

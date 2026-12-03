@@ -30,7 +30,7 @@
                 <https://hiltonroscoe.com/ns/gufo/markup#> ,
                 <https://hiltonroscoe.com/ns/gufo/html#elements> ;
     dc:title "gUFO-HTML interaction"@en ;
-    rdfs:comment "Focus, contenteditable keywords, designMode states, and spellcheck defaults of HTML5, W3C Recommendation, 28 October 2014. Sequential focus order and editing commands stay recorded. This module does not import DOM, Web IDL, ECMAScript, or CSS."@en .
+    rdfs:comment "Focus, contenteditable keywords, designMode states, and spellcheck defaults of HTML5, W3C Recommendation, 28 October 2014. Sequential focus movement is a Camille machine under eventb/. Editing commands stay recorded. This module does not import DOM, Web IDL, ECMAScript, or CSS."@en .
 
 skos:definition a owl:AnnotationProperty .
 cov:clauseNumber a owl:AnnotationProperty .

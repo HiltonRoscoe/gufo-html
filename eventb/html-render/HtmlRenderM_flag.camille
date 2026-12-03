@@ -1,0 +1,63 @@
+machine HtmlRenderM_flag /* Superposition. renderAssignedFlag records that the presentation walk has finished. */
+
+refines HtmlRenderM
+
+sees HtmlRenderCtx
+
+variables
+  phase /* renderPending, then renderAssigned. */
+  element /* The element the walk has assigned. Machine state for html:BeingRendered. */
+  sequence /* The presentation walk. */
+  offset /* The current position. */
+  renderAssignedFlag /* Machine view of the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_element element∈Element
+  @typing_sequence sequence∈RenderSequence
+  @typing_offset offset∈Offset
+  @typing_flag renderAssignedFlag∈BOOL
+  @glue phase=renderAssigned ⇔ renderAssignedFlag=TRUE /* Gluing invariant. renderAssigned is exactly a finished presentation walk. */
+
+events
+  event INITIALISATION /* The flag is false while the walk continues. */
+  then
+  @init_phase phase ≔ renderPending
+  @init_element element ≔ initialElement
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_flag renderAssignedFlag ≔ FALSE
+  end
+
+  event show /* Assign the being-rendered role at this position and move on. The flag stays false. */
+  refines show
+  where
+  @grd_phase phase=renderPending
+  @grd_render inRender(sequence ↦ offset)=TRUE
+  @grd_paints paints(element ↦ offset)=TRUE
+  then
+  @act_element element ≔ renderedAt(sequence ↦ offset)
+  @act_offset offset ≔ nextRender(sequence ↦ offset)
+  end
+
+  event skip /* This position does not receive the being-rendered role. The walk moves on. The flag stays false. */
+  refines skip
+  where
+  @grd_phase phase=renderPending
+  @grd_render inRender(sequence ↦ offset)=TRUE
+  @grd_paints paints(element ↦ offset)=FALSE
+  then
+  @act_offset offset ≔ nextRender(sequence ↦ offset)
+  end
+
+  event finish /* The presentation walk has left the sequence. The flag records the after-state. */
+  refines finish
+  where
+  @grd_phase phase=renderPending
+  @grd_render inRender(sequence ↦ offset)=FALSE
+  then
+  @act_phase phase ≔ renderAssigned
+  @act_flag renderAssignedFlag ≔ TRUE
+  end
+
+end

@@ -1,0 +1,29 @@
+context HtmlFocusCtx /* Carriers for sequential focus movement, clauses 7.4.1 and 7.4.2. html:Focused is a role and not a functional property of the document. One walk position is not that cardinality. */
+
+sets
+  Element /* Individuals of html:Element. The set does not redeclare the class. */
+  Offset /* A position in the sequential focus navigation order. An open carrier. */
+  FocusSequence /* That order for one document. */
+  Phase /* focusResting while a position remains, focusMoved when the walk leaves it. */
+
+constants
+  focusResting
+  focusMoved
+  initialElement
+  initialOffset
+  initialSequence
+  inOrder /* Whether a position is still in the order. */
+  focusedAt /* The element the focusing steps reach at a position. */
+  nextFocus /* The next position in the sequential focus navigation order. */
+
+axioms
+  @phases partition(Phase,{focusResting},{focusMoved})
+  @element_member initialElement∈Element
+  @offset_member initialOffset∈Offset
+  @sequence_member initialSequence∈FocusSequence
+  @in_order inOrder∈FocusSequence×Offset→BOOL
+  @focused_at focusedAt∈FocusSequence×Offset→Element
+  /* The sequential focus navigation order. A positive tabindex comes before a non-positive one, and tree order breaks a tie. This fragment has no integer, so that comparison is this function. */
+  @next_focus nextFocus∈FocusSequence×Offset→Offset
+
+end

@@ -55,6 +55,13 @@ class EventBDevelopmentTest {
         assertTrue(registry.contains("HtmlTokenM.bum"));
         assertTrue(registry.contains("HtmlChildM.bum"));
         assertTrue(registry.contains("HtmlEntryM.bum"));
+        assertTrue(registry.contains("HtmlFocusM.bum"));
+        assertTrue(registry.contains("HtmlRenderM.bum"));
+        assertTrue(registry.contains("HtmlHistoryM.bum"));
+        assertTrue(registry.contains("HtmlLoadM.bum"));
+        assertTrue(registry.contains("HtmlCacheM.bum"));
+        assertTrue(registry.contains("https://hiltonroscoe.com/ns/gufo/css#"));
+        assertTrue(registry.contains("not-imported Web IDL"));
         assertTrue(!registry.contains("tokenizer states recorded"));
         assertTrue(!registry.contains("content-model order recorded"));
         assertTrue(!registry.contains("entry list order recorded"));

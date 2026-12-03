@@ -1,0 +1,53 @@
+machine HtmlRenderM /* Abstract machine for clause 10.1. show assigns html:BeingRendered. skip passes a position the presentation does not render. There is no event class for rendering. */
+
+sees HtmlRenderCtx
+
+variables
+  phase /* renderPending, then renderAssigned. */
+  element /* The element the walk has assigned. Machine state for html:BeingRendered. */
+  sequence /* The presentation walk. */
+  offset /* The current position. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_element element∈Element
+  @typing_sequence sequence∈RenderSequence
+  @typing_offset offset∈Offset
+
+events
+  event INITIALISATION /* Start at the first position. */
+  then
+  @init_phase phase ≔ renderPending
+  @init_element element ≔ initialElement
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  end
+
+  event show /* Assign the being-rendered role at this position and move on. */
+  where
+  @grd_phase phase=renderPending
+  @grd_render inRender(sequence ↦ offset)=TRUE
+  @grd_paints paints(element ↦ offset)=TRUE
+  then
+  @act_element element ≔ renderedAt(sequence ↦ offset)
+  @act_offset offset ≔ nextRender(sequence ↦ offset)
+  end
+
+  event skip /* This position does not receive the being-rendered role. The walk moves on. */
+  where
+  @grd_phase phase=renderPending
+  @grd_render inRender(sequence ↦ offset)=TRUE
+  @grd_paints paints(element ↦ offset)=FALSE
+  then
+  @act_offset offset ≔ nextRender(sequence ↦ offset)
+  end
+
+  event finish /* The presentation walk has left the sequence. */
+  where
+  @grd_phase phase=renderPending
+  @grd_render inRender(sequence ↦ offset)=FALSE
+  then
+  @act_phase phase ≔ renderAssigned
+  end
+
+end

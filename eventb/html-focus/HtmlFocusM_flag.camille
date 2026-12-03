@@ -1,0 +1,52 @@
+machine HtmlFocusM_flag /* Superposition. focusMovedFlag records that sequential focus navigation has left the order. */
+
+refines HtmlFocusM
+
+sees HtmlFocusCtx
+
+variables
+  phase /* focusResting, then focusMoved. */
+  element /* The element the walk has reached. Machine state for the role html:Focused. */
+  sequence /* The sequential focus navigation order. */
+  offset /* The current position in that order. */
+  focusMovedFlag /* Machine view of the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_element element∈Element
+  @typing_sequence sequence∈FocusSequence
+  @typing_offset offset∈Offset
+  @typing_flag focusMovedFlag∈BOOL
+  @glue phase=focusMoved ⇔ focusMovedFlag=TRUE /* Gluing invariant. focusMoved is exactly a finished walk. */
+
+events
+  event INITIALISATION /* The flag is false while the walk continues. */
+  then
+  @init_phase phase ≔ focusResting
+  @init_element element ≔ initialElement
+  @init_sequence sequence ≔ initialSequence
+  @init_offset offset ≔ initialOffset
+  @init_flag focusMovedFlag ≔ FALSE
+  end
+
+  event move /* Move to the element at this position. The phase stays focusResting. The flag stays false. */
+  refines move
+  where
+  @grd_phase phase=focusResting
+  @grd_order inOrder(sequence ↦ offset)=TRUE
+  then
+  @act_element element ≔ focusedAt(sequence ↦ offset)
+  @act_offset offset ≔ nextFocus(sequence ↦ offset)
+  end
+
+  event finish /* The position has left the sequential focus navigation order. The flag records the after-state. */
+  refines finish
+  where
+  @grd_phase phase=focusResting
+  @grd_order inOrder(sequence ↦ offset)=FALSE
+  then
+  @act_phase phase ≔ focusMoved
+  @act_flag focusMovedFlag ≔ TRUE
+  end
+
+end

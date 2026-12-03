@@ -1,0 +1,31 @@
+context HtmlRenderCtx /* Carriers for the being-rendered walk of clause 10.1. html:BeingRendered is the role. The CSS user-agent style sheet is not a class here. */
+
+sets
+  Element /* Individuals of html:Element. The set does not redeclare the class. */
+  Offset /* A position in the presentation walk. An open carrier. */
+  RenderSequence /* The elements considered for the being-rendered role. */
+  Phase /* renderPending while a position remains, renderAssigned when the walk leaves it. */
+
+constants
+  renderPending
+  renderAssigned
+  initialElement
+  initialOffset
+  initialSequence
+  inRender
+  renderedAt /* The element at a position. */
+  nextRender /* The next position. */
+  paints /* Whether the element at a position has the being-rendered role. The style sheet that decides this is not a class in this closure. */
+
+axioms
+  @phases partition(Phase,{renderPending},{renderAssigned})
+  @element_member initialElement∈Element
+  @offset_member initialOffset∈Offset
+  @sequence_member initialSequence∈RenderSequence
+  @in_render inRender∈RenderSequence×Offset→BOOL
+  @rendered_at renderedAt∈RenderSequence×Offset→Element
+  @next_render nextRender∈RenderSequence×Offset→Offset
+  @paints_fn paints∈Element×Offset→BOOL
+  /* The being-rendered decision. A style sheet may override the hidden attribute, so this function is not fixed to one Boolean for a hidden element. */
+
+end

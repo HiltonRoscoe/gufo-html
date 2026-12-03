@@ -1,0 +1,52 @@
+machine HtmlCacheM_flag /* Superposition. cacheUpdatedFlag records that cache selection has finished. */
+
+refines HtmlCacheM
+
+sees HtmlCacheCtx
+
+variables
+  phase /* cacheChecking, then cacheUpdated. */
+  cache /* The application cache being updated. */
+  entry /* The cache entry at the current position. */
+  offset /* The current position. */
+  cacheUpdatedFlag /* Machine view of the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_cache cache∈Cache
+  @typing_entry entry∈Entry
+  @typing_offset offset∈Offset
+  @typing_flag cacheUpdatedFlag∈BOOL
+  @glue phase=cacheUpdated ⇔ cacheUpdatedFlag=TRUE /* Gluing invariant. cacheUpdated is exactly a finished cache selection. */
+
+events
+  event INITIALISATION /* The flag is false while the walk continues. */
+  then
+  @init_phase phase ≔ cacheChecking
+  @init_cache cache ≔ initialCache
+  @init_entry entry ≔ initialEntry
+  @init_offset offset ≔ initialOffset
+  @init_flag cacheUpdatedFlag ≔ FALSE
+  end
+
+  event take /* Take the cache entry at this position and move to the next position. The flag stays false. */
+  refines take
+  where
+  @grd_phase phase=cacheChecking
+  @grd_cache inCache(cache ↦ offset)=TRUE
+  then
+  @act_entry entry ≔ entryAt(cache ↦ offset)
+  @act_offset offset ≔ nextCache(cache ↦ offset)
+  end
+
+  event select /* The entry list has been walked. The cache selection has updated the cache. The flag records the after-state. */
+  refines select
+  where
+  @grd_phase phase=cacheChecking
+  @grd_cache inCache(cache ↦ offset)=FALSE
+  then
+  @act_phase phase ≔ cacheUpdated
+  @act_flag cacheUpdatedFlag ≔ TRUE
+  end
+
+end

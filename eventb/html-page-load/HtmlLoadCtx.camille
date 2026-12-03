@@ -1,0 +1,78 @@
+context HtmlLoadCtx /* Carriers for navigating across documents, clause 5.6.1. html:yieldsActiveDocument stays the functional link in OWL. The browsing context and the document stay distinct. */
+
+sets
+  Context /* Individuals of html:BrowsingContext. The set does not redeclare the class, and a context is not a document. */
+  Document /* Individuals of html:HtmlDocument. The document is not the browsing context. */
+  Step /* A step of the navigation algorithm in clause 5.6.1. */
+  Offset /* A position in that step sequence. An open carrier. */
+  LoadSequence /* The step sequence of one navigation. */
+  Phase /* loadRunning while a step remains, loadPresented when the walk leaves the sequence. */
+
+constants
+  loadRunning
+  loadPresented
+  initialContext
+  initialDocument
+  loadedDocument /* The document the browsing context presents when navigation proceeds. */
+  initialSequence
+  inLoad
+  stepAt /* The navigation step at a position. */
+  nextLoad /* The next position in the navigation algorithm. */
+  releaseStorage
+  allowedCheck
+  preexistingCheck
+  fragmentCheck
+  cancelAttempts
+  promptUnload
+  abortDocument
+  fetchResource
+  updateHistory
+  slotRelease
+  slotAllowed
+  slotPreexisting
+  slotFragment
+  slotCancel
+  slotUnload
+  slotAbort
+  slotFetch
+  slotHistory
+
+axioms
+  @phases partition(Phase,{loadRunning},{loadPresented})
+  @steps partition(Step,{releaseStorage},{allowedCheck},{preexistingCheck},{fragmentCheck},{cancelAttempts},{promptUnload},{abortDocument},{fetchResource},{updateHistory})
+  /* Every navigation step named here. The successor is nextLoad. An early abort leaves the walk. The fragment comparison and the fetch are positions here; their URL and HTTP results are not carriers. */
+  @context_member initialContext∈Context
+  @document_member initialDocument∈Document
+  @loaded_member loadedDocument∈Document
+  @sequence_member initialSequence∈LoadSequence
+  @slotRelease slotRelease∈Offset
+  @slotAllowed slotAllowed∈Offset
+  @slotPreexisting slotPreexisting∈Offset
+  @slotFragment slotFragment∈Offset
+  @slotCancel slotCancel∈Offset
+  @slotUnload slotUnload∈Offset
+  @slotAbort slotAbort∈Offset
+  @slotFetch slotFetch∈Offset
+  @slotHistory slotHistory∈Offset
+  @in_load inLoad∈LoadSequence×Offset→BOOL
+  @step_at stepAt∈LoadSequence×Offset→Step
+  @next_load nextLoad∈LoadSequence×Offset→Offset
+  @releaseStorage_at stepAt(initialSequence ↦ slotRelease)=releaseStorage
+  @releaseStorage_next nextLoad(initialSequence ↦ slotRelease)=slotAllowed
+  @allowedCheck_at stepAt(initialSequence ↦ slotAllowed)=allowedCheck
+  @allowedCheck_next nextLoad(initialSequence ↦ slotAllowed)=slotPreexisting
+  @preexistingCheck_at stepAt(initialSequence ↦ slotPreexisting)=preexistingCheck
+  @preexistingCheck_next nextLoad(initialSequence ↦ slotPreexisting)=slotFragment
+  @fragmentCheck_at stepAt(initialSequence ↦ slotFragment)=fragmentCheck
+  @fragmentCheck_next nextLoad(initialSequence ↦ slotFragment)=slotCancel
+  @cancelAttempts_at stepAt(initialSequence ↦ slotCancel)=cancelAttempts
+  @cancelAttempts_next nextLoad(initialSequence ↦ slotCancel)=slotUnload
+  @promptUnload_at stepAt(initialSequence ↦ slotUnload)=promptUnload
+  @promptUnload_next nextLoad(initialSequence ↦ slotUnload)=slotAbort
+  @abortDocument_at stepAt(initialSequence ↦ slotAbort)=abortDocument
+  @abortDocument_next nextLoad(initialSequence ↦ slotAbort)=slotFetch
+  @fetchResource_at stepAt(initialSequence ↦ slotFetch)=fetchResource
+  @fetchResource_next nextLoad(initialSequence ↦ slotFetch)=slotHistory
+  @updateHistory_at stepAt(initialSequence ↦ slotHistory)=updateHistory
+
+end
