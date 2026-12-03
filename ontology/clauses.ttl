@@ -6,11 +6,197 @@
 
 <https://hiltonroscoe.com/ns/gufo/html#clauses> a owl:Ontology ;
     dc:title "gUFO-HTML clause manifest"@en ;
-    rdfs:comment """
-        Leaf-clause enumeration for a later phase. No leaf is closed in this phase.
-        The section tree, production identifiers, and requirement rows extracted
-        from references/ are ontology/extracted-manifest.txt and ontology/provisions.tsv.
-        A coverage leaf is added with the phase that axiomatizes it. Recording a
-        normative requirement before that axiom would close it. Terms are
-        https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology.
-    """@en .
+    rdfs:comment "Leaves for the document module. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Later element definitions are not leaves yet."@en .
+
+html:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Common infrastructure"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "2 Common infrastructure"@en .
+
+html:Clause-2_1 a cov:Clause ;
+    cov:parentClause html:Clause-2 ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "Terminology"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "2.1 Terminology"@en .
+
+html:Clause-2_1_2 a cov:Clause ;
+    cov:parentClause html:Clause-2_1 ;
+    cov:clauseNumber "2.1.2" ;
+    cov:clauseTitle "XML"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1.2 XML"@en .
+
+html:Clause-2_2 a cov:Clause ;
+    cov:parentClause html:Clause-2 ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "Conformance requirements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2 Conformance requirements"@en .
+
+html:Clause-2_2_1 a cov:Clause ;
+    cov:parentClause html:Clause-2_2 ;
+    cov:clauseNumber "2.2.1" ;
+    cov:clauseTitle "Conformance classes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2.1 Conformance classes"@en .
+
+html:Clause-2_8 a cov:Clause ;
+    cov:parentClause html:Clause-2 ;
+    cov:clauseNumber "2.8" ;
+    cov:clauseTitle "Namespaces"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.8 Namespaces"@en .
+
+html:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Semantics, structure, and APIs of HTML documents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "3 Semantics, structure, and APIs of HTML documents"@en .
+
+html:Clause-3_1 a cov:Clause ;
+    cov:parentClause html:Clause-3 ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "Documents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1 Documents"@en .
+
+html:Clause-3_2 a cov:Clause ;
+    cov:parentClause html:Clause-3 ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "Elements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "3.2 Elements"@en .
+
+html:Clause-3_2_1 a cov:Clause ;
+    cov:parentClause html:Clause-3_2 ;
+    cov:clauseNumber "3.2.1" ;
+    cov:clauseTitle "Semantics"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.1 Semantics"@en .
+
+html:Clause-3_2_2 a cov:Clause ;
+    cov:parentClause html:Clause-3_2 ;
+    cov:clauseNumber "3.2.2" ;
+    cov:clauseTitle "Elements in the DOM"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.2 Elements in the DOM"@en .
+
+html:Clause-3_2_3 a cov:Clause ;
+    cov:parentClause html:Clause-3_2 ;
+    cov:clauseNumber "3.2.3" ;
+    cov:clauseTitle "Element definitions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.3 Element definitions"@en .
+
+html:Clause-3_2_4 a cov:Clause ;
+    cov:parentClause html:Clause-3_2 ;
+    cov:clauseNumber "3.2.4" ;
+    cov:clauseTitle "Content models"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2.4 Content models"@en .
+
+html:Clause-8 a cov:Clause ;
+    cov:clauseNumber "8" ;
+    cov:clauseTitle "The HTML syntax"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "8 The HTML syntax"@en .
+
+html:Clause-8_1 a cov:Clause ;
+    cov:parentClause html:Clause-8 ;
+    cov:clauseNumber "8.1" ;
+    cov:clauseTitle "Writing HTML documents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.1 Writing HTML documents"@en .
+
+html:Clause-8_2 a cov:Clause ;
+    cov:parentClause html:Clause-8 ;
+    cov:clauseNumber "8.2" ;
+    cov:clauseTitle "Parsing HTML documents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2 Parsing HTML documents"@en .
+
+html:Clause-9 a cov:Clause ;
+    cov:clauseNumber "9" ;
+    cov:clauseTitle "The XHTML syntax"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "9 The XHTML syntax"@en .
+
+html:Clause-9_1 a cov:Clause ;
+    cov:parentClause html:Clause-9 ;
+    cov:clauseNumber "9.1" ;
+    cov:clauseTitle "Writing XHTML documents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.1 Writing XHTML documents"@en .
+
+html:Clause-9_2 a cov:Clause ;
+    cov:parentClause html:Clause-9 ;
+    cov:clauseNumber "9.2" ;
+    cov:clauseTitle "Parsing XHTML documents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.2 Parsing XHTML documents"@en .
+
+html:Clause-12 a cov:Clause ;
+    cov:clauseNumber "12" ;
+    cov:clauseTitle "IANA considerations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "12 IANA considerations"@en .
+
+html:Clause-12_1 a cov:Clause ;
+    cov:parentClause html:Clause-12 ;
+    cov:clauseNumber "12.1" ;
+    cov:clauseTitle "text/html"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "12.1 text/html"@en .
+
+html:Clause-12_3 a cov:Clause ;
+    cov:parentClause html:Clause-12 ;
+    cov:clauseNumber "12.3" ;
+    cov:clauseTitle "application/xhtml+xml"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "12.3 application/xhtml+xml"@en .

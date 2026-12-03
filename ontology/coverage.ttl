@@ -6,4 +6,97 @@
 
 <https://hiltonroscoe.com/ns/gufo/html#coverage> a owl:Ontology ;
     dc:title "gUFO-HTML clause coverage"@en ;
-    rdfs:comment "One registry entry per manifest leaf. No entries yet. This phase declares no domain class, so it closes no leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+html:Coverage-2_1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#ElementType> ;
+    rdfs:label "2.1.2 coverage"@en .
+
+html:Coverage-2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 2.2 assigns the force of the RFC 2119 words, including the lowercase forms used in this recommendation. Those levels are the requirement-level individuals of the markup module. This ontology does not declare a second set of levels."@en ;
+    rdfs:label "2.2 coverage"@en .
+
+html:Coverage-2_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#HtmlDocument> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#HtmlProcessor> ;
+    rdfs:label "2.2.1 coverage"@en .
+
+html:Coverage-2_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#HtmlNamespace> ;
+    rdfs:label "2.8 coverage"@en .
+
+html:Coverage-3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 3.1 defines the DOM Document object and its address, referrer, and reload flag. https://hiltonroscoe.com/ns/gufo/dom# has no ontology on main. This module does not declare that DOM class. The authoring document is a separate construct."@en ;
+    rdfs:label "3.1 coverage"@en .
+
+html:Coverage-3_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#Element> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#SemanticMisuse> ;
+    rdfs:label "3.2.1 coverage"@en .
+
+html:Coverage-3_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 3.2.2 is the DOM representation of elements and the interfaces those nodes implement. https://hiltonroscoe.com/ns/gufo/dom# has no ontology on main. This module does not declare those DOM interfaces."@en ;
+    rdfs:label "3.2.2 coverage"@en .
+
+html:Coverage-3_2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#ContentModel> ,
+                    <https://hiltonroscoe.com/ns/gufo/html#Attribute> ;
+    rdfs:label "3.2.3 coverage"@en .
+
+html:Coverage-3_2_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 3.2.4 requires each element's children to match that element's content model, including which children may appear and in which order. OWL 2 DL has no sequence constructor, so the child order of each element type is not an axiom. The content-model class names the rule and does not list ordered children."@en ;
+    rdfs:label "3.2.4 coverage"@en .
+
+html:Coverage-8_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 8.1 requires an HTML-syntax document to consist of an optional BOM, comments and space, a DOCTYPE, comments and space, one root html element, then comments and space, in that order. OWL 2 DL has no sequence constructor, so that order is not an axiom. The document class still requires one root element of the html element type."@en ;
+    rdfs:label "8.1 coverage"@en .
+
+html:Coverage-8_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 8.2 is an ordered tokenizer and tree-construction procedure. OWL 2 DL does not state those steps, and a before/after step is not a class. The parse class is the event of applying the procedure. The steps themselves are not axioms."@en ;
+    rdfs:label "8.2 coverage"@en .
+
+html:Coverage-9_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#XhtmlSyntax> ;
+    rdfs:label "9.1 coverage"@en .
+
+html:Coverage-9_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 9.2 describes an XML parser filling a DOM tree and the timing of mutation observers. Those steps are an ordered procedure, which OWL 2 DL does not state. The tree is the DOM specification, and https://hiltonroscoe.com/ns/gufo/dom# has no ontology on main. This module does not declare that parser procedure or those DOM nodes."@en ;
+    rdfs:label "9.2 coverage"@en .
+
+html:Coverage-12_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "12.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#textHtml> ;
+    rdfs:label "12.1 coverage"@en .
+
+html:Coverage-12_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "12.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/html#applicationXhtmlXml> ;
+    rdfs:label "12.3 coverage"@en .

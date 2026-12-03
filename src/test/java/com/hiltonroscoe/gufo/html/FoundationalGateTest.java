@@ -27,8 +27,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Phase 1. The spine declares no domain class.
- * The catalog {@code cq/foundational-cq.ttl} is the question list the gate runs.
+ * Global gate. The spine declares no domain class.
+ * Domain classes live in {@code ontology/documents.ttl}.
+ * The catalogs are the question list the gate runs.
  * A pinned edition in {@code references/} is re-extracted and compared with
  * {@code ontology/extracted-manifest.txt} and {@code ontology/provisions.tsv}.
  */
@@ -45,11 +46,17 @@ class FoundationalGateTest {
 
     @Test
     void spinePassesTheGlobalGate() throws Exception {
-        var files = List.of(
+        var spine = List.of(
                 ROOT.resolve("ontology/foundational.ttl"),
                 ROOT.resolve("ontology/foundational-abox.ttl"));
+        var files = List.of(
+                ROOT.resolve("ontology/foundational.ttl"),
+                ROOT.resolve("ontology/foundational-abox.ttl"),
+                ROOT.resolve("ontology/documents.ttl"),
+                ROOT.resolve("ontology/documents-abox.ttl"),
+                ROOT.resolve("ontology/alignment.ttl"));
         assertEquals(0, PublicationTransform.countSpecQuotes(NS + "specQuote", files));
-        assertEquals(0, domainClassCount(files));
+        assertEquals(0, domainClassCount(spine));
 
         for (var relative : List.of(
                 "ontology/foundational.ttl",
@@ -76,8 +83,8 @@ class FoundationalGateTest {
         assertEquals(readIfExists(ROOT.resolve("ontology/provisions.tsv")), provisions,
                 "ontology/provisions.tsv");
 
-        var catalog = ROOT.resolve("cq/foundational-cq.ttl");
-        var cqs = CqCatalog.read(catalog);
+        var cqs = new java.util.ArrayList<>(CqCatalog.read(ROOT.resolve("cq/foundational-cq.ttl")));
+        cqs.addAll(CqCatalog.read(ROOT.resolve("cq/documents-cq.ttl")));
         var ids = cqs.stream().map(CqSpec::id).toList();
         assertTrue(ids.contains("imports-gufo"), ids.toString());
         assertTrue(ids.contains("imports-markup"), ids.toString());
@@ -88,6 +95,10 @@ class FoundationalGateTest {
                 .normalize();
         assertTrue(Files.isRegularFile(markup),
                 "sibling ontology is required and was not found: " + markup);
+        Path xmlmedia = ROOT.resolve("..").resolve("gufo-rfc7303-xmlmedia").resolve("ontology")
+                .resolve("foundational.ttl").normalize();
+        assertTrue(Files.isRegularFile(xmlmedia),
+                "sibling ontology is required and was not found: " + xmlmedia);
 
         var coverage = new CoverageSpec(
                 ROOT.resolve("ontology/clauses.ttl"),
@@ -96,7 +107,8 @@ class FoundationalGateTest {
                 ROOT.resolve("ontology/provisions.tsv"));
         var gate = new Gate(NS, files, List.of(
                 new SupportOntology(Bundled.GUFO_IRI, Bundled.gufoOntology()),
-                new SupportOntology(MARKUP, markup)),
+                new SupportOntology(MARKUP, markup),
+                new SupportOntology("https://hiltonroscoe.com/ns/gufo/xmlmedia#", xmlmedia)),
                 List.of(Bundled.gufoShapes()), cqs, coverage);
         var result = gate.run();
         assertTrue(result.passed(), result.report());

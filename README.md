@@ -12,7 +12,7 @@ Also pinned, and not axiomatized: Polyglot Markup, Candidate Recommendation, 17 
 
 The gate re-extracts each `.html`, `.htm`, `.xhtml`, `.xml`, and `.txt` file in `references/` and compares it with `ontology/extracted-manifest.txt` and `ontology/provisions.tsv`. `gufo-harness-html` is already a test dependency. A PDF edition adds `com.hiltonroscoe.gufo:gufo-harness-pdf` and is not part of that comparison.
 
-Reference rows are in `docs/clause-map.md` and are copied into the spine comment before any domain axiom. Citation individuals are in `ontology/references.ttl`. The spine does not import that module. This phase declares no domain class.
+Reference rows are in `docs/clause-map.md` and are copied into the spine comment before any domain axiom. Citation individuals are in `ontology/references.ttl`. The spine does not import that module. The spine declares no domain class. `ontology/documents.ttl` declares the language, the authoring document, the element, and the parse event. `ontology/alignment.ttl` is the only module that states `markup:alignsWith`.
 
 ## Gate
 
@@ -30,10 +30,13 @@ When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling
 
 ```
 references/                    pinned edition (PDF files are gitignored)
-ontology/foundational.ttl      Phase 1 spine. Imports gUFO and markup. No domain class yet
-ontology/foundational-abox.ttl Phase 1 examples. Empty until the first class
-ontology/clauses.ttl           leaf manifest, empty until the clause map
-ontology/coverage.ttl          one Coverage- entry per leaf, none yet
+ontology/foundational.ttl      Phase 1 spine. Imports gUFO and markup. No domain class
+ontology/foundational-abox.ttl Phase 1 examples. Empty of domain individuals
+ontology/documents.ttl         Document, element, syntax, and parse classes
+ontology/documents-abox.ttl    One sample document and the two media types
+ontology/alignment.ttl         Alignment to XML and SGML. Not an import
+ontology/clauses.ttl           leaf manifest for the clauses this revision closes
+ontology/coverage.ttl          one Coverage- entry per leaf
 ontology/extracted-manifest.txt  re-extraction of references/, absent until an edition is pinned
 ontology/provisions.tsv        requirement rows from that extraction
 cq/                            competency-question catalogs the gate executes

@@ -52,6 +52,8 @@ cit:modeledBy a owl:ObjectProperty .
     cit:modeledEdition "RFC 5646 (September 2009) and RFC 4647 (September 2006)" .
 <https://hiltonroscoe.com/ns/gufo/charmod#> a owl:NamedIndividual ;
     cit:modeledEdition "Character Model for the World Wide Web 1.0: Fundamentals, W3C Recommendation 15 February 2005" .
+<https://hiltonroscoe.com/ns/gufo/xmlmedia#> a owl:NamedIndividual ;
+    cit:modeledEdition "RFC 7303, XML Media Types, July 2014" .
 html:refABNF a markup:ReferencedPublication ;
     rdfs:label "[ABNF]"@en ;
     cit:citedEdition "ABNF, IETF STD 68, undated std68.txt" ;
@@ -295,8 +297,9 @@ html:refRFC6381 a markup:ReferencedPublication ;
     rdfs:comment "T4. No ontology of this cited edition is on main. Not an import. No classes of this document are declared in this namespace."@en .
 html:refRFC7303 a markup:ReferencedPublication ;
     rdfs:label "[RFC7303]"@en ;
-    cit:citedEdition "RFC 7303" ;
-    rdfs:comment "T5, same construct. Editions match https://hiltonroscoe.com/ns/gufo/xmlmedia#, which models RFC 7303, July 2014. No new media-type class. The module that names a media type imports that ontology. This record does not."@en .
+    cit:citedEdition "RFC 7303, XML Media Types, July 2014" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlmedia#> ;
+    rdfs:comment "T5, same construct. Editions match. The document module imports https://hiltonroscoe.com/ns/gufo/xmlmedia# and uses xmlmedia:MediaType. This record does not import it. No new media-type class."@en .
 html:refSELECTORS a markup:ReferencedPublication ;
     rdfs:label "[SELECTORS]"@en ;
     cit:citedEdition "Selectors, undated http://www.w3.org/TR/selectors/" ;
