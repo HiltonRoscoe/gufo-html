@@ -1,0 +1,28 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/html#elements-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/html#elements> ,
+                <https://hiltonroscoe.com/ns/gufo/html#documents> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-HTML element examples"@en ;
+    rdfs:comment "One paragraph, one line break, and one id attribute. No DOM node."@en .
+
+# These declarations keep the assertions logical. An IRI-to-IRI triple whose
+# predicate is undeclared in this file is typed as an annotation.
+html:hasElementType a owl:ObjectProperty .
+html:inheresInElement a owl:ObjectProperty .
+
+html:sampleParagraph a html:PElementType ;
+    rdfs:label "sample paragraph"@en ;
+    html:hasElementType html:PElementType .
+
+html:sampleBreak a html:BrElementType ;
+    rdfs:label "sample line break"@en ;
+    html:hasElementType html:BrElementType .
+
+html:sampleId a html:IdAttribute ;
+    rdfs:label "sample id attribute"@en ;
+    html:inheresInElement html:sampleParagraph .

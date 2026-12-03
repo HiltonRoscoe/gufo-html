@@ -1,0 +1,2696 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows for this module, before the axioms.
+# DOM. T4. No ontology on main. Not an import. Element interfaces are not
+# classes here. Section 3.2.2 stays recorded.
+# CSS. T4. No ontology on main. The style attribute is an HTML attribute.
+# CSS properties are not declared. https://hiltonroscoe.com/ns/gufo/css# is
+# not imported.
+# BCP 47. T2. The cited edition is undated bcp47.txt. The modeled edition is
+# RFC 5646 and RFC 4647. Not an import. No second language-tag class.
+# XML Base. T2. The cited edition is an undated latest-version link. The
+# modeled edition is XML Base (Second Edition), 28 January 2009. Not an import.
+# MathML. T2. The cited edition is undated MathML. https://hiltonroscoe.com/ns/gufo/mathml#
+# models MathML Core, 24 June 2025. Not an import. Not a subclass. The math
+# element in an HTML document is not a MathML Core element.
+# SVG. T2. The cited edition is undated SVG 1.1. https://hiltonroscoe.com/ns/gufo/svg2#
+# models SVG 2, 6 October 2026. Not an import. Not a subclass.
+# Selectors. T4. Section 4.14 is not a leaf of this module.
+#
+# gUFO, particular then stereotype:
+#   Content categories — object, then SubKind of element.
+#   Attribute types — intrinsic mode, then SubKind of attribute.
+#   AttributeType — types, then Type.
+#   DirKeyword and TranslateKeyword — abstract individual, then AbstractIndividualType.
+#   Empty and text content models — abstract individual, then AbstractIndividualType.
+#   Specific element types — object, then SubKind, and an instance of ElementType.
+#   Math and svg element types — object, then SubKind. Not a subclass of the
+#   other language's element.
+
+<https://hiltonroscoe.com/ns/gufo/html#elements> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/html#documents> ;
+    dc:title "gUFO-HTML elements"@en ;
+    rdfs:comment "Element types, content categories, and global attributes of HTML5, W3C Recommendation, 28 October 2014. Conditional categories are not subclasses. Ordered content models stay recorded. This module does not import DOM, CSS, MathML, SVG, BCP 47, or XML Base."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# Redeclared so assertions in this file stay logical axioms.
+html:hasLocalName a owl:DatatypeProperty .
+html:inNamespace a owl:ObjectProperty .
+html:hasContentModel a owl:ObjectProperty .
+html:namespaceUri a owl:DatatypeProperty .
+html:inheresInElement a owl:ObjectProperty .
+
+html:descendantElement a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "descendant element"@en ;
+    skos:definition "Relates an element to an element nested inside it, at any depth. Sibling order is not this property."@en ;
+    rdfs:domain html:Element ;
+    rdfs:range html:Element ;
+    cov:clauseNumber "3.2.4" .
+
+html:childElement a owl:ObjectProperty ;
+    rdfs:subPropertyOf html:descendantElement ;
+    rdfs:label "child element"@en ;
+    skos:definition "Relates an element to a child element. The property does not order those children."@en ;
+    rdfs:domain html:Element ;
+    rdfs:range html:Element ;
+    cov:clauseNumber "3.2.4" .
+
+html:bearsAttribute a owl:ObjectProperty ;
+    owl:inverseOf html:inheresInElement ;
+    rdfs:label "bears attribute"@en ;
+    skos:definition "Relates an element to an attribute that inheres in it."@en ;
+    rdfs:domain html:Element ;
+    rdfs:range html:Attribute ;
+    cov:clauseNumber "3.2.5" .
+
+# ---------------------------------------------------------------------------
+# Content categories. Section 3.2.4.1.
+# Sectioning, heading, phrasing, embedded, and interactive content are flow.
+# Embedded content is phrasing. Metadata is not always flow. Interactive
+# content is not always phrasing. A sectioning root is not sectioning content.
+# ---------------------------------------------------------------------------
+
+html:FlowContent a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "flow content"@en ;
+    skos:definition "An element that may appear in the body of a document. Sectioning content, heading content, phrasing content, embedded content, and interactive content are flow content."@en ;
+    cov:clauseNumber "3.2.4.1.2" ;
+    rdfs:comment "Object, then SubKind. Metadata is not a subclass: only some metadata elements are flow content."@en .
+
+html:SectioningContent a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:label "sectioning content"@en ;
+    skos:definition "Flow content that opens a scope for headings and footers."@en ;
+    cov:clauseNumber "3.2.4.1.3" ;
+    rdfs:comment "Object, then SubKind."@en .
+
+html:HeadingContent a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:label "heading content"@en ;
+    skos:definition "Flow content that heads a section."@en ;
+    cov:clauseNumber "3.2.4.1.4" ;
+    rdfs:comment "Object, then SubKind."@en .
+
+html:PhrasingContent a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:label "phrasing content"@en ;
+    skos:definition "Flow content that forms the text of a document, including the elements that mark that text."@en ;
+    cov:clauseNumber "3.2.4.1.5" ;
+    rdfs:comment "Object, then SubKind."@en .
+
+html:EmbeddedContent a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:label "embedded content"@en ;
+    skos:definition "Phrasing content that brings another resource, or another namespace, into the document."@en ;
+    cov:clauseNumber "3.2.4.1.6" ;
+    rdfs:comment "Object, then SubKind. Embedded content is phrasing content. It is not always interactive content."@en .
+
+html:InteractiveContent a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:label "interactive content"@en ;
+    skos:definition "Flow content the user can activate. It is not always phrasing content."@en ;
+    cov:clauseNumber "3.2.4.1.7" ;
+    rdfs:comment "Object, then SubKind. Not a subclass of phrasing content."@en .
+
+html:MetadataContent a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "metadata content"@en ;
+    skos:definition "An element that sets up the document, its presentation, its behavior, or its relationship to other documents."@en ;
+    cov:clauseNumber "3.2.4.1.1" ;
+    rdfs:comment "Object, then SubKind. Not a subclass of flow content."@en .
+
+html:PalpableContent a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "palpable content"@en ;
+    skos:definition "An element a content model can count as palpable. An element that carries the hidden attribute is not counted for that parent requirement; the exception is not a further subclass of this class."@en ;
+    cov:clauseNumber "3.2.4.1.8" ;
+    rdfs:comment "Object, then SubKind."@en .
+
+html:ScriptSupportingElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "script-supporting element"@en ;
+    skos:definition "An element that supports scripting and may stand beside other elements where a content model names it."@en ;
+    cov:clauseNumber "3.2.4.1.9" ;
+    rdfs:comment "Object, then SubKind."@en .
+
+html:SectioningRoot a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "sectioning root"@en ;
+    skos:definition "An element that can carry its own outline. Headings inside it do not contribute to the outlines of its ancestors. It is not sectioning content."@en ;
+    cov:clauseNumber "4.3.1" ;
+    rdfs:comment "Object, then SubKind. Not a subclass of sectioning content."@en .
+
+html:FormAssociatedElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "form-associated element"@en ;
+    skos:definition "An element that can have a form owner."@en ;
+    cov:clauseNumber "4.10.2" ;
+    rdfs:comment "Object, then SubKind. The form-owner algorithm is not this class."@en .
+
+html:ListedElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:FormAssociatedElement ;
+    rdfs:label "listed element"@en ;
+    skos:definition "A form-associated element that is listed in the form and fieldset element collections."@en ;
+    cov:clauseNumber "4.10.2" ;
+    rdfs:comment "Object, then SubKind."@en .
+
+html:LabelableElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:FormAssociatedElement ;
+    rdfs:label "labelable element"@en ;
+    skos:definition "A form-associated element that a label can name."@en ;
+    cov:clauseNumber "4.10.2" ;
+    rdfs:comment "Object, then SubKind."@en .
+
+html:SubmittableElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:FormAssociatedElement ;
+    rdfs:label "submittable element"@en ;
+    skos:definition "A form-associated element that can contribute to the form data set when a form is submitted."@en ;
+    cov:clauseNumber "4.10.2" ;
+    rdfs:comment "Object, then SubKind. Building the form data set is an ordered procedure and is not this class."@en .
+
+html:ResettableElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:FormAssociatedElement ;
+    rdfs:label "resettable element"@en ;
+    skos:definition "A form-associated element that a form reset can restore."@en ;
+    cov:clauseNumber "4.10.2" ;
+    rdfs:comment "Object, then SubKind. The reset steps are not this class."@en .
+
+html:ReassociateableElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:FormAssociatedElement ;
+    rdfs:label "reassociateable element"@en ;
+    skos:definition "A form-associated element whose form owner can change."@en ;
+    cov:clauseNumber "4.10.2" ;
+    rdfs:comment "Object, then SubKind."@en .
+
+# ---------------------------------------------------------------------------
+# Content-model individuals. Order is not stated.
+# ---------------------------------------------------------------------------
+
+html:EmptyContentModel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf html:ContentModel ;
+    rdfs:label "empty content model"@en ;
+    skos:definition "The content model that admits no element children."@en ;
+    cov:clauseNumber "3.2.3" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en .
+
+html:TextContentModel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf html:ContentModel ;
+    rdfs:label "text content model"@en ;
+    skos:definition "The content model that admits text and no element children."@en ;
+    cov:clauseNumber "3.2.3" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Text is not an element."@en .
+
+html:NonWhitespaceTextContentModel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf html:TextContentModel ;
+    rdfs:label "non-whitespace text content model"@en ;
+    skos:definition "The text content model that does not accept inter-element whitespace alone. Distinguishing that whitespace is a character test, not a sequence of elements."@en ;
+    cov:clauseNumber "4.2.2" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en .
+
+html:emptyContentModel a html:EmptyContentModel ;
+    rdfs:label "empty content model"@en .
+
+html:textContentModel a html:TextContentModel ;
+    rdfs:label "text content model"@en .
+
+html:nonWhitespaceTextContentModel a html:NonWhitespaceTextContentModel ;
+    rdfs:label "non-whitespace text content model"@en .
+
+html:flowContentModel a html:ContentModel ;
+    rdfs:label "flow content model"@en .
+
+html:phrasingContentModel a html:ContentModel ;
+    rdfs:label "phrasing content model"@en .
+
+html:metadataContentModel a html:ContentModel ;
+    rdfs:label "metadata content model"@en .
+
+html:embeddedContentModel a html:ContentModel ;
+    rdfs:label "embedded content model"@en .
+
+html:sectioningContentModel a html:ContentModel ;
+    rdfs:label "sectioning content model"@en .
+
+html:headingContentModel a html:ContentModel ;
+    rdfs:label "heading content model"@en .
+
+html:interactiveContentModel a html:ContentModel ;
+    rdfs:label "interactive content model"@en .
+
+html:palpableContentModel a html:ContentModel ;
+    rdfs:label "palpable content model"@en .
+
+html:scriptSupportingContentModel a html:ContentModel ;
+    rdfs:label "script-supporting content model"@en .
+
+# ---------------------------------------------------------------------------
+# Attributes. Section 3.2.5 and the dimension attributes.
+# ---------------------------------------------------------------------------
+
+html:AttributeType a owl:Class , owl:NamedIndividual , gufo:Type ;
+    gufo:categorizes html:Attribute ;
+    rdfs:label "attribute type"@en ;
+    skos:definition "The set of attributes that share a name. A specific attribute type is an instance of this class and a subclass of attribute."@en ;
+    cov:clauseNumber "3.2.5" ;
+    rdfs:comment "Types, then Type. No endurant stereotype."@en .
+
+html:dirKeyword a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "dir keyword"@en ;
+    skos:definition "Relates a dir attribute to the one keyword that is its value."@en ;
+    rdfs:domain html:DirAttribute ;
+    rdfs:range html:DirKeyword ;
+    cov:clauseNumber "3.2.5.6" .
+
+html:translateKeyword a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "translate keyword"@en ;
+    skos:definition "Relates a translate attribute to the one keyword that is its value."@en ;
+    rdfs:domain html:TranslateAttribute ;
+    rdfs:range html:TranslateKeyword ;
+    cov:clauseNumber "3.2.5.4" .
+
+html:classToken a owl:DatatypeProperty ;
+    rdfs:label "class token"@en ;
+    skos:definition "One token of a class attribute. Several tokens may inhere in one attribute. Their order is not significant."@en ;
+    rdfs:domain html:ClassAttribute ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "3.2.5.7" .
+
+html:dimensionValue a owl:DatatypeProperty ;
+    rdfs:label "dimension value"@en ;
+    skos:definition "The non-negative integer carried by a width or height attribute, in CSS pixels."@en ;
+    rdfs:domain html:DimensionAttribute ;
+    rdfs:range xsd:nonNegativeInteger ;
+    cov:clauseNumber "4.7.16" .
+
+html:DirKeyword a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( html:ltr html:rtl html:autoDir )
+    ] ;
+    rdfs:label "dir keyword"@en ;
+    skos:definition "One of the dir keywords ltr, rtl, and auto. The auto keyword's direction is chosen by a scan of the text; that scan is not this class."@en ;
+    cov:clauseNumber "3.2.5.6" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The three keywords are the whole set."@en .
+
+html:ltr a html:DirKeyword ;
+    rdfs:label "ltr"@en ;
+    owl:differentFrom html:rtl , html:autoDir .
+
+html:rtl a html:DirKeyword ;
+    rdfs:label "rtl"@en ;
+    owl:differentFrom html:autoDir .
+
+html:autoDir a html:DirKeyword ;
+    rdfs:label "auto"@en .
+
+html:TranslateKeyword a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( html:translateYes html:translateNo html:translateEmpty )
+    ] ;
+    rdfs:label "translate keyword"@en ;
+    skos:definition "One of the translate keywords yes, no, and the empty string. The inherit state is the missing value, and it is not one of these keywords."@en ;
+    cov:clauseNumber "3.2.5.4" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en .
+
+html:translateYes a html:TranslateKeyword ;
+    rdfs:label "yes"@en ;
+    owl:differentFrom html:translateNo , html:translateEmpty .
+
+html:translateNo a html:TranslateKeyword ;
+    rdfs:label "no"@en ;
+    owl:differentFrom html:translateEmpty .
+
+html:translateEmpty a html:TranslateKeyword ;
+    rdfs:label "empty translate keyword"@en .
+
+html:AccessKeyAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:label "accesskey attribute type"@en ;
+    skos:definition "The global attribute that assigns a keyboard shortcut to an element. The shortcut-assignment steps are not this class."@en ;
+    cov:clauseNumber "3.2.5" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted: instance of the attribute-type powertype, and subclass of attribute."@en .
+
+html:ClassAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:label "class attribute type"@en ;
+    skos:definition "The global attribute whose value is a set of class tokens."@en ;
+    cov:clauseNumber "3.2.5.7" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted: instance of the attribute-type powertype, and subclass of attribute."@en .
+
+html:ContentEditableAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:label "contenteditable attribute type"@en ;
+    skos:definition "The global attribute that marks an element as editable. The editing host algorithm is not this class."@en ;
+    cov:clauseNumber "3.2.5" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted: instance of the attribute-type powertype, and subclass of attribute."@en .
+
+html:DirAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:dirKeyword ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:DirKeyword
+    ] ;
+    rdfs:label "dir attribute type"@en ;
+    skos:definition "The global attribute that states the element's directionality with one dir keyword."@en ;
+    cov:clauseNumber "3.2.5.6" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted: instance of the attribute-type powertype, and subclass of attribute."@en .
+
+html:HiddenAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:label "hidden attribute type"@en ;
+    skos:definition "The global attribute that marks an element as hidden. How a hidden element is not shown is not this class."@en ;
+    cov:clauseNumber "3.2.5" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted: instance of the attribute-type powertype, and subclass of attribute."@en .
+
+html:IdAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:label "id attribute type"@en ;
+    skos:definition "The global attribute that gives an element an identifier. Uniqueness of that identifier inside one document is not an OWL key: a key on the element would make the value unique across every document."@en ;
+    cov:clauseNumber "3.2.5.1" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted: instance of the attribute-type powertype, and subclass of attribute."@en .
+
+html:LangAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:label "lang attribute type"@en ;
+    skos:definition "The global attribute that names the language of an element's content. The value is a BCP 47 language tag, and this module does not declare a second language-tag class."@en ;
+    cov:clauseNumber "3.2.5.3" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted: instance of the attribute-type powertype, and subclass of attribute."@en .
+
+html:SpellcheckAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:label "spellcheck attribute type"@en ;
+    skos:definition "The global attribute that hints whether spelling and grammar checking apply to an element."@en ;
+    cov:clauseNumber "3.2.5" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted: instance of the attribute-type powertype, and subclass of attribute."@en .
+
+html:StyleAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:label "style attribute type"@en ;
+    skos:definition "The global attribute whose value is a CSS declaration block. This module does not declare CSS properties."@en ;
+    cov:clauseNumber "3.2.5.8" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted: instance of the attribute-type powertype, and subclass of attribute."@en .
+
+html:TabIndexAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:label "tabindex attribute type"@en ;
+    skos:definition "The global attribute that places an element in the sequential focus navigation. The focus order is not this class."@en ;
+    cov:clauseNumber "3.2.5" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted: instance of the attribute-type powertype, and subclass of attribute."@en .
+
+html:TitleAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:label "title attribute type"@en ;
+    skos:definition "The global attribute that carries advisory information for an element."@en ;
+    cov:clauseNumber "3.2.5.2" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted: instance of the attribute-type powertype, and subclass of attribute."@en .
+
+html:TranslateAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:translateKeyword ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:TranslateKeyword
+    ] ;
+    rdfs:label "translate attribute type"@en ;
+    skos:definition "The global attribute that says whether an element's values are offered for translation, using one translate keyword."@en ;
+    cov:clauseNumber "3.2.5.4" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted: instance of the attribute-type powertype, and subclass of attribute."@en .
+
+html:XmlLangAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:label "xml:lang attribute type"@en ;
+    skos:definition "The xml:lang attribute on an HTML element. Its value is a BCP 47 language tag. This module does not import the BCP 47 ontology and does not declare a second language-tag class."@en ;
+    cov:clauseNumber "3.2.5.3" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted: instance of the attribute-type powertype, and subclass of attribute."@en .
+
+html:XmlBaseAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:label "xml:base attribute type"@en ;
+    skos:definition "The xml:base attribute on an HTML element. Base-URI resolution belongs to XML Base, which this module does not import."@en ;
+    cov:clauseNumber "3.2.5.5" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted: instance of the attribute-type powertype, and subclass of attribute."@en .
+
+html:EventHandlerAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:label "event-handler attribute type"@en ;
+    skos:definition "An event-handler content attribute, one of the on* attributes that may be specified on an HTML element. The order in which a handler runs is not this class."@en ;
+    cov:clauseNumber "3.2.5" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted: instance of the attribute-type powertype, and subclass of attribute."@en .
+
+html:DataStarAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:label "data-* attribute type"@en ;
+    skos:definition "A custom data attribute whose name begins with data-. The name pattern is not an enumeration of individuals."@en ;
+    cov:clauseNumber "3.2.5.9" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted: instance of the attribute-type powertype, and subclass of attribute."@en .
+
+html:DimensionAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:label "dimension attribute type"@en ;
+    skos:definition "A width or height attribute. The value is a non-negative integer in CSS pixels. The aspect-ratio inequality between the two attributes is not an OWL axiom."@en ;
+    cov:clauseNumber "4.7.16" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Width and height are the attribute types."@en .
+
+html:WidthAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:subClassOf html:DimensionAttribute ;
+    rdfs:label "width attribute type"@en ;
+    skos:definition "The width attribute. Its value is a non-negative integer in CSS pixels."@en ;
+    cov:clauseNumber "4.7.16" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted."@en .
+
+html:HeightAttribute a owl:Class , owl:NamedIndividual , gufo:SubKind , html:AttributeType ;
+    rdfs:subClassOf html:Attribute ;
+    rdfs:subClassOf html:DimensionAttribute ;
+    rdfs:label "height attribute type"@en ;
+    skos:definition "The height attribute. Its value is a non-negative integer in CSS pixels."@en ;
+    cov:clauseNumber "4.7.16" ;
+    rdfs:comment "Intrinsic mode, then SubKind. Both punning facets are asserted."@en .
+
+html:Element rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:bearsAttribute ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:AccessKeyAttribute
+    ] .
+
+html:Element rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:bearsAttribute ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:ClassAttribute
+    ] .
+
+html:Element rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:bearsAttribute ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:ContentEditableAttribute
+    ] .
+
+html:Element rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:bearsAttribute ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:DirAttribute
+    ] .
+
+html:Element rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:bearsAttribute ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:HiddenAttribute
+    ] .
+
+html:Element rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:bearsAttribute ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:IdAttribute
+    ] .
+
+html:Element rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:bearsAttribute ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:LangAttribute
+    ] .
+
+html:Element rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:bearsAttribute ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:SpellcheckAttribute
+    ] .
+
+html:Element rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:bearsAttribute ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:StyleAttribute
+    ] .
+
+html:Element rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:bearsAttribute ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:TabIndexAttribute
+    ] .
+
+html:Element rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:bearsAttribute ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:TitleAttribute
+    ] .
+
+html:Element rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:bearsAttribute ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:TranslateAttribute
+    ] .
+
+html:Element rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:bearsAttribute ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:XmlLangAttribute
+    ] .
+
+html:Element rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:bearsAttribute ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:XmlBaseAttribute
+    ] .
+
+html:Element rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:bearsAttribute ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:WidthAttribute
+    ] .
+
+html:Element rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:bearsAttribute ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass html:HeightAttribute
+    ] .
+
+
+# ---------------------------------------------------------------------------
+# Foreign elements. The HTML categories are this recommendation's.
+# Recovery steps and the other language's semantics are not these classes.
+# ---------------------------------------------------------------------------
+
+html:MathMlNamespace a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf html:ElementNamespace ;
+    rdfs:label "MathML namespace"@en ;
+    skos:definition "The MathML namespace http://www.w3.org/1998/Math/MathML, as named for a math element used in an HTML document."@en ;
+    cov:clauseNumber "4.7.14" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a class of the MathML ontology."@en .
+
+html:SvgNamespace a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf html:ElementNamespace ;
+    rdfs:label "SVG namespace"@en ;
+    skos:definition "The SVG namespace http://www.w3.org/2000/svg, as named for an svg element used in an HTML document."@en ;
+    cov:clauseNumber "4.7.15" ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a class of the SVG ontology."@en .
+
+html:mathmlNamespace a html:MathMlNamespace ;
+    rdfs:label "MathML namespace"@en ;
+    html:namespaceUri "http://www.w3.org/1998/Math/MathML"^^xsd:anyURI .
+
+html:svgNamespace a html:SvgNamespace ;
+    rdfs:label "SVG namespace"@en ;
+    html:namespaceUri "http://www.w3.org/2000/svg"^^xsd:anyURI .
+
+html:MathElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:EmbeddedContent ;
+    rdfs:label "math element type"@en ;
+    skos:definition "The element type whose local name is math and whose namespace is the MathML namespace. For HTML content models it is embedded content, and therefore phrasing content and flow content. It is not a subclass of a MathML Core element."@en ;
+    cov:clauseNumber "4.7.14" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted. The mtext and merror recovery steps are not this class."@en .
+
+html:MathElementType html:hasLocalName "math" ;
+    html:inNamespace html:mathmlNamespace .
+
+html:SvgElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:EmbeddedContent ;
+    rdfs:label "svg element type"@en ;
+    skos:definition "The element type whose local name is svg and whose namespace is the SVG namespace. For HTML content models it is embedded content, and therefore phrasing content and flow content. It is not a subclass of an SVG 2 element."@en ;
+    cov:clauseNumber "4.7.15" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted. Exporting an SVG fragment is not this class."@en .
+
+html:SvgElementType html:hasLocalName "svg" ;
+    html:inNamespace html:svgNamespace .
+
+# ---------------------------------------------------------------------------
+# Element types. Section 4.
+# ---------------------------------------------------------------------------
+
+html:HeadElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "head element type"@en ;
+    skos:definition "The element type whose local name is head and whose namespace is the HTML namespace. Unconditional categories: no broad category. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.2.1" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:HeadElementType html:hasLocalName "head" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:TitleElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:MetadataContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "title element type"@en ;
+    skos:definition "The element type whose local name is title and whose namespace is the HTML namespace. Unconditional categories: metadata content. Element children are not admitted. The content is text other than inter-element whitespace. The whitespace test is a character test, not a child sequence."@en ;
+    cov:clauseNumber "4.2.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:TitleElementType html:hasLocalName "title" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:nonWhitespaceTextContentModel .
+
+
+html:BaseElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:MetadataContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "base element type"@en ;
+    skos:definition "The element type whose local name is base and whose namespace is the HTML namespace. Unconditional categories: metadata content. Element children are not admitted."@en ;
+    cov:clauseNumber "4.2.3" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:BaseElementType html:hasLocalName "base" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:emptyContentModel .
+
+
+html:LinkElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:MetadataContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "link element type"@en ;
+    skos:definition "The element type whose local name is link and whose namespace is the HTML namespace. Unconditional categories: metadata content. Element children are not admitted."@en ;
+    cov:clauseNumber "4.2.4" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:LinkElementType html:hasLocalName "link" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:emptyContentModel .
+
+
+html:MetaElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:MetadataContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "meta element type"@en ;
+    skos:definition "The element type whose local name is meta and whose namespace is the HTML namespace. Unconditional categories: metadata content. Element children are not admitted."@en ;
+    cov:clauseNumber "4.2.5" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:MetaElementType html:hasLocalName "meta" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:emptyContentModel .
+
+
+html:StyleElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:MetadataContent ;
+    rdfs:label "style element type"@en ;
+    skos:definition "The element type whose local name is style and whose namespace is the HTML namespace. Unconditional categories: metadata content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.2.6" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:StyleElementType html:hasLocalName "style" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:BodyElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:SectioningRoot ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:label "body element type"@en ;
+    skos:definition "The element type whose local name is body and whose namespace is the HTML namespace. Unconditional categories: sectioning root. Element children belong to flow content."@en ;
+    cov:clauseNumber "4.3.1" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:BodyElementType html:hasLocalName "body" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:ArticleElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:SectioningContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:MainElementType ]
+    ] ;
+    rdfs:label "article element type"@en ;
+    skos:definition "The element type whose local name is article and whose namespace is the HTML namespace. Unconditional categories: flow content, sectioning content, palpable content. Element children belong to flow content. Named descendants are excluded."@en ;
+    cov:clauseNumber "4.3.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:ArticleElementType html:hasLocalName "article" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:SectionElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:SectioningContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:label "section element type"@en ;
+    skos:definition "The element type whose local name is section and whose namespace is the HTML namespace. Unconditional categories: flow content, sectioning content, palpable content. Element children belong to flow content."@en ;
+    cov:clauseNumber "4.3.3" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:SectionElementType html:hasLocalName "section" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:NavElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:SectioningContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:MainElementType ]
+    ] ;
+    rdfs:label "nav element type"@en ;
+    skos:definition "The element type whose local name is nav and whose namespace is the HTML namespace. Unconditional categories: flow content, sectioning content, palpable content. Element children belong to flow content. Named descendants are excluded."@en ;
+    cov:clauseNumber "4.3.4" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:NavElementType html:hasLocalName "nav" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:AsideElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:SectioningContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:MainElementType ]
+    ] ;
+    rdfs:label "aside element type"@en ;
+    skos:definition "The element type whose local name is aside and whose namespace is the HTML namespace. Unconditional categories: flow content, sectioning content, palpable content. Element children belong to flow content. Named descendants are excluded."@en ;
+    cov:clauseNumber "4.3.5" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:AsideElementType html:hasLocalName "aside" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:H1ElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:HeadingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "h1 element type"@en ;
+    skos:definition "The element type whose local name is h1 and whose namespace is the HTML namespace. Unconditional categories: flow content, heading content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.3.6" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:H1ElementType html:hasLocalName "h1" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:H2ElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:HeadingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "h2 element type"@en ;
+    skos:definition "The element type whose local name is h2 and whose namespace is the HTML namespace. Unconditional categories: flow content, heading content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.3.6" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:H2ElementType html:hasLocalName "h2" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:H3ElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:HeadingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "h3 element type"@en ;
+    skos:definition "The element type whose local name is h3 and whose namespace is the HTML namespace. Unconditional categories: flow content, heading content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.3.6" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:H3ElementType html:hasLocalName "h3" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:H4ElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:HeadingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "h4 element type"@en ;
+    skos:definition "The element type whose local name is h4 and whose namespace is the HTML namespace. Unconditional categories: flow content, heading content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.3.6" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:H4ElementType html:hasLocalName "h4" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:H5ElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:HeadingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "h5 element type"@en ;
+    skos:definition "The element type whose local name is h5 and whose namespace is the HTML namespace. Unconditional categories: flow content, heading content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.3.6" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:H5ElementType html:hasLocalName "h5" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:H6ElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:HeadingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "h6 element type"@en ;
+    skos:definition "The element type whose local name is h6 and whose namespace is the HTML namespace. Unconditional categories: flow content, heading content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.3.6" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:H6ElementType html:hasLocalName "h6" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:HeaderElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:HeaderElementType ]
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:FooterElementType ]
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:MainElementType ]
+    ] ;
+    rdfs:label "header element type"@en ;
+    skos:definition "The element type whose local name is header and whose namespace is the HTML namespace. Unconditional categories: flow content, palpable content. Element children belong to flow content. Named descendants are excluded."@en ;
+    cov:clauseNumber "4.3.7" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:HeaderElementType html:hasLocalName "header" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:FooterElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:HeaderElementType ]
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:FooterElementType ]
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:MainElementType ]
+    ] ;
+    rdfs:label "footer element type"@en ;
+    skos:definition "The element type whose local name is footer and whose namespace is the HTML namespace. Unconditional categories: flow content, palpable content. Element children belong to flow content. Named descendants are excluded."@en ;
+    cov:clauseNumber "4.3.8" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:FooterElementType html:hasLocalName "footer" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:AddressElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:HeadingContent ]
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:SectioningContent ]
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:HeaderElementType ]
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:FooterElementType ]
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:AddressElementType ]
+    ] ;
+    rdfs:label "address element type"@en ;
+    skos:definition "The element type whose local name is address and whose namespace is the HTML namespace. Unconditional categories: flow content, palpable content. Element children belong to flow content. Named descendants are excluded."@en ;
+    cov:clauseNumber "4.3.9" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:AddressElementType html:hasLocalName "address" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:PElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "p element type"@en ;
+    skos:definition "The element type whose local name is p and whose namespace is the HTML namespace. Unconditional categories: flow content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.4.1" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:PElementType html:hasLocalName "p" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:HrElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "hr element type"@en ;
+    skos:definition "The element type whose local name is hr and whose namespace is the HTML namespace. Unconditional categories: flow content. Element children are not admitted."@en ;
+    cov:clauseNumber "4.4.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:HrElementType html:hasLocalName "hr" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:emptyContentModel .
+
+
+html:PreElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "pre element type"@en ;
+    skos:definition "The element type whose local name is pre and whose namespace is the HTML namespace. Unconditional categories: flow content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.4.3" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:PreElementType html:hasLocalName "pre" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:BlockquoteElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:SectioningRoot ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:label "blockquote element type"@en ;
+    skos:definition "The element type whose local name is blockquote and whose namespace is the HTML namespace. Unconditional categories: flow content, sectioning root, palpable content. Element children belong to flow content."@en ;
+    cov:clauseNumber "4.4.4" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:BlockquoteElementType html:hasLocalName "blockquote" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:OlElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:label "ol element type"@en ;
+    skos:definition "The element type whose local name is ol and whose namespace is the HTML namespace. Unconditional categories: flow content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.4.5" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:OlElementType html:hasLocalName "ol" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:UlElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:label "ul element type"@en ;
+    skos:definition "The element type whose local name is ul and whose namespace is the HTML namespace. Unconditional categories: flow content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.4.6" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:UlElementType html:hasLocalName "ul" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:LiElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:label "li element type"@en ;
+    skos:definition "The element type whose local name is li and whose namespace is the HTML namespace. Unconditional categories: no broad category. Element children belong to flow content."@en ;
+    cov:clauseNumber "4.4.7" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:LiElementType html:hasLocalName "li" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:DlElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:label "dl element type"@en ;
+    skos:definition "The element type whose local name is dl and whose namespace is the HTML namespace. Unconditional categories: flow content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.4.8" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:DlElementType html:hasLocalName "dl" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:DtElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:HeaderElementType ]
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:FooterElementType ]
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:SectioningContent ]
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:HeadingContent ]
+    ] ;
+    rdfs:label "dt element type"@en ;
+    skos:definition "The element type whose local name is dt and whose namespace is the HTML namespace. Unconditional categories: no broad category. Element children belong to flow content. Named descendants are excluded."@en ;
+    cov:clauseNumber "4.4.9" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:DtElementType html:hasLocalName "dt" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:DdElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:label "dd element type"@en ;
+    skos:definition "The element type whose local name is dd and whose namespace is the HTML namespace. Unconditional categories: no broad category. Element children belong to flow content."@en ;
+    cov:clauseNumber "4.4.10" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:DdElementType html:hasLocalName "dd" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:FigureElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:SectioningRoot ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:label "figure element type"@en ;
+    skos:definition "The element type whose local name is figure and whose namespace is the HTML namespace. Unconditional categories: flow content, sectioning root, palpable content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.4.11" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:FigureElementType html:hasLocalName "figure" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:FigcaptionElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:label "figcaption element type"@en ;
+    skos:definition "The element type whose local name is figcaption and whose namespace is the HTML namespace. Unconditional categories: no broad category. Element children belong to flow content."@en ;
+    cov:clauseNumber "4.4.12" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:FigcaptionElementType html:hasLocalName "figcaption" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:DivElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:label "div element type"@en ;
+    skos:definition "The element type whose local name is div and whose namespace is the HTML namespace. Unconditional categories: flow content, palpable content. Element children belong to flow content."@en ;
+    cov:clauseNumber "4.4.13" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:DivElementType html:hasLocalName "div" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:MainElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:label "main element type"@en ;
+    skos:definition "The element type whose local name is main and whose namespace is the HTML namespace. Unconditional categories: flow content, palpable content. Element children belong to flow content."@en ;
+    cov:clauseNumber "4.4.14" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:MainElementType html:hasLocalName "main" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:AElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:InteractiveContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:label "a element type"@en ;
+    skos:definition "The element type whose local name is a and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, interactive content, palpable content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.5.1" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:AElementType html:hasLocalName "a" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:EmElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "em element type"@en ;
+    skos:definition "The element type whose local name is em and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:EmElementType html:hasLocalName "em" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:StrongElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "strong element type"@en ;
+    skos:definition "The element type whose local name is strong and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.3" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:StrongElementType html:hasLocalName "strong" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:SmallElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "small element type"@en ;
+    skos:definition "The element type whose local name is small and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.4" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:SmallElementType html:hasLocalName "small" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:SElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "s element type"@en ;
+    skos:definition "The element type whose local name is s and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.5" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:SElementType html:hasLocalName "s" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:CiteElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "cite element type"@en ;
+    skos:definition "The element type whose local name is cite and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.6" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:CiteElementType html:hasLocalName "cite" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:QElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "q element type"@en ;
+    skos:definition "The element type whose local name is q and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.7" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:QElementType html:hasLocalName "q" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:DfnElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:DfnElementType ]
+    ] ;
+    rdfs:label "dfn element type"@en ;
+    skos:definition "The element type whose local name is dfn and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content. Named descendants are excluded."@en ;
+    cov:clauseNumber "4.5.8" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:DfnElementType html:hasLocalName "dfn" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:AbbrElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "abbr element type"@en ;
+    skos:definition "The element type whose local name is abbr and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.9" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:AbbrElementType html:hasLocalName "abbr" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:DataElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "data element type"@en ;
+    skos:definition "The element type whose local name is data and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.10" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:DataElementType html:hasLocalName "data" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:TimeElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "time element type"@en ;
+    skos:definition "The element type whose local name is time and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.11" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:TimeElementType html:hasLocalName "time" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:CodeElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "code element type"@en ;
+    skos:definition "The element type whose local name is code and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.12" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:CodeElementType html:hasLocalName "code" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:VarElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "var element type"@en ;
+    skos:definition "The element type whose local name is var and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.13" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:VarElementType html:hasLocalName "var" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:SampElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "samp element type"@en ;
+    skos:definition "The element type whose local name is samp and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.14" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:SampElementType html:hasLocalName "samp" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:KbdElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "kbd element type"@en ;
+    skos:definition "The element type whose local name is kbd and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.15" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:KbdElementType html:hasLocalName "kbd" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:SubElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "sub element type"@en ;
+    skos:definition "The element type whose local name is sub and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.16" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:SubElementType html:hasLocalName "sub" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:SupElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "sup element type"@en ;
+    skos:definition "The element type whose local name is sup and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.16" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:SupElementType html:hasLocalName "sup" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:IElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "i element type"@en ;
+    skos:definition "The element type whose local name is i and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.17" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:IElementType html:hasLocalName "i" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:BElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "b element type"@en ;
+    skos:definition "The element type whose local name is b and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.18" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:BElementType html:hasLocalName "b" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:UElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "u element type"@en ;
+    skos:definition "The element type whose local name is u and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.19" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:UElementType html:hasLocalName "u" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:MarkElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "mark element type"@en ;
+    skos:definition "The element type whose local name is mark and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.20" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:MarkElementType html:hasLocalName "mark" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:RubyElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:label "ruby element type"@en ;
+    skos:definition "The element type whose local name is ruby and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.5.21" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:RubyElementType html:hasLocalName "ruby" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:RbElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "rb element type"@en ;
+    skos:definition "The element type whose local name is rb and whose namespace is the HTML namespace. Unconditional categories: no broad category. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.22" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:RbElementType html:hasLocalName "rb" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:RtElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "rt element type"@en ;
+    skos:definition "The element type whose local name is rt and whose namespace is the HTML namespace. Unconditional categories: no broad category. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.23" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:RtElementType html:hasLocalName "rt" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:RtcElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "rtc element type"@en ;
+    skos:definition "The element type whose local name is rtc and whose namespace is the HTML namespace. Unconditional categories: no broad category. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.5.24" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:RtcElementType html:hasLocalName "rtc" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:RpElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "rp element type"@en ;
+    skos:definition "The element type whose local name is rp and whose namespace is the HTML namespace. Unconditional categories: no broad category. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.25" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:RpElementType html:hasLocalName "rp" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:BdiElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "bdi element type"@en ;
+    skos:definition "The element type whose local name is bdi and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.26" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:BdiElementType html:hasLocalName "bdi" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:BdoElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "bdo element type"@en ;
+    skos:definition "The element type whose local name is bdo and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.27" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:BdoElementType html:hasLocalName "bdo" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:SpanElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "span element type"@en ;
+    skos:definition "The element type whose local name is span and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.5.28" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:SpanElementType html:hasLocalName "span" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:BrElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "br element type"@en ;
+    skos:definition "The element type whose local name is br and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content. Element children are not admitted."@en ;
+    cov:clauseNumber "4.5.29" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:BrElementType html:hasLocalName "br" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:emptyContentModel .
+
+
+html:WbrElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "wbr element type"@en ;
+    skos:definition "The element type whose local name is wbr and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content. Element children are not admitted."@en ;
+    cov:clauseNumber "4.5.30" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:WbrElementType html:hasLocalName "wbr" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:emptyContentModel .
+
+
+html:InsElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:label "ins element type"@en ;
+    skos:definition "The element type whose local name is ins and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.6.1" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:InsElementType html:hasLocalName "ins" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:DelElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:label "del element type"@en ;
+    skos:definition "The element type whose local name is del and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.6.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:DelElementType html:hasLocalName "del" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:ImgElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:EmbeddedContent ;
+    rdfs:subClassOf html:FormAssociatedElement ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "img element type"@en ;
+    skos:definition "The element type whose local name is img and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, embedded content, form-associated element, palpable content. Element children are not admitted."@en ;
+    cov:clauseNumber "4.7.1" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:ImgElementType html:hasLocalName "img" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:emptyContentModel .
+
+
+html:IframeElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:EmbeddedContent ;
+    rdfs:subClassOf html:InteractiveContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:label "iframe element type"@en ;
+    skos:definition "The element type whose local name is iframe and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, embedded content, interactive content, palpable content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.7.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:IframeElementType html:hasLocalName "iframe" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:EmbedElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:EmbeddedContent ;
+    rdfs:subClassOf html:InteractiveContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "embed element type"@en ;
+    skos:definition "The element type whose local name is embed and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, embedded content, interactive content, palpable content. Element children are not admitted."@en ;
+    cov:clauseNumber "4.7.3" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:EmbedElementType html:hasLocalName "embed" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:emptyContentModel .
+
+
+html:ObjectElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:EmbeddedContent ;
+    rdfs:subClassOf html:ListedElement ;
+    rdfs:subClassOf html:SubmittableElement ;
+    rdfs:subClassOf html:ReassociateableElement ;
+    rdfs:subClassOf html:FormAssociatedElement ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:label "object element type"@en ;
+    skos:definition "The element type whose local name is object and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, embedded content, listed element, submittable element, reassociateable element, form-associated element, palpable content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.7.4" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:ObjectElementType html:hasLocalName "object" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:ParamElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "param element type"@en ;
+    skos:definition "The element type whose local name is param and whose namespace is the HTML namespace. Unconditional categories: no broad category. Element children are not admitted."@en ;
+    cov:clauseNumber "4.7.5" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:ParamElementType html:hasLocalName "param" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:emptyContentModel .
+
+
+html:VideoElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:EmbeddedContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:label "video element type"@en ;
+    skos:definition "The element type whose local name is video and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, embedded content, palpable content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.7.6" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:VideoElementType html:hasLocalName "video" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:AudioElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:EmbeddedContent ;
+    rdfs:label "audio element type"@en ;
+    skos:definition "The element type whose local name is audio and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, embedded content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.7.7" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:AudioElementType html:hasLocalName "audio" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:SourceElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "source element type"@en ;
+    skos:definition "The element type whose local name is source and whose namespace is the HTML namespace. Unconditional categories: no broad category. Element children are not admitted."@en ;
+    cov:clauseNumber "4.7.8" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:SourceElementType html:hasLocalName "source" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:emptyContentModel .
+
+
+html:TrackElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "track element type"@en ;
+    skos:definition "The element type whose local name is track and whose namespace is the HTML namespace. Unconditional categories: no broad category. Element children are not admitted."@en ;
+    cov:clauseNumber "4.7.9" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:TrackElementType html:hasLocalName "track" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:emptyContentModel .
+
+
+html:MapElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:label "map element type"@en ;
+    skos:definition "The element type whose local name is map and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, palpable content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.7.11" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:MapElementType html:hasLocalName "map" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:AreaElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "area element type"@en ;
+    skos:definition "The element type whose local name is area and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content. Element children are not admitted."@en ;
+    cov:clauseNumber "4.7.12" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:AreaElementType html:hasLocalName "area" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:emptyContentModel .
+
+
+html:TableElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:label "table element type"@en ;
+    skos:definition "The element type whose local name is table and whose namespace is the HTML namespace. Unconditional categories: flow content, palpable content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.9.1" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:TableElementType html:hasLocalName "table" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:CaptionElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:TableElementType ]
+    ] ;
+    rdfs:label "caption element type"@en ;
+    skos:definition "The element type whose local name is caption and whose namespace is the HTML namespace. Unconditional categories: no broad category. Element children belong to flow content. Named descendants are excluded."@en ;
+    cov:clauseNumber "4.9.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:CaptionElementType html:hasLocalName "caption" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:ColgroupElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "colgroup element type"@en ;
+    skos:definition "The element type whose local name is colgroup and whose namespace is the HTML namespace. Unconditional categories: no broad category. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.9.3" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:ColgroupElementType html:hasLocalName "colgroup" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:ColElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "col element type"@en ;
+    skos:definition "The element type whose local name is col and whose namespace is the HTML namespace. Unconditional categories: no broad category. Element children are not admitted."@en ;
+    cov:clauseNumber "4.9.4" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:ColElementType html:hasLocalName "col" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:emptyContentModel .
+
+
+html:TbodyElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "tbody element type"@en ;
+    skos:definition "The element type whose local name is tbody and whose namespace is the HTML namespace. Unconditional categories: no broad category. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.9.5" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:TbodyElementType html:hasLocalName "tbody" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:TheadElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "thead element type"@en ;
+    skos:definition "The element type whose local name is thead and whose namespace is the HTML namespace. Unconditional categories: no broad category. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.9.6" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:TheadElementType html:hasLocalName "thead" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:TfootElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "tfoot element type"@en ;
+    skos:definition "The element type whose local name is tfoot and whose namespace is the HTML namespace. Unconditional categories: no broad category. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.9.7" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:TfootElementType html:hasLocalName "tfoot" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:TrElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "tr element type"@en ;
+    skos:definition "The element type whose local name is tr and whose namespace is the HTML namespace. Unconditional categories: no broad category. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.9.8" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:TrElementType html:hasLocalName "tr" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:TdElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:SectioningRoot ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:label "td element type"@en ;
+    skos:definition "The element type whose local name is td and whose namespace is the HTML namespace. Unconditional categories: sectioning root. Element children belong to flow content."@en ;
+    cov:clauseNumber "4.9.9" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:TdElementType html:hasLocalName "td" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:ThElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:HeaderElementType ]
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:FooterElementType ]
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:SectioningContent ]
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:HeadingContent ]
+    ] ;
+    rdfs:label "th element type"@en ;
+    skos:definition "The element type whose local name is th and whose namespace is the HTML namespace. Unconditional categories: no broad category. Element children belong to flow content. Named descendants are excluded."@en ;
+    cov:clauseNumber "4.9.10" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:ThElementType html:hasLocalName "th" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:FormElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:FlowContent
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:FormElementType ]
+    ] ;
+    rdfs:label "form element type"@en ;
+    skos:definition "The element type whose local name is form and whose namespace is the HTML namespace. Unconditional categories: flow content, palpable content. Element children belong to flow content. Named descendants are excluded."@en ;
+    cov:clauseNumber "4.10.3" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:FormElementType html:hasLocalName "form" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:flowContentModel .
+
+
+html:LabelElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:InteractiveContent ;
+    rdfs:subClassOf html:ReassociateableElement ;
+    rdfs:subClassOf html:FormAssociatedElement ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:label "label element type"@en ;
+    skos:definition "The element type whose local name is label and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, interactive content, reassociateable element, form-associated element, palpable content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.10.4" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:LabelElementType html:hasLocalName "label" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:InputElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "input element type"@en ;
+    skos:definition "The element type whose local name is input and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content. Element children are not admitted."@en ;
+    cov:clauseNumber "4.10.5" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:InputElementType html:hasLocalName "input" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:emptyContentModel .
+
+
+html:ButtonElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:InteractiveContent ;
+    rdfs:subClassOf html:ListedElement ;
+    rdfs:subClassOf html:LabelableElement ;
+    rdfs:subClassOf html:SubmittableElement ;
+    rdfs:subClassOf html:ReassociateableElement ;
+    rdfs:subClassOf html:FormAssociatedElement ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:InteractiveContent ]
+    ] ;
+    rdfs:label "button element type"@en ;
+    skos:definition "The element type whose local name is button and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, interactive content, listed element, labelable element, submittable element, reassociateable element, form-associated element, palpable content. Element children belong to phrasing content. Named descendants are excluded."@en ;
+    cov:clauseNumber "4.10.6" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:ButtonElementType html:hasLocalName "button" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:SelectElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:InteractiveContent ;
+    rdfs:subClassOf html:ListedElement ;
+    rdfs:subClassOf html:LabelableElement ;
+    rdfs:subClassOf html:SubmittableElement ;
+    rdfs:subClassOf html:ResettableElement ;
+    rdfs:subClassOf html:ReassociateableElement ;
+    rdfs:subClassOf html:FormAssociatedElement ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:label "select element type"@en ;
+    skos:definition "The element type whose local name is select and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, interactive content, listed element, labelable element, submittable element, resettable element, reassociateable element, form-associated element, palpable content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.10.7" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:SelectElementType html:hasLocalName "select" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:DatalistElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:label "datalist element type"@en ;
+    skos:definition "The element type whose local name is datalist and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.10.8" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:DatalistElementType html:hasLocalName "datalist" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:OptgroupElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "optgroup element type"@en ;
+    skos:definition "The element type whose local name is optgroup and whose namespace is the HTML namespace. Unconditional categories: no broad category. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.10.9" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:OptgroupElementType html:hasLocalName "optgroup" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:OptionElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:label "option element type"@en ;
+    skos:definition "The element type whose local name is option and whose namespace is the HTML namespace. Unconditional categories: no broad category. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.10.10" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:OptionElementType html:hasLocalName "option" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:TextareaElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:InteractiveContent ;
+    rdfs:subClassOf html:ListedElement ;
+    rdfs:subClassOf html:LabelableElement ;
+    rdfs:subClassOf html:SubmittableElement ;
+    rdfs:subClassOf html:ResettableElement ;
+    rdfs:subClassOf html:ReassociateableElement ;
+    rdfs:subClassOf html:FormAssociatedElement ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "textarea element type"@en ;
+    skos:definition "The element type whose local name is textarea and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, interactive content, listed element, labelable element, submittable element, resettable element, reassociateable element, form-associated element, palpable content. Element children are not admitted. The content is text."@en ;
+    cov:clauseNumber "4.10.11" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:TextareaElementType html:hasLocalName "textarea" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:textContentModel .
+
+
+html:KeygenElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:InteractiveContent ;
+    rdfs:subClassOf html:ListedElement ;
+    rdfs:subClassOf html:LabelableElement ;
+    rdfs:subClassOf html:SubmittableElement ;
+    rdfs:subClassOf html:ResettableElement ;
+    rdfs:subClassOf html:ReassociateableElement ;
+    rdfs:subClassOf html:FormAssociatedElement ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:label "keygen element type"@en ;
+    skos:definition "The element type whose local name is keygen and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, interactive content, listed element, labelable element, submittable element, resettable element, reassociateable element, form-associated element, palpable content. Element children are not admitted."@en ;
+    cov:clauseNumber "4.10.12" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:KeygenElementType html:hasLocalName "keygen" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:emptyContentModel .
+
+
+html:OutputElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:ListedElement ;
+    rdfs:subClassOf html:LabelableElement ;
+    rdfs:subClassOf html:ResettableElement ;
+    rdfs:subClassOf html:ReassociateableElement ;
+    rdfs:subClassOf html:FormAssociatedElement ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "output element type"@en ;
+    skos:definition "The element type whose local name is output and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, listed element, labelable element, resettable element, reassociateable element, form-associated element, palpable content. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.10.13" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:OutputElementType html:hasLocalName "output" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:ProgressElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:LabelableElement ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:ProgressElementType ]
+    ] ;
+    rdfs:label "progress element type"@en ;
+    skos:definition "The element type whose local name is progress and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, labelable element, palpable content. Element children belong to phrasing content. Named descendants are excluded."@en ;
+    cov:clauseNumber "4.10.14" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:ProgressElementType html:hasLocalName "progress" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:MeterElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:LabelableElement ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:descendantElement ;
+        owl:allValuesFrom [ a owl:Class ; owl:complementOf html:MeterElementType ]
+    ] ;
+    rdfs:label "meter element type"@en ;
+    skos:definition "The element type whose local name is meter and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, labelable element, palpable content. Element children belong to phrasing content. Named descendants are excluded."@en ;
+    cov:clauseNumber "4.10.15" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:MeterElementType html:hasLocalName "meter" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:FieldsetElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:SectioningRoot ;
+    rdfs:subClassOf html:ListedElement ;
+    rdfs:subClassOf html:ReassociateableElement ;
+    rdfs:subClassOf html:FormAssociatedElement ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:label "fieldset element type"@en ;
+    skos:definition "The element type whose local name is fieldset and whose namespace is the HTML namespace. Unconditional categories: flow content, sectioning root, listed element, reassociateable element, form-associated element, palpable content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.10.16" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:FieldsetElementType html:hasLocalName "fieldset" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:LegendElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty html:childElement ;
+        owl:allValuesFrom html:PhrasingContent
+    ] ;
+    rdfs:label "legend element type"@en ;
+    skos:definition "The element type whose local name is legend and whose namespace is the HTML namespace. Unconditional categories: no broad category. Element children belong to phrasing content."@en ;
+    cov:clauseNumber "4.10.17" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:LegendElementType html:hasLocalName "legend" ;
+    html:inNamespace html:htmlNamespace ;
+    html:hasContentModel html:phrasingContentModel .
+
+
+html:ScriptElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:MetadataContent ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:ScriptSupportingElement ;
+    rdfs:label "script element type"@en ;
+    skos:definition "The element type whose local name is script and whose namespace is the HTML namespace. Unconditional categories: metadata content, flow content, phrasing content, script-supporting element. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.11.1" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:ScriptElementType html:hasLocalName "script" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:NoscriptElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:MetadataContent ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:label "noscript element type"@en ;
+    skos:definition "The element type whose local name is noscript and whose namespace is the HTML namespace. Unconditional categories: metadata content, flow content, phrasing content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.11.2" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:NoscriptElementType html:hasLocalName "noscript" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:TemplateElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:MetadataContent ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:ScriptSupportingElement ;
+    rdfs:label "template element type"@en ;
+    skos:definition "The element type whose local name is template and whose namespace is the HTML namespace. Unconditional categories: metadata content, flow content, phrasing content, script-supporting element. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.11.3" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:TemplateElementType html:hasLocalName "template" ;
+    html:inNamespace html:htmlNamespace .
+
+
+html:CanvasElementType a owl:Class , owl:NamedIndividual , gufo:SubKind , html:ElementType ;
+    rdfs:subClassOf html:Element ;
+    rdfs:subClassOf html:FlowContent ;
+    rdfs:subClassOf html:PhrasingContent ;
+    rdfs:subClassOf html:EmbeddedContent ;
+    rdfs:subClassOf html:PalpableContent ;
+    rdfs:label "canvas element type"@en ;
+    skos:definition "The element type whose local name is canvas and whose namespace is the HTML namespace. Unconditional categories: flow content, phrasing content, embedded content, palpable content. The content model names an order or a condition. That order is not an axiom. Section 3.2.4 records the limit."@en ;
+    cov:clauseNumber "4.11.4" ;
+    rdfs:comment "Object, then SubKind. Both punning facets are asserted: instance of the element-type powertype, and subclass of element. A category this edition states only under a condition is not a subclass."@en .
+
+html:CanvasElementType html:hasLocalName "canvas" ;
+    html:inNamespace html:htmlNamespace .
+
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( html:HtmlElementType html:HeadElementType html:TitleElementType html:BaseElementType html:LinkElementType html:MetaElementType html:StyleElementType html:BodyElementType html:ArticleElementType html:SectionElementType html:NavElementType html:AsideElementType html:H1ElementType html:H2ElementType html:H3ElementType html:H4ElementType html:H5ElementType html:H6ElementType html:HeaderElementType html:FooterElementType html:AddressElementType html:PElementType html:HrElementType html:PreElementType html:BlockquoteElementType html:OlElementType html:UlElementType html:LiElementType html:DlElementType html:DtElementType html:DdElementType html:FigureElementType html:FigcaptionElementType html:DivElementType html:MainElementType html:AElementType html:EmElementType html:StrongElementType html:SmallElementType html:SElementType html:CiteElementType html:QElementType html:DfnElementType html:AbbrElementType html:DataElementType html:TimeElementType html:CodeElementType html:VarElementType html:SampElementType html:KbdElementType html:SubElementType html:SupElementType html:IElementType html:BElementType html:UElementType html:MarkElementType html:RubyElementType html:RbElementType html:RtElementType html:RtcElementType html:RpElementType html:BdiElementType html:BdoElementType html:SpanElementType html:BrElementType html:WbrElementType html:InsElementType html:DelElementType html:ImgElementType html:IframeElementType html:EmbedElementType html:ObjectElementType html:ParamElementType html:VideoElementType html:AudioElementType html:SourceElementType html:TrackElementType html:MapElementType html:AreaElementType html:TableElementType html:CaptionElementType html:ColgroupElementType html:ColElementType html:TbodyElementType html:TheadElementType html:TfootElementType html:TrElementType html:TdElementType html:ThElementType html:FormElementType html:LabelElementType html:InputElementType html:ButtonElementType html:SelectElementType html:DatalistElementType html:OptgroupElementType html:OptionElementType html:TextareaElementType html:KeygenElementType html:OutputElementType html:ProgressElementType html:MeterElementType html:FieldsetElementType html:LegendElementType html:ScriptElementType html:NoscriptElementType html:TemplateElementType html:CanvasElementType html:MathElementType html:SvgElementType ) .
+
+
+html:PElementType owl:disjointWith html:BrElementType .

@@ -28,7 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Global gate. The spine declares no domain class.
- * Domain classes live in {@code ontology/documents.ttl}.
+ * Domain classes live in {@code ontology/documents.ttl} and {@code ontology/elements.ttl}.
  * The catalogs are the question list the gate runs.
  * A pinned edition in {@code references/} is re-extracted and compared with
  * {@code ontology/extracted-manifest.txt} and {@code ontology/provisions.tsv}.
@@ -54,6 +54,8 @@ class FoundationalGateTest {
                 ROOT.resolve("ontology/foundational-abox.ttl"),
                 ROOT.resolve("ontology/documents.ttl"),
                 ROOT.resolve("ontology/documents-abox.ttl"),
+                ROOT.resolve("ontology/elements.ttl"),
+                ROOT.resolve("ontology/elements-abox.ttl"),
                 ROOT.resolve("ontology/alignment.ttl"));
         assertEquals(0, PublicationTransform.countSpecQuotes(NS + "specQuote", files));
         assertEquals(0, domainClassCount(spine));
@@ -85,6 +87,7 @@ class FoundationalGateTest {
 
         var cqs = new java.util.ArrayList<>(CqCatalog.read(ROOT.resolve("cq/foundational-cq.ttl")));
         cqs.addAll(CqCatalog.read(ROOT.resolve("cq/documents-cq.ttl")));
+        cqs.addAll(CqCatalog.read(ROOT.resolve("cq/elements-cq.ttl")));
         var ids = cqs.stream().map(CqSpec::id).toList();
         assertTrue(ids.contains("imports-gufo"), ids.toString());
         assertTrue(ids.contains("imports-markup"), ids.toString());

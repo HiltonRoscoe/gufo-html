@@ -1,0 +1,139 @@
+@prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Element-catalog questions. A negative is inconsistency or disjoint.
+<https://hiltonroscoe.com/ns/gufo/html#elements-cq> a owl:Ontology ;
+    dc:title "gUFO-HTML element competency questions"@en ;
+    rdfs:comment "Positive entailments for element types, categories, and the dir keywords. The negatives are a paragraph typed as a line break, and a dir keyword outside the closed set."@en .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-paragraph-is-flow> a cq:Question ;
+    cq:id "paragraph-is-flow" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        ASK { html:sampleParagraph a html:FlowContent }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-paragraph-local-name> a cq:Question ;
+    cq:id "paragraph-local-name" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        ASK { html:PElementType html:hasLocalName "p" }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-embedded-is-phrasing> a cq:Question ;
+    cq:id "embedded-is-phrasing" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { html:EmbeddedContent rdfs:subClassOf html:PhrasingContent }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-interactive-is-flow> a cq:Question ;
+    cq:id "interactive-is-flow" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { html:InteractiveContent rdfs:subClassOf html:FlowContent }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-script-is-metadata-and-flow> a cq:Question ;
+    cq:id "script-is-metadata-and-flow" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK {
+            html:ScriptElementType rdfs:subClassOf html:MetadataContent .
+            html:ScriptElementType rdfs:subClassOf html:FlowContent .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-button-is-listed> a cq:Question ;
+    cq:id "button-is-listed" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { html:ButtonElementType rdfs:subClassOf html:ListedElement }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-break-is-empty> a cq:Question ;
+    cq:id "break-is-empty" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        ASK { html:BrElementType html:hasContentModel html:emptyContentModel }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-dir-keyword> a cq:Question ;
+    cq:id "dir-keyword-ltr" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        ASK { html:ltr a html:DirKeyword }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-math-is-embedded> a cq:Question ;
+    cq:id "math-is-embedded" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX html: <https://hiltonroscoe.com/ns/gufo/html#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { html:MathElementType rdfs:subClassOf html:EmbeddedContent }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-paragraph-disjoint-break> a cq:Question ;
+    cq:id "paragraph-disjoint-break" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left html:PElementType ;
+    cq:right html:BrElementType .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-paragraph-cannot-be-break> a cq:Question ;
+    cq:id "paragraph-cannot-be-break" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/html#paragraph-break-probe> a owl:Ontology .
+        html:sampleParagraph a html:BrElementType .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/html#cq-dir-keyword-closed> a cq:Question ;
+    cq:id "dir-keyword-closed" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix html: <https://hiltonroscoe.com/ns/gufo/html#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/html#dir-keyword-probe> a owl:Ontology .
+        html:sideways a html:DirKeyword ;
+            owl:differentFrom html:ltr , html:rtl , html:autoDir .
+        """ .

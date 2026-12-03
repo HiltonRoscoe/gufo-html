@@ -12,7 +12,7 @@ Also pinned, and not axiomatized: Polyglot Markup, Candidate Recommendation, 17 
 
 The gate re-extracts each `.html`, `.htm`, `.xhtml`, `.xml`, and `.txt` file in `references/` and compares it with `ontology/extracted-manifest.txt` and `ontology/provisions.tsv`. `gufo-harness-html` is already a test dependency. A PDF edition adds `com.hiltonroscoe.gufo:gufo-harness-pdf` and is not part of that comparison.
 
-Reference rows are in `docs/clause-map.md` and are copied into the spine comment before any domain axiom. Citation individuals are in `ontology/references.ttl`. The spine does not import that module. The spine declares no domain class. `ontology/documents.ttl` declares the language, the authoring document, the element, and the parse event. `ontology/alignment.ttl` is the only module that states `markup:alignsWith`.
+Reference rows are in `docs/clause-map.md` and are copied into the spine comment before any domain axiom. Citation individuals are in `ontology/references.ttl`. The spine does not import that module. The spine declares no domain class. `ontology/documents.ttl` declares the language, the authoring document, the element, and the parse event. `ontology/elements.ttl` declares the element types, content categories, and global attributes. `ontology/alignment.ttl` is the only module that states `markup:alignsWith`.
 
 ## Gate
 
@@ -34,6 +34,8 @@ ontology/foundational.ttl      Phase 1 spine. Imports gUFO and markup. No domain
 ontology/foundational-abox.ttl Phase 1 examples. Empty of domain individuals
 ontology/documents.ttl         Document, element, syntax, and parse classes
 ontology/documents-abox.ttl    One sample document and the two media types
+ontology/elements.ttl          Element types, content categories, and global attributes
+ontology/elements-abox.ttl     One paragraph, one line break, and one id attribute
 ontology/alignment.ttl         Alignment to XML and SGML. Not an import
 ontology/clauses.ttl           leaf manifest for the clauses this revision closes
 ontology/coverage.ttl          one Coverage- entry per leaf
